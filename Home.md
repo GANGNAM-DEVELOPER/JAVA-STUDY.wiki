@@ -20,4 +20,4 @@ Welcome to the JAVA-STUDY wiki!
     * 캡슐화에 대해 설명하시오
 
 ## 주차별 내용 정리
-* [1주차 @incheol](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차) 
+* [1주차](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차) 
