@@ -19,5 +19,5 @@ Welcome to the JAVA-STUDY wiki!
     * SOLID 원칙에 대해 아는대로 설명하시오
     * 캡슐화에 대해 설명하시오
 
-## 1주차
+## 주차별 내용 정리
 * [1주차 @incheol](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차) 
