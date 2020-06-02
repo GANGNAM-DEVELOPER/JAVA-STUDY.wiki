@@ -6,7 +6,7 @@ Welcome to the JAVA-STUDY wiki!
 
 ## 주제
 * 1주차
-  * JVVA
+  * JAVA
     * JVM, JDK, JRE란 무엇인가?
     * 자바의 메모리 영역에 대해 설명하시오
     * 가비지 컬렉터 작동 원리를 설명하시오
