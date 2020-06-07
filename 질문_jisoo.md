@@ -1,13 +1,37 @@
 # java
-
+* 추상클래스와 인터페이스를 비교해보세요
+* 객체의 직렬화에 대해 설명하세요
+* 쓰레드와 동기화, 데드락에 대해 예시를 들어 설명해보세요
+* String, StirngBuilder, StringBuffer의 각각 차이점을 설명해보세요
+* java의 다형성에 대해 설명해보세요
+* HashMap과 HashTable 자료구조의 차이점은?
+* java 8 버전이 도입되면서 주요로 개선(바뀐)된 점은? 
+* Java Date 클래스가 deprecated된 이슈에 대해서 아는가?
+* 자바의 다형성에 대해 설명해보세요
+* 자바에서 API 요청에 대한 응답이나 DB 조회 데이터가 Java POJO 객체로 매핑되는 과정을 설명해보세요.
 
 
 # spring / JPA
+* JPA에서 N+1 쿼리 문제
+* AOP에 대해서 설명해보세요.
+* @Transactional 어노테이션의 내부적인 동작 원리에 대해 설명해보세요
+* Dependency Injection이란?
+* JPA의 Persistence Context의 개념과 지원하는 주요 기능들에 대해 설명해보세요
+* Spring에서 프록시가 사용되는 사례를 아는가?
 
-
+# Database
+* 인덱스의 개념에 대해 설명해보세요.
 
 # CS
-
+* 동기 VS 비동기 프로그래밍
+* 블로킹 IO VS 논블로킹 IO
+* CORS란 무엇인가?
+* JWT의 구성요소와 특징을 설명해보세요.
+* 쓰레드와 프로세스의 개념과 차이점은?
 
 
 # Infra
+* 메시지 큐 아키텍쳐에 대해 설명해보세요. 그리고 어떨때 사용할 수 있을지 실전에 예시를 들어 설명해보세요.
+* MSA의 개념과 장단점은? (MSA VS Monolitic)
+* CI / CD란?
+* Docker와 Kubernetes에 대해 설명해보세요.
