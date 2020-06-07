@@ -46,9 +46,10 @@
 * SQL Injection이란?
 
 
-# Infra
+# Infra / Architecture
 * 메시지 큐 아키텍쳐에 대해 설명해보세요. 그리고 어떨때 사용할 수 있을지 실전에 예시를 들어 설명해보세요.
 * MSA의 개념과 장단점은? (MSA VS Monolitic)
 * MSA 아키텍쳐에서 트랜잭션을 처리하는 방식은?
 * CI / CD란?
 * Docker와 Kubernetes에 대해 설명해보세요.
+* TDD란 무엇인가?
