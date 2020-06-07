@@ -6,7 +6,8 @@
 * String, StirngBuilder, StringBuffer의 각각 차이점을 설명해보세요.
 * java의 다형성에 대해 설명해보세요.
 * HashMap과 HashTable 자료구조의 차이점은?
-* java 8 버전이 도입되면서 주요로 개선(바뀐)된 점은? 
+* java 8 버전이 도입되면서 주요로 개선된 점은? 
+* 자바8에서 소개된 람다식과 메소드 레퍼런스를 설명하라.
 * Java Date 클래스가 deprecated된 이슈에 대해서 아는가?
 * 자바의 다형성에 대해 설명해보세요.
 * 자바에서 API 요청에 대한 응답이나 DB 조회 데이터가 Java POJO 객체로 매핑되는 과정을 설명해보세요.
