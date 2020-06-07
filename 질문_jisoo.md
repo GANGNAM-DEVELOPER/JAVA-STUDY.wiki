@@ -50,6 +50,7 @@
 * SQL Injection이란?
 * context-switching 에 대해서 설명해주세요.
 * 라이브러리와 프레임워크의 차이점은?
+* 함수형 프로그래밍이란?
 
 # Infra / Architecture
 * 메시지 큐 아키텍쳐에 대해 설명해보세요. 그리고 사용 예시를 들어 설명해보세요.
