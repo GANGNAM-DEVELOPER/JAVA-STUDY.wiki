@@ -10,6 +10,7 @@
 * Java Date 클래스가 deprecated된 이슈에 대해서 아는가?
 * 자바의 다형성에 대해 설명해보세요
 * 자바에서 API 요청에 대한 응답이나 DB 조회 데이터가 Java POJO 객체로 매핑되는 과정을 설명해보세요.
+* JVM(java virtual machine)의 메모리 구조와 가비지 컬렉션(garbage collection)을 설명하시오.
 
 
 # spring / JPA
