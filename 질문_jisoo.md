@@ -12,7 +12,7 @@
 
 
 # spring / JPA
-* JPA에서 N+1 쿼리 문제
+* JPA에서 N+1 조회 문제를 아시나요?
 * AOP에 대해서 설명해보세요.
 * @Transactional 어노테이션의 내부적인 동작 원리에 대해 설명해보세요
 * Dependency Injection이란?
