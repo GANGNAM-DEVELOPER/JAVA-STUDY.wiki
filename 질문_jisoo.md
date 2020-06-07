@@ -1,25 +1,27 @@
 # java
-* 추상클래스와 인터페이스를 비교해보세요
-* 객체의 직렬화에 대해 설명하세요
+* 추상클래스와 인터페이스를 비교해보세요.
+* 객체의 직렬화에 대해 설명하세요.
 * 컴포지션이란?
-* 자바의 데이터 타입중 기본형과 참조형에 대해 비교해보세요
-* String, StirngBuilder, StringBuffer의 각각 차이점을 설명해보세요
-* java의 다형성에 대해 설명해보세요
+* 자바의 데이터 타입중 기본형과 참조형에 대해 비교해보세요.
+* String, StirngBuilder, StringBuffer의 각각 차이점을 설명해보세요.
+* java의 다형성에 대해 설명해보세요.
 * HashMap과 HashTable 자료구조의 차이점은?
 * java 8 버전이 도입되면서 주요로 개선(바뀐)된 점은? 
 * Java Date 클래스가 deprecated된 이슈에 대해서 아는가?
-* 자바의 다형성에 대해 설명해보세요
+* 자바의 다형성에 대해 설명해보세요.
 * 자바에서 API 요청에 대한 응답이나 DB 조회 데이터가 Java POJO 객체로 매핑되는 과정을 설명해보세요.
 * JVM(java virtual machine)의 메모리 구조와 가비지 컬렉션(garbage collection)을 설명하시오.
+* RxJava에 대해 설명해보세요.
+* AspectJ에 대해 설명해보세요.
 
 
 # spring / JPA
 * JPA에서 N+1 조회 문제를 아시나요?
 * AOP에 대해서 설명해보세요.
-* @Transactional 어노테이션의 내부적인 동작 원리에 대해 설명해보세요
-* @Async 어노테이션의 내부적인 동작 원리에 대해 설명해보세요
+* @Transactional 어노테이션의 내부적인 동작 원리에 대해 설명해보세요.
+* @Async 어노테이션의 내부적인 동작 원리에 대해 설명해보세요.
 * Dependency Injection이란?
-* JPA의 Persistence Context의 개념과 지원하는 주요 기능들에 대해 설명해보세요
+* JPA의 Persistence Context의 개념과 지원하는 주요 기능들에 대해 설명해보세요.
 * Spring에서 프록시가 사용되는 사례를 아는가?
 * Spring의 Filter와 Interceptor의 차이점을 아는가?
 * Spring MVC에서 서블릿 컨테이너의 개념과, 이를 통해 요청을 처리하는 과정을 설명해보세요.
@@ -33,7 +35,7 @@
 * CORS란 무엇인가?
 * JWT의 구성요소와 특징을 설명해보세요.
 * 쓰레드와 프로세스의 개념과 차이점은?
-* 쓰레드와 동기화, 데드락에 대해 예시를 들어 설명해보세요
+* 쓰레드와 동기화, 데드락에 대해 예시를 들어 설명해보세요.
 
 
 # Infra
