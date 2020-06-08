@@ -29,6 +29,7 @@
 * DB INDEX 성능을 위해 고려해야할 것은 무엇이 있나요?
 
 # Infra 
-* Kafka와 RabbitMQ의 차이점에 대해서 설명
+* Kafka와 RabbitMQ의 차이점에 대해서 설명하세요
 
 # Architecture 
+* MSA의 장점과 단점에 대해서 설명하세요
