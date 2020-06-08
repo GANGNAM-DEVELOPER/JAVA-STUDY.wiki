@@ -2,6 +2,7 @@
 * 추상클래스와 인터페이스를 비교해보세요.
 * 객체의 직렬화와 역직렬화에 대해 설명하세요.
 * 컴포지션이란?
+* checked-exception VS unchecked-exception 차이점을 설명해보세요.
 * reflection 에 대하여 설명하고 어떻게 구현가능한지 설명해보세요.
 * java의 Map 구현체의 종류와 각각 차이는 무엇인지 설명해보세요.
 * Call by Reference와 Call by Value의 차이점에 대해 설명해보세요.
