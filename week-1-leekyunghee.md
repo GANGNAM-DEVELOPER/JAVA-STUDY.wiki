@@ -27,6 +27,7 @@
 * 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요. 
 * SQL Join의 세 가지 방식 설명하세요. 
 * DB INDEX 성능을 위해 고려해야할 것은 무엇이 있나요?
+* SQL Join에 대한 벤다이어그램을 설명해보세요. 
 
 # Infra 
 * Kafka와 RabbitMQ의 차이점에 대해서 설명하세요
