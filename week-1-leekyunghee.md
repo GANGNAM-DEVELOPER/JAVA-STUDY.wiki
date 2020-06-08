@@ -51,6 +51,7 @@
 # Infra 
 * Kafka와 RabbitMQ의 차이점에 대해서 설명하세요
 * 성능 최적화 시나리오에 대해 설명해보세요. 
+* heap dump를 튜닝하는 방법에 대해 설명해보세요.
 
 # Architecture 
 * MSA의 장점과 단점에 대해서 설명하세요
