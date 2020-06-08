@@ -21,12 +21,12 @@
 * Call, apply, bind 함수 차이에 대해서 설명해보세요. 
 * 클로저가 무엇이고 클로저 함수 코드를 작성해 보세요. 
 
-# Database 
+# DB/SQL 
 * 검색엔진 사용해본적 있나? Elasticsearch 인증 방식은 어떻게 하나?
 * DB 인덱스의 동작 방법과 실행 계획에 대해 설명해보세요.
 * 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요. 
-* SQL Join의 세 가지 방식 설명
-
+* SQL Join의 세 가지 방식 설명하세요. 
+* DB INDEX 성능을 위해 고려해야할 것은 무엇이 있나요?
 
 # Infra 
 * Kafka와 RabbitMQ의 차이점에 대해서 설명
