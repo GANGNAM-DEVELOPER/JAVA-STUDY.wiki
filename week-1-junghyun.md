@@ -36,8 +36,23 @@ Scala, Groovy, Clojure, Kotlin, Ceylon, Xtend, Fantom, X10
 
 ## (Java 실행 과정에서 알아보는) JVM의 구체적인 역할
 ![](https://t1.daumcdn.net/cfile/tistory/99C4FB4E5D08E97938)
-프로그래머가 .java 파일을 작성한다. 그리고 java 컴파일러는 .java 파일을
 
-.class 라는 Java Byte Code로 컴파일한다. 
+프로그래머가 .java 파일을 작성한다. 그리고 java 컴파일러는 .java 파일을 .class 라는 
 
-이제부터 JVM이 작동된다. 아래 나오는 개념들은 모두 JVM 내의 구성요소이다.
+Java Byte Code로 컴파일한다. 이제부터 JVM이 작동된다. 아래 나오는 개념들은 모두 JVM 내의 구성요소이다.
+
+Class Loader(클래스 적재기)는 load, link, initialize 세 단계로 구성된 프로세스를 수행한다.
+
+- Loading
+
+-> Java Byte Code를 Runtime Data Area 내의 Method Area로 적재
+
+- Linking 
+
+-> Java Byte Code가 자바 규칙을 따르는지 검증하고, 클래스에 정의된 필드, 메소드, 인터페이스들을 
+
+나타내는 데이터 구조를 준비하며 그 클래스가 참조하는 다른 클래스를 로딩한다.
+
+- Initialization 
+
+-> static block 의 초기화 및 static 데이터들을 할당한다.
