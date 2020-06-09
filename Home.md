@@ -6,7 +6,7 @@ Welcome to the JAVA-STUDY wiki!
 * [질문 리스트](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/질문)
 * [알고리즘](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/알고리즘)
 * [질문 취합](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/취합본)
-
+test
 ## 주차별 문제 & 알고리즘 
 * 발표순서 (유정현 -> 박상윤 -> 박효원 -> 장지수 -> 이경희 -> 정인철 -> 두용선 -> 주종훈)
 * [1주차 문제 @유정현 @박상윤 @박효원](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차_문제)
