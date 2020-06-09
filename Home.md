@@ -9,6 +9,10 @@ Welcome to the JAVA-STUDY wiki!
 
 ## 주차별 문제
 * [1주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차_문제)
+* [2주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/2주차_문제)
+* [3주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/3주차_문제)
+* [4주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/4주차_문제)
+* [5주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/5주차_문제)
 
 ## 주차별 내용 정리
 * [1주차](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차) 
