@@ -7,7 +7,7 @@ Welcome to the JAVA-STUDY wiki!
 * [알고리즘](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/알고리즘)
 * [질문 취합](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/취합본)
 
-## 주차별 문제
+## 주차별 문제 & 알고리즘
 * [1주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/1주차_문제)
 * [2주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/2주차_문제)
 * [3주차 문제](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/3주차_문제)
