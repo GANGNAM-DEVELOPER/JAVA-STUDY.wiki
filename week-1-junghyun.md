@@ -1,4 +1,4 @@
-
+![](https://t1.daumcdn.net/cfile/tistory/99342B425C11E80C15)
 ## JVM이란?
 Java Virtual Machine의 약자로 Java, Kotlin 등의 Java기반 언어가 실행되는 기본적인 환경이다.
 Machine이라서 물리적인 장치로 생각할 수 있지만 c로 개발된 소프트웨어이다.
