@@ -134,3 +134,5 @@ Class Loader가 적재한 클래스(또는 인터페이스)에 대한 메타데�
 더 구제적으로는 Heap의 PermGen이라는 영역에 속한 영역인데, Java 8 이후로는 
 
 Metaspace라는 OS가 관리하는 영역으로 옮겨지게 된다.
+
+https://jithub.tistory.com/40
