@@ -5,6 +5,7 @@ Welcome to the JAVA-STUDY wiki!
 * [오프라인 모임](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/오프라인모임)
 * [질문 리스트](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/질문)
 * [알고리즘](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/알고리즘)
+* [질문 취합](https://github.com/DEVELOPER-GANGNAM/JAVA-STUDY/wiki/취합본)
 
 ## 주제
 * 1주차
