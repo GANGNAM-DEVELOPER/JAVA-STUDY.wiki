@@ -77,3 +77,4 @@
 # Computer science
 * DNS 쿼리를 실행하였을 때, 어떤 과정을 통해 IP를 받아 오는가?
 * 스트리밍 처리의 개념에 대한 이해를 아는데로 이야기헤보세요.
+* sync, async, blocking, nonblocking 개념에 대해 각각 설명해보세요. 
