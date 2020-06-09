@@ -1,4 +1,5 @@
-# Java-GangNam
+노션 링크
+(https://www.notion.so/Java-GangNam-2ec9db12daa64cfd9dc51d0c37c5847e)
 
 - JAVA
     - JVM, JDK, JRE란 무엇인가?
