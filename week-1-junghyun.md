@@ -135,4 +135,3 @@ Class Loader가 적재한 클래스(또는 인터페이스)에 대한 메타데�
 
 Metaspace라는 OS가 관리하는 영역으로 옮겨지게 된다.
 
-https://jithub.tistory.com/40
