@@ -28,7 +28,7 @@ Java는 C와 달리 중간과정이 하나 더 존재하는데, 클래스파일(
 
 ### 2. 자바의 메모리 영역에 대해 설명하시오
 
-![Java%20GangNam%2075ccde2eed664e0e95551f3973c80584/Untitled.png](Java%20GangNam%2075ccde2eed664e0e95551f3973c80584/Untitled.png)
+![](https://postfiles.pstatic.net/MjAyMDA2MTBfMjEy/MDAxNTkxNzk2OTE4NDg0.nKsKRl6G_o3e9hq5sIibbvYyK96TK2t13suRAyaOf4wg.dNqAP-TMz1k71W_VuABOYCyBwCC_mCSV9OY21x2Rq0wg.PNG.willow_weed/Untitled.png?type=w773)
 
 - **Class loader** : 런타임에 클래스를 처음으로 참조할 때 해당 클래스를 Runtime Data Areas로 로드하고 링크한다.
 
