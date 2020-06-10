@@ -249,8 +249,33 @@ starter~ dependency를 추가할떄 (starter) 버전 명시를 안해도, 해당
 스프링은 트랜잭션 기술의 공통점을 담은 트랜잭션 추상화 기술을 제공하고 있다. 이를 이용하면 애플리케이션에서 직접 각 기술의 트랜잭션 API를 이용하지 않고도, 일관된 방식으로 트랜잭션을 제어하는 트랜잭션 경계설정 작업이 가능해진다.
 
 ```
-class UserService { ... private PlatformTransactionManager transactionManager; public void setTransactionManager(PlatformTransactionManager transactionManager) { this.transactionManager = transactionManager; // DI로 외부에서 구현체를 받는다. // JdbcTemplate을 사용하고 싶으면 DataSourceTransactionManager // JTA를 사용하고 싶으면 JTATransactionManager // JPA를 사용하고 싶으면 JPATransactionManager } public void upgradeLevels() { TransactionStatus status = this.transactionManager.getTransaction(new DefaultTransactionDefinition()); try { List<User> users = userDao.getAll(); for (User user : users) { if (canUpgradeLevel(user)) { upgradeLevel(user); } } this.transactionManager.commit(status); } catch (RuntimeException e) { this.transactionManager.rollback(status); throw e; } } }
+class UserService {
+		private PlatformTransactionManager transactionManager;
+		
+		public void setTransactionManager(PlatformTransactionManager transactionManager) {
+			this.transactionManager = transactionManager;
+			// DI로 외부에서 구현체를 받는다. 
+			// JdbcTemplate을 사용하고 싶으면 DataSourceTransactionManager 
+			// JTA를 사용하고 싶으면 JTATransactionManager 
+			// JPA를 사용하고 싶으면 JPATransactionManager
+		}
 
+		public void upgradeLevels() {
+			TransactionStatus status = this.transactionManager.getTransaction(new DefaultTransactionDefinition());
+			try {
+					List<User> users = userDao.getAll(); 
+					for (User user : users) {
+						if (canUpgradeLevel(user)) {
+							upgradeLevel(user); 
+						} 
+					}
+			this.transactionManager.commit(status); 
+			} catch (RuntimeException e) { 
+					this.transactionManager.rollback(status);
+					throw e; 
+			} 
+		}
+}
 출처: https://www.wbluke.com/16 [함께 자라기]
 ```
 
