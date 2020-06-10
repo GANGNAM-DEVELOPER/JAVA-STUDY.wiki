@@ -145,6 +145,60 @@ Thread(쓰레드)가 생성될 때마다 생성되는 영역으로 Program Count
 
 ## 가비지 컬렉터 작동 원리를 설명하시오
 
+Heap area & Garbage Collector
+![](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/f81c7ce3-1193-413b-950b-07b4a7b3dd17/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20200610%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20200610T045906Z&X-Amz-Expires=86400&X-Amz-Signature=910447b41e4fbbffda0043f17b00ba867b3341ba17f90b29e751289e44a23051&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22)
+
+힙 영역은 좀 더 살펴봐야하는데 그 이유는 **GC의 주요 대상**이기 때문이다.
+
+(Stack영역과 Method영역도 GC의 대상이 된다)
+
+- **Young Generation**: 이 영역은 자바 객체가 생성되자마자 저장되고, 생긴지 얼마 안되는 객체가 저장되는 공간이다. 시간이 지나 우선순위가 낮아지면 `Old` 영역으로 옮겨진다. 이 영역에서 객체가 사라질 때 `Minor GC`가 발생한다.
+- **Old(Tenured) Generation**: Young Generation 영역에서 저장되었던 객체 중에 오래된 객체가 이동되어 저장되는 영역이다. 이 영역에서 객체가 사라질 때 `Major GC(Full GC)`가 발생한다.
+
+힙 영역은 우선 5개의 영역**(eden, survivor1, survivor2, old, permanent)**으로 나뉜다.
+
+-> JDK7까지는 permanent영역이 heap에 존재했습니다. JDK8부터는 permanent 영역은 사라지고 일부가 "meta space 영역"으로 변경되었습니다. (위의 그림 JDK7 기준입니다.) meta space 영역은 Native stack 영역에 포함되었습니다.
+
+(survivor영역의 숫자는 의미없고 두 개로 나뉜다는 것이 중요하다)
+
+힙 영역을 굳이 5개로 나눈 이유는 **효율적으로 GC가 일어나게 하기 위함**이다. 자세한 것은 GC가 일어나는 프로세스를 보면서 설명한다.
+
+GC는 Minor GC와 Major GC로 나뉜다.
+
+- **Minor GC : New 영역에서 일어나는 GC**
+
+1. 최초에 객체가 생성되면 `Eden`영역에 생성된다.
+
+2. `Eden`영역에 객체가 가득차게 되면 첫 번째 GC가 일어난다.
+
+3. `survivor1` 영역에 **Eden영역의 메모리를 그대로 복사**한다. 그리고 survivor1 영역을 제외한 다른 영역의 객체를 제거한다.
+
+4. Eden영역도 가득차고 survivor1영역도 가득차게된다면, Eden영역에 생성된 객체와 survivor1영역에 생성된 객체 중에 **참조되고 있는 객체가 있는지 검사**한다.
+
+5. 참조 되고있지 않은 객체는 내버려두고 **참조되고 있는 객체만 survivor2영역에 복사**한다.
+
+6. survivor2영역을 제외한 다른 영역의 객체들을 제거한다.
+
+7. 위의 과정중에 **일정 횟수 이상 참조되고 있는 객체**들을 **survivor2에서 Old영역으로 이동**시킨다.
+
+- 위 과정을 계속 반복, **survivor2영역까지 꽉차기 전에 계속해서 Old로 비움**
+
+- **Major GC(Full GC) : Old 영역에서 일어나는 GC**
+
+1. `Old` 영역에 있는 모든 객체들을 검사하며 참조되고 있는지 확인한다.
+
+2. 참조되지 않은 객체들을 모아 한 번에 제거한다.
+
+- **Minor GC보다 시간이 훨씬 많이 걸리고** **실행중에 GC를 제외한 모든 쓰레드가 중지**한다.
+
+* Major GC(Full GC)가 일어나면,
+
+Old영역에 있는 참조가 없는 객체들을 표시하고 그 해당 객체들을 모두 제거하게 된다.
+
+그러면서 **Heap 메모리 영역에 중간중간 구멍(**제거되고 빈 메모리 공간)이 생기는데 이 부분을 없애기 위해 **재구성**을 하게 된다. (디스크 조각모음처럼 **조각난 메모리를 정리**함)
+
+따라서 **메모리를 옮기고 있는데 다른 쓰레드가 메모리를 사용해버리면 안되기 때문에 모든 쓰레드가 정지하게 되는 것이다.**
+
 # SPRING
 ## 스프링부트 와 스프링의 차이를 설명하시오
 ## 스프링의 특징에 대해서 사용 사례를 빗대어 설명하시오
