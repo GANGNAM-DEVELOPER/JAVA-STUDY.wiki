@@ -49,7 +49,7 @@ Thread t1 = new Thread(new ThreadTest()); // new Thread(Runnable target) 생성�
 
 이처럼 한 쓰레드가 진행 중인 작업을 다른 쓰레드가 간섭하지 못하게 막는 것을 **동기화**라고 한다.
 
-## hashCode() 값이 모두 같다면 어떤 일이 벌어지나요? hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
+## hashCode() 값이 모두 같다면 어떤 일이 벌어지나요? hashcode()와 equals()는 언제 사용하고 왜 사용하는지?
 ## 패러럴GC, G1GC의 차이점 설명해주세요
 
 
