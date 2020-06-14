@@ -1,1 +1,1 @@
-* [JVM, JRE, JDK](https://github.com/GANGNAM-DEVELOPER/JAVA-STUDY/wiki/week-1-junghyun/jdk-jre) 
+* [JVM, JRE, JDK](https://github.com/GANGNAM-DEVELOPER/JAVA-STUDY/wiki/week-1-junghyun/jvm-jre-jdk) 
