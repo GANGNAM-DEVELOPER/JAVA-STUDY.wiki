@@ -239,3 +239,5 @@ Spring Security 는 ProviderManager 라는 AuthenticationManager 인터페이스
 ### 참고
 redis vs memcached :  (https://deveric.tistory.com/65)  
 Isolation Level : (https://docs.microsoft.com/ko-kr/sql/odbc/reference/develop-app/transaction-isolation-levels?view=sql-server-ver15)
+Transactional : (https://goddaehee.tistory.com/167)
+인증, 인가 : (https://coding-start.tistory.com/153)
