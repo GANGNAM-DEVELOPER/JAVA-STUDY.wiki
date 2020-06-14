@@ -79,7 +79,68 @@ Object 클래스의 `equals()`는 위와 같은 기능으로써 이 메소드는
 이러한 이유로 객체의 정확한 동등 비교를 위해서는 (특히 Hash 관련 컬렉션 프레임워크를 사용할때!) Object의 `equals()` 메소드만 재정의하지 말고 `hashCode()`메소드도 재정의해서 논리적 동등 객체일경우 동일한 해시코드가 리턴되도록 해야한다.
 
 ## 패러럴GC, G1GC의 차이점 설명해주세요
+### Old 영역에 대한 GC
 
+### **Serial GC**
+
+> Serial GC 적용을 위한 JVM 옵션 : -XX:+UseSerialGC
+
+Serial 이란 단어의 의미인 ‘순차적인’ GC 방식이다.
+
+Serial GC 그리고 다음에 나오는 Parallel GC 를 이해하기 위해서는 **Mark-Sweep-Compaction** 알고리즘을 알아두어야 할 필요가 있다.
+
+> Mark-Sweep-CompactionMark-Sweep-Compaction 이란 서로다른 다양한 GC에서 사용되는 알고리즘이다. 기본적인 GC 과정이라고 생각하면 좋을것이다.GC가 사용되지 않는 객체를 메모리에서 제거하는 과정인만큼, GC 대상객체를 식별하고 제거하며 객체가 제거되어 파편화된 메모리 영역을 앞에서부터 채워나가는 작업을 수행하게 된다.사용되지 않는 객체를 식별하는 작업 (Mark)사용되지 않는 객체를 제거하는 작업 (Sweep)파편화된 메모리 영역을 앞에서부터 채워나가는 작업 (Compaction)Compaction 작업의 경우 Windows의 디스크 조각 모음을 생각하면 좋을 것이다.Mark-Sweep-Compaction 과정동안의 메모리 변화
+
+![https://mirinae312.github.io/img/jvm_gc/MarkSweepCompaction.png](https://mirinae312.github.io/img/jvm_gc/MarkSweepCompaction.png)
+
+Serial GC가 순차적으로 동작할 수 밖에 없는 이유는 GC를 처리하는 스레드가 하나이기 때문이다. 메모리나 CPU Core 리소스가 부족할 때 사용할 수 있을 것이다. Java가 처음 등장했던 90년대 후반의 PC들을 생각해보자.
+
+### **Parallel GC**
+
+> Parallel GC 적용을 위한 JVM 옵션 : -XX:+UseParallelGC, -XX:ParallelGCThreads (Minor GC 스레드 개수)
+
+앞서 살펴본 Serial GC을 사용하던 시절보다 PC의 성능이 좋아졌다고 생각해보자. 메모리도 넉넉해졌고 CPU Core 도 좀 더 많아졌다. 이런 상황이라면 하나의 스레드로 동작했던 Serial GC를 멀티스레드로 실행하고 싶어질 것이다.
+
+Parallel GC는 Minor GC를 처리하는 스레드를 여러개로 늘려 좀 더 빠른 동작이 가능하게한 방식이다.
+
+![https://mirinae312.github.io/img/jvm_gc/SerialGC_vs_ParallelGC.png](https://mirinae312.github.io/img/jvm_gc/SerialGC_vs_ParallelGC.png)
+
+*Serial GC와 Parallel GC의 차이*
+
+그림을 보면 Serial GC는 GC 작업을 하는 스레드(GC Thread)가 하나이며, Parallel GC에서는 이 GC Thread가 여러개 존재한다.
+
+이는 Parallel GC 에서의 GC 프로세스가 더 빠르게 동작할 수 있게 해주며 이러한 차이는 GC를 처리하는 동안 Java의 프로세스가 모두 멈춰버리는 Stop-The-World 현상이 나타나는 시간에도 영향을 주게된다.
+
+즉, STW(Stop-The-World) 시간이 좀 더 적게 걸리는 Parallel GC에서의 Java 애플리케이션이 좀 더 매끄럽게 동작한다는 의미이다.
+
+### G1 GC
+
+G1 GC를 이해하려면 지금까지의 Young 영역과 Old 영역에 대해서는 잊는 것이 좋다.
+
+다음 그림에서 보다시피, G1 GC는 바둑판의 각 영역에 객체를 할당하고 GC를 실행한다. 그러다가, 해당 영역이 꽉 차면 다른 영역에서 객체를 할당하고 GC를 실행한다. 즉, 지금까지 설명한 Young의 세가지 영역에서 데이터가 Old 영역으로 이동하는 단계가 사라진 GC 방식이라고 이해하면 된다. G1 GC는 장기적으로 말도 많고 탈도 많은 CMS GC를 대체하기 위해서 만들어 졌다.
+
+![https://d2.naver.com/content/images/2015/06/helloworld-1329-6.png](https://d2.naver.com/content/images/2015/06/helloworld-1329-6.png)
+
+G1 GC의 가장 큰 장점은 성능이다. 지금까지 설명한 어떤 GC 방식보다도 빠르다. 하지만, JDK 6에서는 G1 GC를 early access라고 부르며 그냥 시험삼아 사용할 수만 있도록 한다. 그리고 JDK 7에서 정식으로 G1 GC를 포함하여 제공한다.
+
+하드웨어가 발전되면서 Java 애플리케이션에 사용할 수 있는 메모리의 크기도 점차 켜저갔다. 하지만 기존의 GC 알고리즘들로는 큰 메모리에서 좋은 성능(짧은 STW)을 내기 힘들었기 때문에 이에 초점을 둔 G1 GC가 등장하게 되었다.
+
+즉, G1 GC는 **큰 힙 메모리에서 짧은 GC 시간을 보장**하는데 그 목적을 둔다.
+
+G1 GC는 앞서 살펴본 GC와는 다른 방식으로 힙 메모리를 관리한다. 앞서 살펴보았던 Eden, Survivor, Old 영역이 존재하지만 고정된 크기로 고정된 위치에 존재하는 것이아니며, 전체 힙 메모리 영역을 Region 이라는 특정한 크기로 나눠서 각 Region의 상태에 따라 그 Region에 역할(Eden, Survivor, Old)이 동적으로 부여되는 상태이다.
+
+JVM 힙은 2048개의 Region 으로 나뉠 수 있으며, 각 Region의 크기는 1MB ~ 32MB 사이로 지정될 수 있다. (-XX:G1HeapRegionSize 로 설정)
+
+G1 GC가 설정된 JVM의 힙 메모리 영역의 스냅샷은 아마도 아래와 같을 것이다.
+
+![https://mirinae312.github.io/img/jvm_gc/G1Heap.png](https://mirinae312.github.io/img/jvm_gc/G1Heap.png)
+
+*G1 GC가 적용된 JVM Heap 구조*
+
+G1 GC에서는 그동안 봐왔던 Heap 영역에서 보지 못한 Humongous, Available/Unused 이 존재하며 두 Region에 대한 역할은 아래와 같다.
+
+- **Humongous** : Region 크기의 50%를 초과하는 큰 객체를 저장하기 위한 공간이며, 이 Region 에서는 GC 동작이 최적으로 동작하지 않는다.
+- **Available/Unused** : 아직 사용되지 않은 Region을 의미한다.
 
 ## Spring의 AOP의 특징과 어드바이스 종류와 사용된 proxy 패턴에 대해 설명해보세요.
 ## 스프링에서 @Transactional은 어떻게 동작하며 어떤 옵션이 있는가?
