@@ -31,3 +31,6 @@ Fantom
 X10 
 ## (Java 실행 과정에서 알아보는) JVM의 구체적인 역할
 ![](https://t1.daumcdn.net/cfile/tistory/99C4FB4E5D08E97938)
+프로그래머가 .java 파일을 작성한다. 그리고 java 컴파일러는 .java 파일을 .class 라는 Java Byte Code로 컴파일한다. 
+
+이제부터 JVM이 작동된다. 아래 나오는 개념들은 모두 JVM 내의 구성요소이다.
