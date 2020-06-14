@@ -12,7 +12,9 @@ Runtime Data Area는 5가지로 구분된다.
 - Heap
 - Method Area
 
-위 그림에서 볼 수 있다시피, 위 3개의 영역은 Thread별로 생성되고, 아래 2개의 영역은 모든 Thread가 공유한다.
+위 그림에서 볼 수 있다시피, 위 3개의 영역은 Thread별로 생성되고, 아래 2개의 영역은 
+
+모든 Thread가 공유한다.
 
 ### PC Register (Thread별로 1개씩 존재)
 Java의 PC Register는 CPU 내의 기억장치인 레지스터와는 다르게 작동한다.
