@@ -3,7 +3,7 @@
 
 Runtime Data Area는 JVM이 프로그램을 수행하기 위해 OS로부터 할당받는 메모리 영역이다. 
 
-WAS의 성능에 문제가 발생했을 때, 대부분 이 영역이 원인이 된다.(Memory Leak 혹은 GC) 
+WAS의 성능에 문제가 발생했을 때, 대부분 이 영역들이 원인이 된다.(Memory Leak 혹은 GC) 
 
 Runtime Data Area는 5가지로 구분된다.
 - PC Register 
