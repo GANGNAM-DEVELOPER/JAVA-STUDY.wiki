@@ -51,42 +51,27 @@ Class Loader가 적재한 클래스(또는 인터페이스)에 대한 메타데�
 
 Metaspace라는 OS가 관리하는 영역으로 옮겨지게 된다.
 
+```
 Type Information
-
 - Type(class or interface)의 전체 이름
-
 - Type의 직계 하위 클래스 전체 이름
-
 - Type의 class/interface 여부
-
 - Type의 modifier (public / abstract / final)
-
 - 연관된 interface 이름 리스트
 
 Field Information
-
 - Field Type
-
-- Field Modifier
-
-(public / private / protected / static / final / volatile / transient)
+- Field Modifier (public / private / protected / static / final / volatile / transient)
 
 Method Information
-
 - Constructor를 포함한 모든 Method의 메타 데이터를 저장
 
 Runtime Constant Pool
-
 - Type, Field, Method로의 모든 레퍼런스를 저장
-
 - JVM은 이 영역을 통해 실제 메모리 상의 주소를 찾아 참조
 
 Class Variable
-
 - static 키워드로 선언된 변수를 저장
-
-- 기본형이 아닌 static 변수는 레퍼런스 변수만 저장되고 
-
-실제 인스턴스는 Heap에 저장됨
-
+- 기본형이 아닌 static 변수는 레퍼런스 변수만 저장되고 실제 인스턴스는 Heap에 저장됨
 - 클래스를 사용하기 이전에 이 변수들은 미리 메모리를 할당받음
+```
