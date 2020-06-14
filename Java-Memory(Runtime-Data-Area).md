@@ -1,25 +1,20 @@
 ## Runtime Data Area
 ![](https://t1.daumcdn.net/cfile/tistory/992EE9465D08E9B903)
 
-Runtime Data Area는 JVM이 프로그램을 수행하기 위해 OS로부터 할당받는 메모리 
+Runtime Data Area는 JVM이 프로그램을 수행하기 위해 OS로부터 할당받는 메모리 영역이다. 
 
-영역이다. WAS의 성능에 문제가 발생했을 때, 대부분 이 영역이 원인이 된다.
+WAS의 성능에 문제가 발생했을 때, 대부분 이 영역이 원인이 된다.(Memory Leak 혹은 GC) 
 
-(Memory Leak 혹은 GC) Runtime Data Area는 5가지로 구분된다.
+Runtime Data Area는 5가지로 구분된다.
+- PC Register 
+- JVM stack 
+- Native Method stack
+- Heap
+- Method Area
 
-PC Register 
+위 그림에서 볼 수 있다시피, 위 3개의 영역은 Thread별로 생성되고 
 
-JVM stack 
-
- Native Method stack
-
- Heap
-
- Method Area
-
-위 그림에서 볼 수 있다시피, 좌측 3개의 영역은 Thread별로 생성되고
-
-우측 2개의 영역은 모든 Thread가 공유한다.
+아래 2개의 영역은 모든 Thread가 공유한다.
 
 ### PC Register (Thread별로 1개씩 존재)
 Java의 PC Register는 CPU 내의 기억장치인 레지스터와는 다르게 작동한다.
