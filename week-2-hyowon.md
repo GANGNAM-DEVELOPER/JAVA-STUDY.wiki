@@ -9,32 +9,153 @@
 2. Runnable 인터페이스를 구현한다
 대신 Thread 클래스의 메서드를 사용할 수 없어 Thread의 static 메서드인 currentThread()를 통해 참조한다.
 
-&nbsp;
 ### hashCode() 값이 모두 같다면 어떤 일이 벌어지나요?   
 hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
 
-- 
+**hashCode()**
+
+- 객체의 주소값을 변환하여 생성한 객체의 고유한 정수값. 동일성(identity) 비교
+
+**equals()**
+
+- 두 객체의 내용물(equality)이 같은지 비교
+
+**설명**
+
+- 둘 모두 Object 객체에 존재하는 메서드이나, 오버라이드 되어 하위 클래스에서는 다른 역할을 할 수도 있다.
+- equals() 가 true라면 hashCode() 값은 같아야 한다.  
+그러나, hashCode() 값이 같다고 해서 equals()가 true인건 아니다.
+- 서로 다른 내용물을 가진 객체라도 가끔 hashCode 가 동일하게 나올 수 있다.
+- 만약 hashCode() 값이 모두 같다면 **충돌(Collusion)** 이 일어난다.
+    - 다른 k 값이 동일한 h(k) 값을 가져 동일한 슬롯에 저장되는 경우
+    - h(k1) == h(k12)
 
 &nbsp;
+
 ### 패러럴GC, G1GC의 차이점 설명해주세요
 
-- 
-- 
-- 
+- JVM 버전이 올라감에 따라 GC방식이 추가되고 발전됨
+- Serial GC, Parallel GC,
+
+**Parallel GC**
+
+- Minor CD를 처리하는 스레드를 여러개로 늘려 좀 더 빠른 동작이 가능
+- Parallel GC 적용을 위한 JVM 옵션 : -XX:+UseParallelGC, -XX:ParallelGCThreads (Minor GC 스레드 개수)
+
+**G1 GC** 
+
+- 큰 heap 메모리에서 짧은 GC 시간을 보장하는 목적
+- G1 GC 적용을 위한 JVM 옵션 : -XX:+UseG1GC
 
 ## SPRING
 
 ### Spring의 AOP의 특징과 어드바이스 종류와 사용된 proxy 패턴에 대해 설명해보세요.
 
-- 
+**특징**
+
+- 중복 코드를 줄여 개발자가 핵심 로직에 신경쓸 수 있도록 함.
+
+**어드바이스 종류**
+
+- JoinPoint : 메서드를 호출하는 '시점'
+- Advice : JoinPoint에서 실행되어야 하는 코드  
+횡단관심사에 해당(트랜잭션,로그,보안, ...)
+- Target : 실질적인 비지니스 로직을 구현하는 코드  
+핵심관심사에 해당(비즈니스 로직)
+- PointCut : Target클래스와 Advice가 결합될 때 둘 사이의 결합규칙을 정의하는 것
+- Aspect : Advice + Pointcut
+- Weaving : AOP에서 JoinPoint들을 Advice로 감싸는 과정  
+Weaving하는 작업을 도와주는 것이 AOP 툴의 역할
+
+**Spring AOP의 Proxy 패턴**
+
+- 비즈니스 로직을 호출하기 전에 Proxy Class가 호출되어 해당 로직 전후에 실행되어야 하는 횡단관심사를 실행함.
 
 &nbsp;
 ### 스프링에서 @Transactional은 어떻게 동작하며 어떤 옵션이 있는가?
 
+클래스, 메서드 위에 @Transactional이 추가되면 이 클래스에 트랜잭션 기능이 적용된 프록시 객체가 생성된다.
+
+이 프록시 객체는 @Transactional이 포함된 메서드가 호출될 경우, PlatformTransactionManager를 사용하여 트랜잭션을 시작하고, 정상 여부에 따라 Commit or Rollback한다.
+
+**전파속성(propagation)**
+
+1. **REQUIRED**
+    - 디폴트 속성, 부모 트랜잭션 내에서 실행하며 부모 트랜잭션이 없을 경우 새로운 트랜잭션을 생성한다.
+2. **SUPPORTS**
+    - 이미 시작된 트랜잭션이 있으면 참여하고 그렇지 않으면 트랜잭션 없이 진행하게 만든다.
+3. **REQUIRES_NEW**
+    - 부모 트랜잭션을 무시하고 무조건 새로운 트랜잭션이 생성
+4. **MANDATORY**
+    - REQUIRED와 비슷하게 이미 시작된 트랜잭션이 있으면 참여한다.
+    - 반면에 트랜잭션이 시작된 것이 없으면 새로 시작하는 대신 예외를 발생시킨다.
+    - 혼자서는 독립적으로 트랜잭션을 진행하면 안 되는 경우에 사용한다.
+5. **REQUIRES_NEW**
+    - 항상 새로운 트랜잭션을 시작한다.
+    - 이미 진행 중인 트랜잭션이 있으면 트랜잭션을 잠시 보류시킨다.
+6. **NOT_SUPPORTED**
+    - 트랜잭션을 사용하지 않게 한다.
+    - 이미 진행 중인 트랜잭션이 있으면 보류시킨다.
+7. **NEVER**
+    - 트랜잭션을 사용하지 않도록 강제한다.
+    - 이미 진행 중인 트랜잭션도 존재하면 안된다 있다면 예외를 발생시킨다.
+8. **NESTED**
+    - 이미 진행중인 트랜잭션이 있으면 중첩 트랜잭션을 시작한다.
+    - 중첩 트랜잭션은 트랜잭션 안에 다시 트랜잭션을 만드는 것이다.
+    - 하지만 독립적인 트랜잭션을 만드는 REQUIRES_NEW와는 다르다.
+
+**ReadOnly**
+
+트랜잭셩을 읽기 전용으로 설정한다. 성능 최적화에 사용될 수 있고, 쓰기 작업이 일어나는 것을 의도적으로 방지할 수도 있다.
+
+**트랜잭션 롤백 예외**
+
+옵션 : rollback-for, rollbackFor, rollbackForClassName, noRollBackFor
+
+런타임 예외 말고도 롤백이 일어나도록 하거나, 런타임 예외에서 롤백하지 않을 예외를 클래스로 작성
+
+**timeout 속성**
+
+지정한 시간 내에 해당 메서드 수행이 완료되지 않은 경우 rollback 수행.
+
 &nbsp;
 ### 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
 
-- 
+**인증(Authentication)**
+
+- 해당 사용자가 본인이 맞는지 확인하는 절차
+
+**인가, 권한부여(Authorization)**
+
+- 인증된 사용자가 요청된 자원에 접근 가능한지를 결정하는 절차
+
+**spring의 인증방식**
+
+- **credential 기반 인증** : 사용자명과 비밀번호를 이용한 방식 (Spring의 인증 방식)
+- 이중 인증(twofactor 인증) : 사용자가 입력한 개인 정보를 인증 후, 다른 인증 체계(예: 물리적인 카드)를 이용하여 두가지의 조합으로 인증하는 방식
+- 하드웨어 인증 : 자동차 키와 같은 방식
+
+
+**인증**
+![https://t1.daumcdn.net/cfile/tistory/99A7223C5B6B29F003](https://t1.daumcdn.net/cfile/tistory/99A7223C5B6B29F003)
+
+- 인증 매니저(Authentication Manager)가 인증에 대한 실제적 처리를 담당합니다.
+- 인증 매니저는 인증과 관련된 모든 정보를 UserDetails 타입으로 반환합니다.
+- 이를 위해서는, 어떻게 관련 정보를 처리해야 하는지 판단할 UserDetailsService를 이용합니다.
+- 따라서, 개발자가 해야 하는 것은 UserDetailsService 인터페이스를 구현하고 인증 매니저에 연결시켜주면 됩니다.
+
+**인가**
+
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fk.kakaocdn.net%2Fdn%2FnUewF%2FbtquCKBmNlf%2FvcbEydktTLvDBTaUoK2Sr1%2Fimg.png)
+
+유저의 요청을 AuthenticationFilter에서 Authentication 객체로 변환해 AuthenticationManager(ProviderManager)에게 넘겨주고, AuthenticationProvider(DaoAuthenticationProvider)가 실제 인증을 한 이후에 인증이 완료되면 Authentication객체를 반환해준다.
+
+- AbstractAuthenticationProcessingFilter : 웹 기반 인증요청에서 사용되는 컴포넌트로 POST 폼 데이터를 포함하는 요청을 처리한다. 사용자 비밀번호를 다른 필터로 전달하기 위해서 Authentication 객체를 생성하고 일부 프로퍼티를 설정한다.
+- AuthenticationManager : 인증요청을 받고 Authentication을 채워준다.
+- AuthenticationProvider : 실제 인증이 일어나고 만약 인증 성공시 Authentication 객체의 authenticated = true로 설정해준다.
+
+Spring Security 는 ProviderManager 라는 AuthenticationManager 인터페이스의 유일한 구현체를 제공한다. ProviderManager 는 하나 또는 여러 개의 AuthenticationProvider 구현체를 사용할 수 있다. AuthenticationProvider는 많이 사용되고 ProviderManager(AuthenticationManager 의 구현체) 와도 잘 통합되기 때문에 기본적으로 어떻게 동작하는 지 이해하는 것이 중요하다.
+
 
 ## DATABASE/SQL
 
