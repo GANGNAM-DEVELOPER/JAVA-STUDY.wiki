@@ -13,3 +13,21 @@ JVM으로 구동되는 프로그램의 경우, JVM이 프로그램 실행 전반
 - JVM에선 코드 실행과 메모리 제어를 위해, Java Byte Code(.class)를 OS에 맞게 기계어로 해석하는 단계가 필수적이다. 
 따라서 타 언어(ex C, C++)의 실행환경에 비해 속도가 느리다. 하지만 JIT(Just In Time)컴파일러를 통해 속도 이슈를 극복했다.
 
+## JVM Language (JVM에서 실행가능한 언어)
+Scala 
+
+Groovy 
+
+Clojure 
+
+Kotlin 
+
+Ceylon 
+
+Xtend 
+
+Fantom 
+
+X10 
+
+
