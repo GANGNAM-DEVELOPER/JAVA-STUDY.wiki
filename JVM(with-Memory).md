@@ -36,4 +36,52 @@ X10
 
 그리고 java 컴파일러는 .java 파일을 .class 라는 Java Byte Code로 컴파일한다. 
 
-이제부터 JVM이 작동된다. 아래 나오는 개념들은 모두 JVM 내의 구성요소이다.
+이제부터 JVM이 작동된다.
+***
+### Class Loader
+Class Loader(클래스 적재기)는 load, link, initialize 세 단계로 구성된 프로세스를 수행한다. 
+
+Loading
+
+ Java Byte Code를 Runtime Data Area 내의 Method Area로 적재
+
+Linking 
+
+ Java Byte Code가 자바 규칙을 따르는지 검증하고, 클래스에 정의된 
+
+필드, 메소드, 인터페이스들을 나타내는 데이터 구조를 준비하며 
+
+그 클래스가 참조하는 다른 클래스를 로딩한다.
+
+Initialization 
+
+ static block 의 초기화 및 static 데이터들을 할당한다.
+
+Class Loader가 수행되는 방식은 두가지로 나뉜다. 
+
+
+
+1. 로드타임 동적 로딩(load-time dynamic loading)
+
+
+
+.class 파일들을 로드하는 시점(로드타임)에 필요한 클래스들을 로드한다.
+
+
+
+2. 런타임 동적 로딩(run-time dynamic loading)
+
+
+
+로드타임 동적 로딩이 끝난 후 프로그램이 실행되면서(런타임) 필요한 
+
+
+
+클래스들을 로드한다.
+### Execution Engine
+Execution Engine(실행 엔진)은 Runtime Data Area의 Method Area에 적재된
+
+Java Byte Code를 기계어로 컴파일한 후 실행시킨다. (컴파일 과정에서 JIT 컴파일러가 
+
+사용된다.) 또한 메모리를 효율적으로 관리하기 위한 Garbage Collection을 수행한다.
+
