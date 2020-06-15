@@ -337,7 +337,42 @@ public class PersonDAO {
 
 ### AOP 설명해주세요
 
+#### AOP 개념
+
+- Cross Cutting Concert(횡단 관심사)를 한 곳에 모아서 처리하자
 - 인증 처리 혹은 공통 로그 수집과 같은 횡단 관심사를 AOP를 통해서 구현
+
+#### AOP를 사용하지 못하는 경우?
+
+> 소프트웨어 개발시 소스코드의 규모가 커지면 로깅이나 캐시와 같이 비즈니스 로직과 무관한 내용이 코드에 포함
+
+#### AOP를 이용하지 못하면 생기는 문제
+
+- DRT(Do not Repeat Yourself)
+- 변경에 취약하다.
+
+#### AOP 원리
+
+![](https://images.velog.io/images/pa324/post/7888d752-2237-4870-951a-6986f26163e9/image.png)
+![](https://images.velog.io/images/pa324/post/385ab129-368c-472c-accb-69e687a2bfda/image.png)
+
+
+- Proxy를 이용한 AOP 구현
+  - Proxy는 타겟을 감싸서 타겟의 요청을 대신 받아주는 Wrapping 오브젝트
+  - 호출자에서 타겟을 호출하면 타겟이 아닌 타겟을 감싸고 있는 Wrapping 오버젝트가 호출되어서 전처리,후처리 등을 진행
+  
+  - Dynamic Proxy 
+     - 인터페이스에만 적용가능
+     - java 리플렉션을 이용해서 객체를 만든다.
+     
+  - CGLIB 
+     - 클래스에 적용가능 (final 클래스에는 적용 불가)
+     - BCI를 통해 바이트코드를 조작해서 프록시 객체를 만든다.
+     - 스프링 부트는 기본적으로 cglib 프록시를 사용하도록 설정되어 있다.
+     - cglib가 조금 더 빠르고 예외를 발생시킬 가능성이 낮다.
+
+
+
   
     
 ### PSA
