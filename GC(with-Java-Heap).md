@@ -33,9 +33,10 @@ PermGen 영역이 사라졌다. 그리고 PermGen이 담당하던 역할을 다�
 - 수정될 필요가 있는 데이터(static Object나 상수화된 String Object)
 - 수정될 필요가 없는 데이터(class, method 등의 메타데이터)
 
-수정될 필요가 있는 데이터는 Heap으로 옮겨 최대한 GC의 대상이 되도록 했고 수정될 필요가 없는 데이터는 
-OS가 Native Memory에서 직접 관리하도록 위임했다. 이 Memory Area를 Metaspace라고 부른다.
-이 변화는 PermGen영역의 size 제한을 없애기 위한 것이 목적이다. Metaspace가 Native memory에 위치함으로써 
+수정될 필요가 있는 데이터는 Heap으로 옮겨 최대한 GC의 대상이 되도록 했고 
+수정될 필요가 없는 데이터는 OS가 Native Memory에서 직접 관리하도록 위임했다. 
+이 Memory Area를 Metaspace라고 부른다. 이 변화는 PermGen영역의 size 제한을 
+없애기 위한 것이 목적이다. Metaspace가 Native memory에 위치함으로써 
 개발자는 영역 확보의 상한을 크게 의식할 필요가 없어지게 되었다.
 ```
 Heap의 자세한 구성은 아래 GC의 동작을 이해하면 더욱 쉽게 알 수 있다.
@@ -52,9 +53,10 @@ Heap의 자세한 구성은 아래 GC의 동작을 이해하면 더욱 쉽게 �
 
 ```
 Mark
-GC가 JVM stack의 모든 변수를 스캔하면서 각각이 힙 메모리의 어떤 인스턴스를 참조하고 있는지 찾음. 
-발견된 인스턴스 또한 어떤 인스턴스를 참조하고 있는지 찾음.
-이 작업이 수행되면 모든 스레드는 중단되는데, 이를 'stop the world'라고 부름(System.gc() 호출을 가볍게 보면 안될것)
+GC가 JVM stack의 모든 변수를 스캔하면서 각각이 힙 메모리의 어떤 인스턴스를 
+참조하고 있는지 찾음. 발견된 인스턴스 또한 어떤 인스턴스를 참조하고 있는지 찾음.
+이 작업이 수행되면 모든 스레드는 중단되는데, 이를 'stop the world'라고 부름
+(System.gc() 호출을 가볍게 보면 안될것)
 ```
 ```
 Sweep
@@ -65,17 +67,20 @@ Mark되지 않은 인스턴스들을 제거
 Young Generation
 
 - Eden 
-인스턴스들이 최초로 생성되는 공간. 이 영역이 가득차게 되면 Reachable 인스턴스들은 Survivor 0 으로 옮겨진다. 
-이를 MinorGC라고 한다. 반면 Unreachable 인스턴스들은 MinorGC가 실행될 때 삭제된다.
+인스턴스들이 최초로 생성되는 공간. 이 영역이 가득차게 되면 Reachable 인스턴스들은 
+Survivor 0 으로 옮겨진다. 이를 MinorGC라고 한다. 
+반면 Unreachable 인스턴스들은 MinorGC가 실행될 때 삭제된다.
 
 - Survivor 0 
-MinorGC가 한번 발생한 뒤 두번째 발생하게 되면 기존에 Survivor 0에 있었던 인스턴스 중 Reachable 인스턴스들은 
-Survivor 1로 옮겨지고Unreachable 인스턴스들은 삭제된다. 옮겨질 때 각 인스턴스이 가지고 있는 고유의 age값이 증가한다.
+MinorGC가 한번 발생한 뒤 두번째 발생하게 되면 기존에 Survivor 0에 있었던 인스턴스 중 
+Reachable 인스턴스들은 Survivor 1로 옮겨지고Unreachable 인스턴스들은 삭제된다. 
+옮겨질 때 각 인스턴스이 가지고 있는 고유의 age값이 증가한다.
 
 - Survivor 1
-MinorGC가 세번 째 발생하게 되면 Survivor 1에 있었던 인스턴스들이 다시 Survivor 0 으로 옮겨지고 삭제된다.
-이때도 각 age값이 증가한다. 인스턴스들이 Survivor 0 <-> Survivor 1 이동을 반복하고, 각 age값들이 특정 기준을 넘어서면
-그 인스턴스들은 Old Generation으로 이동한다. 이를 Promotion 단계라고 한다.
+MinorGC가 세번 째 발생하게 되면 Survivor 1에 있었던 인스턴스들이 다시 Survivor 0로 
+옮겨지고 삭제된다. 이때도 각 age값이 증가한다. 인스턴스들이 Survivor 0 <-> Survivor 1 이동을 
+반복하고, 각 age값들이 특정 기준을 넘어서면 그 인스턴스들은 Old Generation으로 이동한다. 
+이를 Promotion 단계라고 한다.
 ```
 ```
 - Old Generation
