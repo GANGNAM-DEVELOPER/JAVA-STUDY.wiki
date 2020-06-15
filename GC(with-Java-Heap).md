@@ -48,14 +48,16 @@ Heap의 자세한 구성은 아래 GC의 동작을 이해하면 더욱 쉽게 �
 
 이 방식을 Mark and Sweep 이라고 한다.
 
-> Mark
-> > GC가 JVM stack의 모든 변수를 스캔하면서 각각이 힙 메모리의 어떤 인스턴스를 참조하고 있는지 찾음. 
-> > 발견된 인스턴스 또한 어떤 인스턴스를 참조하고 있는지 찾음.
-> > 이 작업이 수행되면 모든 스레드는 중단되는데, 이를 'stop the world'라고 부름(System.gc() 호출을 가볍게 보면 안될것)
-
-> Sweep
-> > Mark되지 않은 인스턴스들을 제거
-
+```
+Mark
+GC가 JVM stack의 모든 변수를 스캔하면서 각각이 힙 메모리의 어떤 인스턴스를 참조하고 있는지 찾음. 
+발견된 인스턴스 또한 어떤 인스턴스를 참조하고 있는지 찾음.
+이 작업이 수행되면 모든 스레드는 중단되는데, 이를 'stop the world'라고 부름(System.gc() 호출을 가볍게 보면 안될것)
+```
+```
+Sweep
+Mark되지 않은 인스턴스들을 제거
+```
 ## Garbage Collection 실행 과정(with Heap Memory)
 ```
 Young Generation
