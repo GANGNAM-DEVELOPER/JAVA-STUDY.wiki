@@ -72,6 +72,8 @@ Survivor 1로 옮겨지고Unreachable 인스턴스들은 삭제된다. 옮겨질
 MinorGC가 세번 째 발생하게 되면 Survivor 1에 있었던 인스턴스들이 다시 Survivor 0 으로 옮겨지고 삭제된다.
 이때도 각 age값이 증가한다. 인스턴스들이 Survivor 0 <-> Survivor 1 이동을 반복하고, 각 age값들이 특정 기준을 넘어서면
 그 인스턴스들은 Old Generation으로 이동한다. 이를 Promotion 단계라고 한다.
-
+```
+```
 - Old Generation
 Promotion 단계가 반복되면서 Old Generation이 가득 차게 되면 MajorGC가 발생하게 된다
+```
