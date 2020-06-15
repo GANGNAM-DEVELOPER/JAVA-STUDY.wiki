@@ -214,11 +214,8 @@ AOP는 문제를 해결하기 위한 핵심 관심 사항과 전체에 적용되
 - **readOnly :** 기본값 false. 현재 해당 그 트랜잭션 내에서 데이터를 읽기만 할건지 설정. 이걸 설정하면 DB 중에 read 락과 write 락을 따로 쓰는 경우 해당 트랜잭션에서 의도치 않게 데이터를 변경하는 일을 막아줌.
 성능을 최적화하기 위해 사용할 수도 있고 특정 트랜잭션 작업 안에서 쓰기 작업이 일어나는 것을 의도적으로 방지하기 위해 사용할 수도 있다.
 일반적으로 읽기 전용 트랜잭션이 시작된 이후 INSERT, UPDATE, DELETE 같은 쓰기 작업이 진행되면 예외가 발생한다.
+
 - **rollbackFor / noRollbackFor :**
-
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a09d60c1-031f-4911-9913-fd6acbe61e92/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a09d60c1-031f-4911-9913-fd6acbe61e92/Untitled.png)
-
-
 트랜잭션은 `UnchekedException` 발생시 기본으로 roll-back 처리함.
 만약 체크 예외가 발생해도 롤백하고 싶으면 `rollbackFor = IOException.class` 와 같이 명시
 반대로 `Unchecked Exception`이 발생해도 롤백을 안하고 싶으면 `noRollbackFor = NullPointerException.class`와 같이 명시
