@@ -14,12 +14,14 @@
 
 ```
 Java 8 이전
-Java 8 이전에는 Metaspace라고 지칭된 영역 대신에 PermGen(Permanat Generation Space)라고 불리는 영역이 존재했었다. 
-이 영역은 클래스의 메타 정보와 GC에서 살아남은 객체들, 그리고 static 변수들의 '값'을 가지고 있는 공간이다.
-생각해보면, Method Area와 역할이 동일해보인다. 사실 Method Area는 논리적으로(logicaly) PermGen 안에 포함된다. 
+Java 8 이전에는 Metaspace라고 지칭된 영역 대신에 PermGen(Permanat Generation Space)라고 
+불리는 영역이 존재했었다. 이 영역은 클래스의 메타 정보와 GC에서 살아남은 객체들, 그리고 
+static 변수들의 '값'을 가지고 있는 공간이다. 생각해보면, Method Area와 역할이 동일해보인다. 
+사실 Method Area는 논리적으로(logicaly) PermGen 안에 포함된다. 
 
-그리고 JVM을 실행할 때 < -XX:PermSize : 초기 Perm size -XX:MaxPermSize : 최대 Perm size >
-이러한 옵션을 추가하면 PermGen의 사이즈를 설정할 수 있다. (아마 Method Area의 크기도 특정한 비율로 같이 조절되지 않을까 싶다)
+그리고 JVM을 실행할 때, -XX:PermSize : 초기 Perm size -XX:MaxPermSize : 최대 Perm size
+이러한 옵션을 추가하면 PermGen의 사이즈를 설정할 수 있다. 
+(아마 Method Area의 크기도 특정한 비율로 같이 조절되지 않을까 싶다)
 
 또한 Heap처럼 PermGen도 메모리 공간 오류가 발생할 수 있다.
 - Exception in thread “main”: java.lang.OutOfMemoryError: Java heap spac
