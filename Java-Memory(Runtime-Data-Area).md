@@ -23,11 +23,9 @@ Java의 PC Register는 CPU 내의 기억장치인 레지스터와는 다르게 �
 
 현재 수행 중인 JVM Instruction 의 주소를 가진다
 ### JVM stack (Thread별로 1개씩 존재)
-Thread의 Method가 호출될 때 수행 정보(메소드 호출 주소, 매개 변수, 지역 변수, 
+Thread의 Method가 호출될 때 수행 정보(메소드 호출 주소, 매개 변수, 지역 변수, 연산 스택)가 
 
-연산 스택)가 Frame 이라는 단위로 JVM stack에 저장된다.
-
-그리고 Method 호출이 종료될 때 stack에서 제거된다.
+Frame 이라는 단위로 JVM stack에 저장된다. 그리고 Method 호출이 종료될 때 stack에서 제거된다.
 ### Native Method stack (Thread별로 1개씩 존재)
 Java 외의 언어로 작성된 네이티브 코드들을 위한 stack 
 
