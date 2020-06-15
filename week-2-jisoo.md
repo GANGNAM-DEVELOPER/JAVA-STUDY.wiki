@@ -196,11 +196,35 @@ AOP는 문제를 해결하기 위한 핵심 관심 사항과 전체에 적용되
 
 ### @Transactional의 옵션
 
-- 격리 레벨 (isolation-level) :
-- 트랜잭션 전파 옵션(propagation) :
-- readOnly : 
-- rollbackFor / noRollbackFor : 
-- timeout : 
+- **격리 레벨 (isolation-level) : 다른 트랜잭션과의 동시 접속 방법을 제어**
+- `ISOLATION_DEFAULT` : DB의 기본 격리 수준 (기본값)
+- `ISOLATION_READ_UNCOMMITTED` : 다른 트랜잭션이 아직 커밋하지 않은 수정 데이터를 볼수 있다. 트랜잭션 기능 거의 수행 안함.
+- `ISOLATION_READ_COMMITTED` : 대부분 DB의 기본 수준. **다른 트랜잭션이 커밋하지 않은 데이터는 읽을 수 없다.** 하지만 어떤 느랜잭션이 특정 데이터를 읽은 상태에서 다른 트랜잭션이 해당 데이터를 **수정 가능**
+- `ISOLATION_REPEATABLE_READ` : 트랜잭션 내에서 일단 한 번 데이터를 읽어오면 다시 읽어올 때마다 동일한 데이터를 읽어온다. **한 트랜잭션이 읽은 데이터를 다른 트랜잭션이 수정할 수 없지만 새 데이터를 삽입할 수는 있으며**, 새로 삽입된 데이터는 다른 트랜잭션에서도 읽을 수 있다.
+- `ISOLATION_SERIALIZABLE` : 모든 트랜잭션은 하나씩 차례대로 실행되는 것처럼 처리. 가장 비용이 크로 신뢰할 수 있는 격리 수준.
+
+- **트랜잭션 전파 옵션(propagation)** 
+- `PROPAGATION_REQUIRED` : 이미 존재하는 트랜잭션을 지원하고, 트랜잭션이 없으면 새 트랜잭션 시작 (기본값)
+- `PROPAGATION_SUPPORTS` : 이미 존재하는 트랜잭션을 지원하고, 트랜잭션이 없으면 비트랜잭션으로 실행
+- `PROPAGATION_MANDATORY` : 이미 존재하는 트랜잭션을 지원하고, 진행 중인 트랜잭션이 없으면 예외를 던짐.
+- `PROPAGATION_REQUIRES_NEW` : 항상 새로운 트랜잭션을 시작. 진행 중인 트랜잭션이 있다면 해당 트랜잭션은 일시적으로 중단됨.
+- `PROPAGATION_NOT_SUPPORTED` : 진행 중인 트랜잭션과 함께 실행 불가. 항상 비트랜잭션으로 실행하고 기존 트랜잭션을 일시 중단
+- `PROPAGATION_NEVER` : 진행 중인 트랜잭션이 있더라도 항상 비트랜잭션으로 실행된다. 진행 중인 트랜잭션이 있다면 예외를 던짐.
+- `PROPAGATION_NESTED` : 진행 중인 트랜잭션이 있는 경우 중첩 트랜잭션으로 실행됩니다. 진행 중인 트랜잭션이 없으면`PROPAGATION_REQUIRED`로 설정됨.
+- **readOnly :** 기본값 false. 현재 해당 그 트랜잭션 내에서 데이터를 읽기만 할건지 설정. 이걸 설정하면 DB 중에 read 락과 write 락을 따로 쓰는 경우 해당 트랜잭션에서 의도치 않게 데이터를 변경하는 일을 막아줌.
+성능을 최적화하기 위해 사용할 수도 있고 특정 트랜잭션 작업 안에서 쓰기 작업이 일어나는 것을 의도적으로 방지하기 위해 사용할 수도 있다.
+일반적으로 읽기 전용 트랜잭션이 시작된 이후 INSERT, UPDATE, DELETE 같은 쓰기 작업이 진행되면 예외가 발생한다.
+- **rollbackFor / noRollbackFor :**
+
+![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a09d60c1-031f-4911-9913-fd6acbe61e92/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a09d60c1-031f-4911-9913-fd6acbe61e92/Untitled.png)
+
+
+트랜잭션은 `UnchekedException` 발생시 기본으로 roll-back 처리함.
+만약 체크 예외가 발생해도 롤백하고 싶으면 `rollbackFor = IOException.class` 와 같이 명시
+반대로 `Unchecked Exception`이 발생해도 롤백을 안하고 싶으면 `noRollbackFor = NullPointerException.class`와 같이 명시
+
+- **timeout : (기본값은 별도 timeout이 없음 = -1)** 
+지정한 시간 내에 해당 메소드 수행이 완료되이 않은 경우 
 
 ## 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
 
