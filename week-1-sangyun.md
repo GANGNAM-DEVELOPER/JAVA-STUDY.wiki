@@ -326,12 +326,23 @@ public class PersonDAO {
   - 하나의 Bean 정의에 대해서 하나의 HTTP Session의 생명주기 안에 단 하나의 객체만 존재한다.
 - global session
   - 하나의 Bean 정의에 대해서 하나의 global HTTP Session의 생명주기 안에 단 하나의 객체만 존재한다.
-  
+
+### Dependency Injection 방법 설명
+
+- Field Injection
+- Setter Based Injection
+- Constructor based Injection
+
+Constructor based Injection을 사용하자
+
+- IoC컨테이너와 느슨한 결합을 통해 컨테이너 없이도 테스트가 가능하도록 한다. (POJO)
+- final을 선언할 수 있어서 불변하게 만들 수 있다. (실행 중에 객체가 변하는 것을 막을 수 있다.)
+- 순환 참조가 발생하는 경우 애플리케이션이 구동되지 않는다. (사전에 감지 가능)
   
 ### 주입대상이 여러개인 경우 어떻게 할까?
 
 - @Autowired 어노테이션으로 객체를 주입할 경우 컨테이너에서 주입할 대상이 여러개인 경우 의존성을 주입하지 못하는 문제가 발생
-- @Autowired 어노테이션은 Type을 기준으로 주입할 객체를 정하기 때문에 같은 Type이 여러개인경우 에러가 발생한다.
+  - 어떤 인터페이스를 구현한 구현체가 2개 있을경우 @Autowired는 Type을 기준으로 주입 객체를 정하기 때문에 에러를 발생시킨다.
 - @Qualifier은 같은 타입에 대해서 여러개의 bean객체가 있을경우 @Qualifier 어노테이션의 유무를 확인해서 조건에 만족하는 객체를 주입한다.
 - @Primary는 같은 타입에 대해서 여러개의 bean 객체가 있을경우 그 중 @Primary 어노테이션이 적용된 객체만 우선순위로 잡아서 주입이 된다.
 
@@ -353,7 +364,6 @@ public class PersonDAO {
 
 #### AOP 원리
 
-![](https://images.velog.io/images/pa324/post/7888d752-2237-4870-951a-6986f26163e9/image.png)
 ![](https://images.velog.io/images/pa324/post/385ab129-368c-472c-accb-69e687a2bfda/image.png)
 
 
