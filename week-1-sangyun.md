@@ -41,8 +41,6 @@
 
 young generation은 eden 영역과 survivor영역으로 구분 한다. 새로운 객체 대부분은 eden 영역에 올라가고 더이상 사용하지 않는 객체는 GC당하고 살아 남는 객체는 survivor로 이동시킨다. 
 이때, survivor 영역이 꽉 차면 그중 살아남은 객체는 다른 survivor로이동 시킨다. 이 과정을 반복하면서 살아남은 객체는 old generation으로 이동한다.
-
-
 ![](https://images.velog.io/images/pa324/post/01130407-9be2-45fc-bfd4-90c23269e6fd/image.png)
 
 
@@ -54,16 +52,12 @@ young generation은 eden 영역과 survivor영역으로 구분 한다. 새로운
 - Old 영역에서 살아 있는 객체를 식별(Mark)
 - heap 앞 부분부터 확인하여 살아있는 것만 남긴다(Sweep)
 - 각 객체들이 연속되게 쌓이도록 힙의 가장 앞부분부터 채워서 객체가 존재하는 부분과 존재하지 않는 부분으로 구분한다(Compaction)
-
-
 ![](https://images.velog.io/images/pa324/post/c4b72c43-d85b-4bf0-a1d2-b49b06d453c8/image.png)
 
 #### Parallel GC
 
 - Serial GC와 같은 방식이지만 GC를 처리하는 스레드가 여러개이다.
 - 메모리와 CPU 코어가 많을때 유리하다.
-
-
 ![](https://images.velog.io/images/pa324/post/10a31a24-8886-4a5b-bf15-186ed8f190e0/image.png)
 
 
@@ -89,8 +83,6 @@ young generation은 eden 영역과 survivor영역으로 구분 한다. 새로운
 - remark
 - cleanup
 - copy
-
-
 
 
 ![](https://images.velog.io/images/pa324/post/cfd76ea2-7df2-45b2-b1f8-43abe0bd8057/image.png)
@@ -133,14 +125,224 @@ https://mirinae312.github.io/develop/2018/06/04/jvm_gc.html
 
 ## 스프링의 특징에 대해서 사용 사례를 빗대어 설명하시오
 
+### Dipendency Injection이 필요한 이유?
 
-- AOP
-  - 인증 처리 혹은 공통 로그 수집과 같은 횡단 관심사를 AOP를 통해서 구현
-- DI  
-  - 객체간의 의존관계를 Dependency Injection을 통해서 수행한다.
+- 일반적으로 엔터프라이즈 애플리케이션을 개발할때 하나의 처리를 수행하기 위해 여러개의 컴포넌트를 조합해서 구현하는 경우가 많다.
+- 코드의 복잡성이 올라가게되면 컴포넌트들간의 결합도가 심해지고 높은 결합도로 인해서 테스트하기 힘들어지고 변경하기 힘들어진다.
+- 컴포넌트를 구성하는 인스턴스의 생성과 의존 관계의 연결 처리를 해당 소스코드가 아닌 DI 컨테이너가 대시 해준다.
+
+
+### DI 컨테이너를 이용해서 인스턴스 관리시 장점은?
+
+- 인스턴스의 스코프를 제어
+- 인스턴스의 생명주기를 제어
+- AOP 방식으로 공통 기능을 집어넣을 수 있다.
+- 의존하는 컴포넌트 간의 결합도를 낮춰서 단위테스트를 쉽게 만든다.
+
+
+  
+
+### BeanFactory, ApplicationContext ?
+
+- BeanFactory는 스프링 설정파일(applicaitonContext.xml)에 등록된 bean 객체를 생성하고 관리하는 가장 기본적인 컨테이너 기능만 제공한다. 또한, 컨테이너가 구동될 때 객체를 생성하는 것이 아니라 클라이언트로부터의 요청에 의해서만 객체를 생성한다.(지연 로딩)
+
+- ApplicationContext는 BeanFactory를 상속하였는데 BeanFactory기능에 더해 트랜잭션 관리나 메시지 기반의 다국어 처리등의 기능을 제공한다. 컨테이너가 구동되는 시점에 bean에 등록되어 있는 클래스들을 객체화하는 즉시 로딩 방식으로 동작.
+
+- ApplicationContext의 구현체인 AnnotationConfigApplicationContext 클래스를 이용해서 애노테이션 기반의 설정이 가능하게 되었다.
+
+### Bean의 생명주기를 설명해주세요
+
+- Initialize : Bean Object가 생성되고 DI를 마친 후 실행되는 메서드
+- @PostConstruct : 초기화 하고 싶은 메서드에 @PostConstruct 어노테이션을 붙이면 스프링이 해당 메서드를 초기화 
+- @Bean(initMethod) : @Bean어노테이션의 initMethod 속성을 이용해 초기화 메서드를 지정할 수 있다.
+- InitializingBean : InitializingBean 인터페이스를 구현하면 스프링이 afterPropertiesSet 메서드를 초기화시에 호출한다.
+- @PreDestory : 컨테이너가 종료 될 때 실행하고 싶은 메서드에 해당 어노테이션을 붙이면 된다.
+- DisposableBean : DisposableBean인터페이스를 구현하면 스프링이 destroy메서드를 호출
+- @Bean(destoryMethod) : destroyMethod 속성을 이용해 컨테이너 종료시 실행하고자 하는 메서드를 지정할 수 있다. 
+- close & shutDown : DisposableBeanAdapter에 의해 실행
+
+### Bean 스코프를 설명해주세요
+
+- Singleton
+
+  - 스프링 빈(Beam)은 기본적으로 singleton 타입으로 생성이된다. singleton 빈은 스프링 컨텍스트에 하나의 인스턴스만 존재한다. 따라서 아래결과처럼  applicationContext.getBean()으로 같은 타입을 2개 가지고와도 두개의 해쉬코드는 같음을 알 수 있다. 
+  
+```java
+package com.spring.core.springcore;
+
+import com.spring.core.springcore.basic.BinarySearchimpl;
+import com.spring.core.springcore.basic.BubbleSortAlgorithm;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ConfigurableApplicationContext;
+
+@SpringBootApplication
+public class SpringCoreApplication {
+
+	public static void main(String[] args) {
+
+		/**
+		 * How to check beans in Spring Framework
+		 *
+		 * 1. What are the beans? @Component annotation
+		 * 2. What are the dependencies of a bean? @Autowired annotation
+		 * 3. Where to search for beans? package com.spring.core.springcore에 위치한 SpringCoreApplication 클래스의 @SpringBootApplication 어노테이션에 의해 컴포넌트 스캔이 실행된다.
+		 */
+
+
+		ApplicationContext applicationContext =
+				SpringApplication.run(SpringCoreApplication.class, args);
+
+
+		//singleton bean
+		BinarySearchimpl binarySearch1 = applicationContext.getBean(BinarySearchimpl.class);
+
+		//singleton bean
+		BinarySearchimpl binarySearch2 = applicationContext.getBean(BinarySearchimpl.class);
+
+		//same hashCode  because of singleton bean
+		System.out.println(binarySearch1 == binarySearch2);
+
+	}
+
+}
+
+```
+  
+  
+- Prototype
+
+  - 싱글톤 빈은 어디에서 빈을 주입받던 항상 동일한 빈을 주입받게 된다. 하지만, 빈 주입마다 새로운 빈을 생성해야할 필요가 있을경우에는 Prototype 빈을 생성해야한다. Prototype 으로 빈을 생성하면 빈을 주입할때마다 새로운 인스턴스가 생성된다. @Scope 어노테이션으로 타입을 설정하면 설정된 타입으로 빈이 생성된다.
+   - 싱글톤으로 생성된 A 빈에 프로토타입인 B 빈을 주입하면 A빈 자체가 단 한번만 생성되기 때문에 B또한 항상 동일한 빈을 사용하는 현상이 발생할 수 있다.
+
+```java
+package com.spring.core.springcore.basic;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+@Scope(ConfigurableBeanFactory.SCOPE_SINGLETON)
+public class BinarySearchimpl{
+
+    @Autowired
+    @Qualifier("quick")
+    private SortAlgorithm sortAlgorithm;
+
+    public int binarySearch(int [] numbers, int numberToSearchFor) {
+        int [] sortedNumbers = sortAlgorithm.sort(numbers);
+        return 3;
+    }
+
+}
+
+```
+
+```java
+package com.spring.core.springcore;
+
+import com.spring.core.springcore.scope.PersonDAO;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+
+@SpringBootApplication
+public class SpringCoreScopeApplication {
+
+    private static Logger logger = LoggerFactory.getLogger(SpringCoreScopeApplication.class);
+
+    public static void main(String[] args) {
+
+
+
+
+        ApplicationContext applicationContext =
+                SpringApplication.run(SpringCoreBasicApplication.class, args);
+
+        PersonDAO personDao1 =
+                applicationContext.getBean(PersonDAO.class);
+        PersonDAO personDao2 =
+                applicationContext.getBean(PersonDAO.class);
+
+        logger.info("{}", personDao1.getJdbcConnection());
+        logger.info("{}", personDao2.getJdbcConnection());
+        logger.info("{}", personDao1);
+        logger.info("{}", personDao2);
+
+    }
+
+}
+
+```
+
+```java
+package com.spring.core.springcore.scope;
+
+
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+public class JdbcConnection {
+
+
+    public JdbcConnection() {
+        System.out.println("JDBC Connection");
+    }
+}
+package com.spring.core.springcore.scope;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+public class PersonDAO {
+    @Autowired
+    JdbcConnection jdbcConnection;
+
+    public JdbcConnection getJdbcConnection() {
+        return jdbcConnection;
+    }
+
+    public void setJdbcConnection(JdbcConnection jdbcConnection) {
+        this.jdbcConnection = jdbcConnection;
+    }
+}
+```
+
+- Request
+  - request 단위마다 새 인스턴스를 생성한다. 
+- Session
+  - 하나의 Bean 정의에 대해서 하나의 HTTP Session의 생명주기 안에 단 하나의 객체만 존재한다.
+- global session
+  - 하나의 Bean 정의에 대해서 하나의 global HTTP Session의 생명주기 안에 단 하나의 객체만 존재한다.
+  
+  
+### 주입대상이 여러개인 경우 어떻게 할까?
+
+- @Autowired 어노테이션으로 객체를 주입할 경우 컨테이너에서 주입할 대상이 여러개인 경우 의존성을 주입하지 못하는 문제가 발생
+- @Autowired 어노테이션은 Type을 기준으로 주입할 객체를 정하기 때문에 같은 Type이 여러개인경우 에러가 발생한다.
+- @Qualifier은 같은 타입에 대해서 여러개의 bean객체가 있을경우 @Qualifier 어노테이션의 유무를 확인해서 조건에 만족하는 객체를 주입한다.
+- @Primary는 같은 타입에 대해서 여러개의 bean 객체가 있을경우 그 중 @Primary 어노테이션이 적용된 객체만 우선순위로 잡아서 주입이 된다.
+
+### AOP 설명해주세요
+
+- 인증 처리 혹은 공통 로그 수집과 같은 횡단 관심사를 AOP를 통해서 구현
+  
     
-- PSA
-  - Spring Data JPA를 사용하면 데이터베이스 벤더에 종속되지 않게 코드를 작성할 수 있다. DB를 교체해도 코드 변화는 없다. 
+### PSA
+  
+  Spring Data JPA를 사용하면 데이터베이스 벤더에 종속되지 않게 코드를 작성할 수 있다. DB를 교체해도 코드 변화는 없다. 
 
 ## 스프링의 서비스 추상화란 무엇인지 설명하시오
 
@@ -148,12 +350,15 @@ https://mirinae312.github.io/develop/2018/06/04/jvm_gc.html
 
 ![](https://images.velog.io/images/pa324/post/762d064e-380e-4e9c-84fa-2855225c396c/image.png)
 
+> Spring이 제공하는 다양한 인터페이스 Service Abstraction 덕분에 기술이 변하더라도 코드의 변경은 거의 없다.
+
 
 - PSA(Portable Service Abstraction)
 - 환경과 구현 기술의 변경과 무관하게 일관된 방식으로 기술을 다룰 수 있게 지원
 - 엔터프라이즈 애플리케이션에 사용되는 다양한 기술의 서비스 추상화 제공
 	- 트랜잭션,캐시,메일,메시징
 - POJO기반 순수 객체(비즈니스 오브젝트)는 스프링이 제공하는 서비스 추상화(캐시매니저)로 캐시를 제어
+- @Cacheable와 같으 어노테이션을 이용하여 구현체는 신경 쓰지 않고 기술을 바꾸어 상요할 수 있다.
 - 구현기술이 변경되더라도 비즈니스 오브젝트에는 영향 주지 않는다.
 
 ---
