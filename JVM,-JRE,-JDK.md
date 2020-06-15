@@ -9,7 +9,7 @@
 ## JDK란?
 - Java Development Kit의 줄임말
 - JRE와 javac, jconsole, jhat 등의 개발에 필요한 툴을 포함하고 있다. 
-- JDK를 다운로드받아 Java Byte Code(.class)를 실행시킬 수 있고 .java파일을 컴파일
+- JDK를 다운로드받아 Java Byte Code(.class)를 실행시킬 수 있고 .java파일을 컴파일할 수 있다.
 *** 
 ## JVM을 왜 알아야 할까?
 어떤 프로그램을 효율적으로 사용하려면 그 프로그램의 실행 환경 구성을 알아야 한다. 
