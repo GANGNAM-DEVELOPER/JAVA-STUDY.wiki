@@ -1,11 +1,11 @@
 # SPRING
-[Question 1] Spring의 AOP의 특징과 어드바이스 종류와 사용된 proxy 패턴에 대해 설명해보세요.
-[Answer 1] AOP는 여기저기 흩어진 코드를 한곳에 모아라 라는 의미를 떠올릴 수 있습니다. 
+* [Question 1] Spring의 AOP의 특징과 어드바이스 종류와 사용된 proxy 패턴에 대해 설명해보세요.
+* [Answer 1] AOP는 여기저기 흩어진 코드를 한곳에 모아라 라는 의미를 떠올릴 수 있습니다. 즉 흩어져있는 코드를 한곳에 모으는 코딩 기법으로 설명할 수 있을 것 같습니다.   
   
 
-[Question 2]
-스프링에서 @Transactional은 어떻게 동작하며 어떤 옵션이 있는가?
-[Answer 2]
+* [Question 2]
+* 스프링에서 @Transactional은 어떻게 동작하며 어떤 옵션이 있는가?
+* [Answer 2]
 
 [Question 3]
 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
