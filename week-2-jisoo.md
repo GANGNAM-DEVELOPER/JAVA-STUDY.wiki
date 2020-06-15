@@ -224,7 +224,18 @@ AOP는 문제를 해결하기 위한 핵심 관심 사항과 전체에 적용되
 지정한 시간 내에 해당 메소드 수행이 완료되이 않은 경우 
 
 ## 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
+### Spring security 인증관련 architecture
 
+![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/693c9287-316f-4b7e-b128-a5eae6ce411d/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/693c9287-316f-4b7e-b128-a5eae6ce411d/Untitled.png)
+
+### spring security는 세션-쿠키방식으로 인증한다.
+
+1. 유저가 로그인을 시도 (http request)
+2. `AuthenticationFilter` 에서부터 위와같이 user DB까지 타고 들어감
+3. DB에 있는 유저라면 `UserDetails` 로 꺼내서 유저의 session 생성
+4. spring security의 **인메모리 세션저장소**인 `SecurityContextHolder` 에 저장
+5. 유저에게 `session ID`와 함께 응답을 내려줌
+6. 이후 요청에서는 **요청 쿠키**에서 `JSESSIONID`를 까봐서 검증 후 유효하면 `Authentication`를 쥐어준다.
 
 ## SQL의 HINT를 설명해주세요.
 ## memcached보다 redis의 공통점과 차이점은?
