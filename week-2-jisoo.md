@@ -64,7 +64,7 @@ Object 클래스의 `equals()`는 위와 같은 기능으로써 이 메소드는
 자바에서는 두 객체를 동등 비교할 때 `equals()` 메소드를 흔히 사용한다. equals() 메소드는 두 객체를 비교해서 논리적으로 동등하면 true를 리턴하고 그렇지 않으면 false를 리턴한다. 
 
 논리적으로 동등하다는것은 `둘의 참조값이 다르더라도 객체 내부 value는 같다는것`을 의미한다. 
-이 equals함수를 재정의한 대표적인예가 `String class`이다. String class는 equals() 메소드를 재정의해서 번지비교가 아닌 `문자열 '값'을 비교`한다.
+이 equals함수를 재정의한 대표적인 예가 `String class`이다. String class는 equals() 메소드를 재정의해서 번지비교가 아닌 `문자열 '값'을 비교`한다.
 
 - **동일성** 비교는 `==` 비교다. 객체 인스턴스의 주소 값을 비교한다.
 - **동등성** 비교는 `equals()` 메소드를 사용해서 객체 내부의 값을 비교한다.
@@ -86,7 +86,8 @@ Object 클래스의 `equals()`는 위와 같은 기능으로써 이 메소드는
 > Serial GC 적용을 위한 JVM 옵션 : -XX:+UseSerialGC
 
 Serial 이란 단어의 의미인 ‘순차적인’ GC 방식이다.
-
+Young 영역에서의 GC는 이전에 설명한 방식을 사용한다. (Eden, Survivor1, Survivor2로의 이동)
+Old 영역의 GC는 mark-sweep-compact이라는 알고리즘을 사용한다.
 Serial GC 그리고 다음에 나오는 Parallel GC 를 이해하기 위해서는 **Mark-Sweep-Compaction** 알고리즘을 알아두어야 할 필요가 있다.
 
 > Mark-Sweep-CompactionMark-Sweep-Compaction 이란 서로다른 다양한 GC에서 사용되는 알고리즘이다. 기본적인 GC 과정이라고 생각하면 좋을것이다.GC가 사용되지 않는 객체를 메모리에서 제거하는 과정인만큼, GC 대상객체를 식별하고 제거하며 객체가 제거되어 파편화된 메모리 영역을 앞에서부터 채워나가는 작업을 수행하게 된다.사용되지 않는 객체를 식별하는 작업 (Mark)사용되지 않는 객체를 제거하는 작업 (Sweep)파편화된 메모리 영역을 앞에서부터 채워나가는 작업 (Compaction)Compaction 작업의 경우 Windows의 디스크 조각 모음을 생각하면 좋을 것이다.Mark-Sweep-Compaction 과정동안의 메모리 변화
