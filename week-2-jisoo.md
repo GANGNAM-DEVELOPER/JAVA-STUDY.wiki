@@ -194,6 +194,49 @@ AOP는 문제를 해결하기 위한 핵심 관심 사항과 전체에 적용되
 
 **선언적 트랜잭션**은 AOP를 사용하므로, 하나의 빈 객체에 대해 두 개 이상의 프록시 객체가 생성될 수 있다. (예: 트랜잭션을 위한 프록시와 개발자가 직접 구현한 AOP 프록시) 이 때, 프록시가 실행되는 순서가 중요하다면, 원하는 순서로 프록시가 적용되도록 명시적으로 AOP 순서를 지정해야 한다.
 
+기억해야할 점은, 같은 클래스 내에서, `Transactional` 어노테이션이 붙은 메소드를 다른 메소드가 콜하는 상황에서는 Transactional 이 적용되지 않는다. (Inner-method-call)
+그리고 오로지 `public method`만 @Transactional 어노테이션을 사용할 수 있습니다.
+
+```java
+public class BooksImpl implements Books {
+  public void addBooks(List<String> bookNames) {
+    bookNames.forEach(bookName -> this.addBook(bookName)); // inner-method call로 트랜잭션이 적용되지않음!
+  }
+  
+  @Transactional
+  public void addBook(String bookName) {
+    Book book = new Book(bookName);
+    bookRepository.save(book);
+    book.setFlag(true);
+  }
+}
+
+public class BooksProxy {
+  private final Books books;
+  private final TransactonManager manager = TransactionManager.getInstance();
+  
+  public BooksProxy(Books books) {
+    this.books = books;
+  }
+  
+  public void addBook(String bookName) {
+    try {
+      manager.begin();
+      books.addBook(bookName);
+      manager.commit();
+    } catch (Exception e) {
+      manager.rollback();
+    }
+  }
+}
+
+출처: https://mommoo.tistory.com/92 [개발자로 홀로 서기]
+```
+
+위의 Book 예제에서 `BooksProxy` 가 `addBooks` 메서드를 수행하면, 아래와 같은 순서로 작동됩니다.
+BooksProxy::addBooks -> BooksImpl::addBooks → BooksImpl::addBook
+즉, `BooksImpl` 내부의 코드(`addBook`) 가 Transaction 처리를 위한 프록시를 거치지 않고 바로 수행 되기 때문에 해당 메서드는 프록시로 감싸진 메서드가 아니라는 점에서 `@Transactonal` 어노테이션 기능이 수행되지 않는다.
+
 ### @Transactional의 옵션
 
 - **격리 레벨 (isolation-level) : 다른 트랜잭션과의 동시 접속 방법을 제어**
