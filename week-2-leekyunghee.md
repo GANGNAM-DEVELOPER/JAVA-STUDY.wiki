@@ -8,7 +8,7 @@
 > 중복되는 로직이 제거되며 비지니스 로직을 제외한 인프라 스트럭처 레이어의 로직을 AOP 방식으로 푼다고 할 수 있겠습니다.
 
 ```java
-흩어진 AAAA 와 BBBB
+// 흩어진 AAAA 와 BBBB
 class A {
     method a () {
         AAAA
@@ -31,8 +31,8 @@ class B {
 }
 ```
 
-```
-모아 놓은 AAAA 와 BBBB
+```java
+// 모아 놓은 AAAA 와 BBBB
 class A {
      method a () {
      오늘은 7월 4일 미국 독립 기념일이래요.
