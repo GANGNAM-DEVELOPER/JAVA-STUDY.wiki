@@ -120,7 +120,9 @@ public PlatformTransactionManager transactionManager() {
 * 4. AuthenticationProvider 인증에 성공하게되면 Authentication객체 를 돌려준게된다.
 
 > DB에서 유저정보를 불러오려면 UserDetailsService interface를 직접 구현하면 된다.
+
 > 비밀번호 비교를 직접 구현하려면 AuthenticationProvider 구현하면 된다.
+
 > AuthenticationProvider을 따로 구현안해도 UserDetailsService로 유저정보를 추가할수 있다.
 
 
@@ -147,3 +149,8 @@ public PlatformTransactionManager transactionManager() {
 ## SQL의 HINT를 설명해주세요.
 ## memcached보다 redis의 공통점과 차이점은?
 ## 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요.
+* 트랜잭션 격리 수준의 종류
+* READ UNCOMMITTED
+* READ COMMITTED
+* REPEATABLE READ
+* SELIALIZABLE
