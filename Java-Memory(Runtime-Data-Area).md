@@ -100,8 +100,9 @@ For example, in statement the 'String str = "hello";' you are assigning the addr
 the memory location at which the string "hello" is stores to str variable.
 str, therefore, now contains the address of a memory location.
 
-Similarly, in statement 'String str2 = str;' you are assigning the value stored in str to str2.
-You are not copying "hello" to str2. You are just copying the address stored in str to str2.
+Similarly, in statement 'String str2 = str;' you are assigning the value stored in str 
+to str2. You are not copying "hello" to str2. You are just copying the address stored 
+in str to str2.
 
 You cannot assign a memory address to a reference variable directly because you don't know 
 the actual address. Only the JVM knows where an object is stored in memory and it assigns 
