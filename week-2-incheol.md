@@ -254,6 +254,30 @@
 
     ## Redis와 Memcached 장단점
 
+    ### Redis > Memcached
+
+    **1. 다양한 자료구조를 지원합니다.**
+
+    String만 지원하는 Memcached에 비해 Redis는 더욱 다양한 자료구조를 지원하여 더 다양한 타입의 자료를 저장할 수 있습니다. 이는 Memcached에 비해 Redis가 가지는 강력한 장점 중 하나입니다.
+
+    **2. 데이터 복구가 가능합니다.**
+
+    프로세스의 돌발 종료, 서버 종료 등 돌발 상황에서 Memcached는 모든 데이터가 유실되지만, Redis는 데이터를 Disk에도 저장하기 때문에 메모리에서 유실된 데이터를 복구할 수 있습니다.
+
+    **3. 다양한 Data Eviction 정책을 지원합니다.**
+
+    Memcached는 LRU 알고리즘을 통한 Eviction을 지원합니다. 하지만 Redis는 6가지 Eviction정책을 통해 더욱 세밀한 Eviction 제어가 가능합니다.
+
+    ### Memcached > Redis
+
+    **1. 멀티스레드를 아키텍처를 지원합니다.**
+
+    Single Thread인 Redis에 비해 Memcached는 Multi Thread를 지원하기 때문에 서버 Scale up에 유리합니다.
+
+    **2. Redis에 비해 적은 메모리를 요구합니다.**
+
+    HTML과 같은 정적인 데이터를 캐싱하는 것에는 Memcached가 유리합니다. Redis는 Copy&Write 방식을 사용하기 때문에 실제 사용하는 메모리보다 더 많은 메모리를 요구합니다.
+
 - 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요.
 
     ## 트랜잭션이 보장해야 하는 ACID
