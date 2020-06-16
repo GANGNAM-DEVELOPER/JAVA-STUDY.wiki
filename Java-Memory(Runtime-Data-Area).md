@@ -96,8 +96,8 @@ Class Variable
 [원문](https://books.google.co.kr/books?id=TM5tDwAAQBAJ&pg=PA61&dq=java+memory+address+refer+to+instance&hl=ko&sa=X&ved=0ahUKEwjf1MCDz4bqAhUjzIsBHTiqAIgQ6AEIMzAB#v=onepage&q=java%20memory%20address%20refer%20to%20instance&f=false)
 ```
 You cannot assign the address of an object directly. You can only do so indirectly.
-For example, in statement the 'String str = "hello";' you are assigning the address of the memory 
-location at which the string "hello" is stores to str variable.
+For example, in statement the 'String str = "hello";' you are assigning the address of 
+the memory location at which the string "hello" is stores to str variable.
 str, therefore, now contains the address of a memory location.
 
 Similarly, in statement 'String str2 = str;' you are assigning the value stored in str to str2.
