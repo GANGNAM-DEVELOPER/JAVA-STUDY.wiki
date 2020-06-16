@@ -128,42 +128,42 @@ https://mirinae312.github.io/develop/2018/06/04/jvm_gc.html
 ### Dipendency Injection이 필요한 이유?
 
 - 일반적으로 엔터프라이즈 애플리케이션을 개발할때 하나의 처리를 수행하기 위해 여러개의 컴포넌트를 조합해서 구현하는 경우가 많다.
-- 코드의 복잡성이 올라가게되면 컴포넌트들간의 결합도가 심해지고 높은 결합도로 인해서 테스트하기 힘들어지고 변경하기 힘들어진다.
-- 컴포넌트를 구성하는 인스턴스의 생성과 의존 관계의 연결 처리를 해당 소스코드가 아닌 DI 컨테이너가 대시 해준다.
+- 코드의 복잡성이 올라가게되면 컴포넌트들간의 `결합도가 심해지고` 높은 결합도로 인해서 `테스트하기 힘들어지고` `변경하기 힘들어진다`.
+- 컴포넌트를 구성하는 인스턴스의 생성과 의존 관계의 연결 처리를 해당 소스코드가 아닌 `DI 컨테이너`가 대신 해준다.
 
 
 ### DI 컨테이너를 이용해서 인스턴스 관리시 장점은?
 
-- 인스턴스의 스코프를 제어
-- 인스턴스의 생명주기를 제어
-- AOP 방식으로 공통 기능을 집어넣을 수 있다.
-- 의존하는 컴포넌트 간의 결합도를 낮춰서 단위테스트를 쉽게 만든다.
+- 인스턴스의 `스코프`를 제어
+- 인스턴스의 `생명주기`를 제어
+- AOP 방식으로 `공통 기능`을 집어넣을 수 있다.
+- 의존하는 컴포넌트 간의 `결합도를 낮춰서 단위테스트`를 쉽게 만든다.
 
 
   
 
 ### BeanFactory, ApplicationContext ?
 
-- BeanFactory는 스프링 설정파일(applicaitonContext.xml)에 등록된 bean 객체를 생성하고 관리하는 가장 기본적인 컨테이너 기능만 제공한다. 또한, 컨테이너가 구동될 때 객체를 생성하는 것이 아니라 클라이언트로부터의 요청에 의해서만 객체를 생성한다.(지연 로딩)
+- BeanFactory는 스프링 설정파일(applicaitonContext.xml)에 등록된 `bean 객체를 생성하고 관리하는 가장 기본적인 컨테이너 기능`만 제공한다. 또한, 컨테이너가 구동될 때 객체를 생성하는 것이 아니라 클라이언트로부터의 요청에 의해서만 객체를 생성한다.(지연 로딩)
 
-- ApplicationContext는 BeanFactory를 상속하였는데 BeanFactory기능에 더해 트랜잭션 관리나 메시지 기반의 다국어 처리등의 기능을 제공한다. 컨테이너가 구동되는 시점에 bean에 등록되어 있는 클래스들을 객체화하는 즉시 로딩 방식으로 동작.
+- ApplicationContext는 BeanFactory를 상속하였는데 BeanFactory기능에 더해 `트랜잭션 관리`나 `메시지 기반의 다국어 처리`등의 기능을 제공한다. 컨테이너가 구동되는 시점에 bean에 등록되어 있는 클래스들을 객체화하는 즉시 로딩 방식으로 동작.
 
-- ApplicationContext의 구현체인 AnnotationConfigApplicationContext 클래스를 이용해서 애노테이션 기반의 설정이 가능하게 되었다.
+- ApplicationContext의 구현체인 `AnnotationConfigApplicationContext 클래스`를 이용해서 애노테이션 기반의 설정이 가능하게 되었다.
 
 ### Bean의 생명주기를 설명해주세요
 
-- Initialize : Bean Object가 생성되고 DI를 마친 후 실행되는 메서드
-- @PostConstruct : 초기화 하고 싶은 메서드에 @PostConstruct 어노테이션을 붙이면 스프링이 해당 메서드를 초기화 
-- @Bean(initMethod) : @Bean어노테이션의 initMethod 속성을 이용해 초기화 메서드를 지정할 수 있다.
-- InitializingBean : InitializingBean 인터페이스를 구현하면 스프링이 afterPropertiesSet 메서드를 초기화시에 호출한다.
-- @PreDestory : 컨테이너가 종료 될 때 실행하고 싶은 메서드에 해당 어노테이션을 붙이면 된다.
-- DisposableBean : DisposableBean인터페이스를 구현하면 스프링이 destroy메서드를 호출
-- @Bean(destoryMethod) : destroyMethod 속성을 이용해 컨테이너 종료시 실행하고자 하는 메서드를 지정할 수 있다. 
-- close & shutDown : DisposableBeanAdapter에 의해 실행
+- `Initialize` : Bean Object가 생성되고 DI를 마친 후 실행되는 메서드
+- `@PostConstruct` : 초기화 하고 싶은 메서드에 @PostConstruct 어노테이션을 붙이면 스프링이 해당 메서드를 초기화 
+- `@Bean(initMethod)` : @Bean어노테이션의 initMethod 속성을 이용해 초기화 메서드를 지정할 수 있다.
+- `InitializingBean` : InitializingBean 인터페이스를 구현하면 스프링이 afterPropertiesSet 메서드를 초기화시에 호출한다.
+- `@PreDestory` : 컨테이너가 종료 될 때 실행하고 싶은 메서드에 해당 어노테이션을 붙이면 된다.
+- `DisposableBean` : DisposableBean인터페이스를 구현하면 스프링이 destroy메서드를 호출
+- `@Bean(destoryMethod)` : destroyMethod 속성을 이용해 컨테이너 종료시 실행하고자 하는 메서드를 지정할 수 있다. 
+- `close & shutDown` : DisposableBeanAdapter에 의해 실행
 
 ### Bean 스코프를 설명해주세요
 
-- Singleton
+- `Singleton`
 
   - 스프링 빈(Beam)은 기본적으로 singleton 타입으로 생성이된다. singleton 빈은 스프링 컨텍스트에 하나의 인스턴스만 존재한다. 따라서 아래결과처럼  applicationContext.getBean()으로 같은 타입을 2개 가지고와도 두개의 해쉬코드는 같음을 알 수 있다. 
   
@@ -211,10 +211,10 @@ public class SpringCoreApplication {
 ```
   
   
-- Prototype
+- `Prototype`
 
-  - 싱글톤 빈은 어디에서 빈을 주입받던 항상 동일한 빈을 주입받게 된다. 하지만, 빈 주입마다 새로운 빈을 생성해야할 필요가 있을경우에는 Prototype 빈을 생성해야한다. Prototype 으로 빈을 생성하면 빈을 주입할때마다 새로운 인스턴스가 생성된다. @Scope 어노테이션으로 타입을 설정하면 설정된 타입으로 빈이 생성된다.
-   - 싱글톤으로 생성된 A 빈에 프로토타입인 B 빈을 주입하면 A빈 자체가 단 한번만 생성되기 때문에 B또한 항상 동일한 빈을 사용하는 현상이 발생할 수 있다.
+  - 싱글톤 빈은 어디에서 빈을 주입받던 항상 동일한 빈을 주입받게 된다. 하지만, 빈 주입마다 `새로운 빈을 생성해야할 필요가 있을경우에는 Prototype 빈`을 생성해야한다. Prototype 으로 빈을 생성하면 빈을 주입할때마다 새로운 인스턴스가 생성된다. @Scope 어노테이션으로 타입을 설정하면 설정된 타입으로 빈이 생성된다.
+   - `싱글톤으로 생성된 A 빈`에 `프로토타입인 B 빈`을 주입하면 `A빈 자체가 단 한번만 생성되기 때문에 B또한 항상 동일한 빈`을 사용하는 현상이 발생할 수 있다.
 
 ```java
 package com.spring.core.springcore.basic;
@@ -320,11 +320,11 @@ public class PersonDAO {
 }
 ```
 
-- Request
+- `Request`
   - request 단위마다 새 인스턴스를 생성한다. 
-- Session
+- `Session`
   - 하나의 Bean 정의에 대해서 하나의 HTTP Session의 생명주기 안에 단 하나의 객체만 존재한다.
-- global session
+- `global session`
   - 하나의 Bean 정의에 대해서 하나의 global HTTP Session의 생명주기 안에 단 하나의 객체만 존재한다.
 
 ### Dependency Injection 방법 설명
