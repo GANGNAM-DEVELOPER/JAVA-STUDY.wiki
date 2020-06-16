@@ -90,7 +90,13 @@ Young 영역에서의 GC는 이전에 설명한 방식을 사용한다. (Eden, S
 Old 영역의 GC는 `mark-sweep-compact`이라는 알고리즘을 사용한다.
 Serial GC 그리고 다음에 나오는 Parallel GC 를 이해하기 위해서는 **Mark-Sweep-Compaction** 알고리즘을 알아두어야 할 필요가 있다.
 
-> Mark-Sweep-CompactionMark-Sweep-Compaction 이란 서로다른 다양한 GC에서 사용되는 알고리즘이다. 기본적인 GC 과정이라고 생각하면 좋을것이다.GC가 사용되지 않는 객체를 메모리에서 제거하는 과정인만큼, GC 대상객체를 식별하고 제거하며 객체가 제거되어 **파편화된 메모리 영역을 앞에서부터 채워나가는 작업**을 수행하게 된다.사용되지 않는 객체를 식별하는 작업 (Mark)사용되지 않는 객체를 제거하는 작업 (Sweep)파편화된 메모리 영역을 앞에서부터 채워나가는 작업 (Compaction)Compaction 작업의 경우 Windows의 디스크 조각 모음을 생각하면 좋을 것이다.Mark-Sweep-Compaction 과정동안의 메모리 변화
+> Mark-Sweep-CompactionMark-Sweep-Compaction 이란 서로다른 다양한 GC에서 사용되는 알고리즘이다. GC 대상객체를 식별하고 제거하며**파편화된 메모리 영역을 앞에서부터 채워나가는 작업**을 수행하게 된다.
+- 사용되지 않는 객체를 식별하는 작업 (Mark)
+- 사용되지 않는 객체를 제거하는 작업 (Sweep)
+- 파편화된 메모리 영역을 앞에서부터 채워나가는 작업 (Compaction)
+<br>Compaction 작업의 경우 Windows의 디스크 조각 모음을 생각하면 좋을 것이다.
+
+### Mark-Sweep-Compaction 과정동안의 메모리 변화
 
 ![https://mirinae312.github.io/img/jvm_gc/MarkSweepCompaction.png](https://mirinae312.github.io/img/jvm_gc/MarkSweepCompaction.png)
 
@@ -101,7 +107,6 @@ Serial GC가 순차적으로 동작할 수 밖에 없는 이유는 **GC를 처�
 > Parallel GC 적용을 위한 JVM 옵션 : -XX:+UseParallelGC, -XX:ParallelGCThreads (Minor GC 스레드 개수)
 
 앞서 살펴본 Serial GC을 사용하던 시절보다 PC의 성능이 좋아졌다고 생각해보자. 메모리도 넉넉해졌고 CPU Core 도 좀 더 많아졌다. 이런 상황이라면 하나의 스레드로 동작했던 Serial GC를 멀티스레드로 실행하고 싶어질 것이다.
-
 Parallel GC는 Serial GC와 기본적인 알고리즘은 같지만, **Minor GC를 처리하는 스레드를 여러개로 늘려** 좀 더 빠른 동작이 가능하게한 방식이다.
 
 ![https://mirinae312.github.io/img/jvm_gc/SerialGC_vs_ParallelGC.png](https://mirinae312.github.io/img/jvm_gc/SerialGC_vs_ParallelGC.png)
