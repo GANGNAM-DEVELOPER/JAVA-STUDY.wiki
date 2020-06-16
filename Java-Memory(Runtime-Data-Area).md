@@ -75,38 +75,49 @@ Class Variable
 ```
 ***
 ## 질문 1 :: Java heap memory 주소값으로 인스턴스의 접근이 가능할까?
-불가능하다.
+불가능하다. 개발자는 객체의 주소를 ***직접적으로*** 지정할 수 없다.
 
-개발자는 객체의 주소를 직접적으로 지정할 수 없다.
+오직 ***간접적으로만*** 할 수 있다.
 
-오직 간접적으로만 할 수 있다.
+예를들어, `String str = "hello";` 코드를 보면 `"hello"` 문자열의 메모리 주소가 
 
-예를들어, String str = "hello"; 코드를 보면 "hello" 문자열의 메모리 주소가 
+`str`에 할당되고 있다. 이제 `str`은 메모리 주소를 갖게 된다. 
 
+그리고 `String str2 = str;` 코드를 보면 `str`이 가리키고 있는 주소가 `str2`에 
 
-
-str에 할당되고 있다. 이제 str은 메모리 주소를 갖게 된다. 그리고 String str2 = str; 
-
-
-
-코드를 보면 str이 가리키고 있는 주소가 str2에 할당되고 있다. "hello"라는 인스턴스를 
-
-
-
-복사하는 것이 아닌 "hello"의 주소를 복사하여 할당하는 것이다. 
-
-
+할당되고 있다. `"hello"`라는 인스턴스를 복사하는 것이 아닌 `"hello"`의 주소를 복사하여 할당하는 것이다. 
 
 그러나 메모리 주소를 참조 변수에 직접 할당할 수는 없다. 
 
+왜냐하면 실제 주소를 알 수 없기 때문이다. JVM만이 객체가 메모리에 저장되어 있는 위치를 알고 있으며, 
 
+할당 작업을 실행하는 동안 해당 주소를 변수에 할당한다. 참조 변수에 직접 지정할 수 있는 주소는 `null` 뿐이다.
 
-왜냐하면 실제 주소를 알 수 없기 때문이다.
+[원문](https://books.google.co.kr/books?id=TM5tDwAAQBAJ&pg=PA61&dq=java+memory+address+refer+to+instance&hl=ko&sa=X&ved=0ahUKEwjf1MCDz4bqAhUjzIsBHTiqAIgQ6AEIMzAB#v=onepage&q=java%20memory%20address%20refer%20to%20instance&f=false)
+```
+You cannot assign the address of an object directly. You can only do so indirectly.
+For example, in statement the 'String str = "hello";' you are assigning the address of the memory 
+location at which the string "hello" is stores to str variable.
+str, therefore, now contains the address of a memory location.
 
+Similarly, in statement 'String str2 = str;' you are assigning the value stored in str to str2.
+You are not copying "hello" to str2. You are just copying the address stored in str to str2.
 
+You cannot assign a memory address to a reference variable directly because you don't know 
+the actual address. Only the JVM knows where an object is stored in memory and it assigns 
+that address to the variable while executing the assignment operation. The only "address" 
+you can assign to a reference variable directly is null.
+```
+## 질문 2 :: 그러면 왜 JVM만이 객체가 메모리에 저장되어 있는 위치를 알 수 있을까?
+자바에선 변수의 메모리 주소를 얻는 것은 무의미하다.
 
-JVM만이 객체가 메모리에 저장되어 있는 위치를 알고 있으며, 할당 작업을 실행하는 
+왜냐하면 JVM은 자유롭게 객체를 구현하고, GC를 이용해 그 객체의 위치를 이동시키기 때문이다. 
 
+JVM만이 정확한 메모리 주소를 알고있다.
 
-
-동안 해당 주소를 변수에 할당한다. 참조 변수에 직접 지정할 수 있는 주소는 null 뿐이다.
+[원문](https://stackoverflow.com/questions/1961146/memory-address-of-variables-in-java?answertab=votes#tab-top)
+```
+Getting the memory addresses of variables is meaningless within Java, since the JVM is 
+at liberty to implement objects and move them as it seems fit 
+(your objects may/will move around during garbage collection etc.)
+```
