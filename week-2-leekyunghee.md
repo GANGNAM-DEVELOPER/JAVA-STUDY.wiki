@@ -109,11 +109,8 @@ public PlatformTransactionManager transactionManager() {
 ![](https://jungeunlee95.github.io/assets/post-img/java/1563347155123.png)
 
 [스프링 시큐리티 기능]
-추가로 스프링 시큐리티의 중요한 기능은 4가지 정도로 볼 수 있습니다. 
-1. 간소화된 인증 및 권한 부여 - 폼기반 인증 
-2. 스프링 MVC와 서블릿 API와의 통합
-3. 공통 보안 공격 방지 지원
-4. SAML 및 LDAP와 통합할 수 있는 모듈 
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=http%3A%2F%2Fcfile23.uf.tistory.com%2Fimage%2F99A7223C5B6B29F003F5F0)
+
 
 * 스프링 시큐리티로 웹 애플리케이션을 보호하려면 어떻게 할까?
 * 웹 애플리케이션에서 스프링 시큐리티를 사용했었던 내용으로 4가지 정도의 적용 단계를 말씀 드리겠습니다. 
@@ -126,7 +123,6 @@ public PlatformTransactionManager transactionManager() {
 * 요청을 필터로 인터셉트해 밸리데이트 합니다. 
 * 이때 로그인 시도 횟수등이나 패스워드가 만료, 동시 접속시 제한이나 Notification 등등 여러가지 계정 관리 정책 또는 유효성 검증을 세밀하고 엄격하게 할 수 있습니다. 
 
-[Spring Security Filter]
 
  
 
