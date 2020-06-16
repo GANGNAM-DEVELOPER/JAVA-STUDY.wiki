@@ -73,14 +73,16 @@ class AAAABBBB {
 [AOP 주요 용어]
 ## AOP에서 공통 기능을 Aspect라고 한다. 
 ## 어드바이스가 프록시 패턴을 사용한 객체를 말한다.  
-Advice : 언제 공통 관심 기능을 핵심 로직에 적용할 지를 정의하고 있다. 예를 들어 '메서드를 호출하기 전'(언제)에 트랜잭션 시작(공통 기능) 기능을 적용하는 것을 정의한다. (부가적인 기능을 감싼 객체다 - 기능을 어드바이스에서 정의 하므로) 
-JoinPoint :  Advice를 적용 가능한 지점을 의미한다. 메서드 호출, 필드 값 변경  등이 Joinpoint에 해당한다. 스프링은 프록시를 이용해서 AOP를  구현하기 때문에 
+* Advice : 언제 공통 관심 기능을 핵심 로직에 적용할 지를 정의하고 있다. 예를 들어 '메서드를 호출하기 전'(언제)에 트랜잭션 시작(공통 기능) 기능을 적용하는 것을 정의한다. (부가적인 기능을 감싼 객체다 - 기능을 어드바이스에서 정의 하므로) 
+* JoinPoint :  Advice를 적용 가능한 지점을 의미한다. 메서드 호출, 필드 값 변경  등이 Joinpoint에 해당한다. 스프링은 프록시를 이용해서 AOP를 구현하기 때문에 메서드 호출에 대한 JoinPoint만 지원한다. 
+* Pointcut : Advice를 핵심 로직 코드에 적용하는 것을 weaving이라고 한다. 
+* Aspect : 여러 객체에 공통으로 적용되는 기능을 Aspect라고 한다. 트랜잭션이나 보안등이 Aspect의 좋은 예이다. 
 
-[Advice 종류] 가장 주로 사용되는 것은?  Around(모두다 포함) Advice 이다. 캐시 기능, 성능 모니터링 기능과 같은 Aspect를 구현할 때에 사용한다.  
-Before Advise : 대상 객체의 메서드 호출 전에 공통 기능을 실행한다. 
-After Returning Advice : 대상 객체의 메서드가 익셉션 없이 실행된 이후에 공통 기능을 실행한다. 
-After Throwing Advice :  대상 객체의 메서드를 실행하는 도중 익셉션이 발생한 경우에 공통 기능을 실행한다. 
-After Advice : Exception  발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
+[Advice 종류] 가장 주로 사용되는 것은? Around(모두다 포함) Advice 이다. 캐시 기능, 성능 모니터링 기능과 같은 Aspect를 구현할 때에 사용한다.  
+* Before Advise : 대상 객체의 메서드 호출 전에 공통 기능을 실행한다. 
+* After Returning Advice : 대상 객체의 메서드가 익셉션 없이 실행된 이후에 공통 기능을 실행한다. 
+* After Throwing Advice :  대상 객체의 메서드를 실행하는 도중 익셉션이 발생한 경우에 공통 기능을 실행한다. 
+* After Advice : Exception  발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
 
 
 [스프링 AOP 구현]
@@ -89,15 +91,14 @@ After Advice : Exception  발생 여부에 상관없이 대상 객체의 메서�
 * @Pointcut 애노테이션으로 공통 기능을 적용한 Pointcut을 정의한다. 
 * 공통 기능을 구현한 메서드에 @Around 애노테이션을 적용한다.  
 > 개발자는 공통 기능을  제공하는 Aspect 구현 클래스를 만들고 자바 설정을 이용해서 Aspect를 어디에 적용할지 설정하면 된다.     
-
+`src/main/java/aspect/ExeTimeAspect.java`
 
 ## [Question 2] 스프링에서 @Transactional은 어떻게 동작하며 어떤 옵션이 있는가?
-
 > [Answer 2]
 
 ## [Question 3] 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
 
-## [Answer 3]
+> [Answer 3]
 * 인증은 사용자를 식별하는 프로세스 입니다. 
 * 인증은 주체가 되는 사용자가 애플리케이션 내에서 활동이 가능한지를 검증하는 절차를 말합니다. 
 * 이 절차를 통해 접근제어 권한을 부여하는데 이것을 인가라고 합니다. 
