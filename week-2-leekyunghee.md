@@ -39,7 +39,7 @@ UserService는 스프링 내부 객체이므로 인터셉터에서 처리한다.
 * Before Advise : 대상 객체의 메서드 호출 전에 공통 기능을 실행한다. 
 * After Returning Advice : 대상 객체의 메서드가 익셉션 없이 실행된 이후에 공통 기능을 실행한다. 
 * After Throwing Advice :  대상 객체의 메서드를 실행하는 도중 익셉션이 발생한 경우에 공통 기능을 실행한다. 
-* After Advice : Exception  발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
+* After Advice : Exception 발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
 
 
 [스프링 AOP 구현]
@@ -57,7 +57,9 @@ UserService는 스프링 내부 객체이므로 인터셉터에서 처리한다.
 * 이메일 인증 시점에 테이블의 데이터를 변경하는 기능은 다음 코드처럼 회원 정보에서 이메일을 수정하고  인증 상태를 변경하는 두 쿼리를 실행할 것이다. 
 
 > update MEMBER set EMAIL = ?
+
 > insert into EMAIL_AUTH values(?, 'T');
+
 * 그런데 만약 첫번째 쿼리를 실행한 후 두 번째 쿼리를 실행하는 시점에 문제가 발생하면 어떻게 될까? 중복된 값이 존재해서 INSERT 쿼리를 실행하는데 실패할 수도  있다. 
 * 두번째 쿼리 실행에 실패하면 첫번째 쿼리 실행 결과도  취소해야 올바른 상태를 유지한다. 
 
@@ -108,7 +110,7 @@ public PlatformTransactionManager transactionManager() {
 * 요청을 받은 사용자에 대한 데이터 베이스의 저장 결과가 일치하여 검증된 회원일 경우, JSESSIONID 부여하고 이 후 요청에서 JSESSIONID을 검증 후 유효하면 인증을 준다.
 ![](https://jungeunlee95.github.io/assets/post-img/java/1563347155123.png)
 
-[스프링 시큐리티 기능]
+[스프링 시큐리티 Architecture]
 ![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=http%3A%2F%2Fcfile23.uf.tistory.com%2Fimage%2F99A7223C5B6B29F003F5F0)
 
 [Spring Security 인증 순서]
