@@ -8,6 +8,10 @@
 > 중복되는 로직이 제거되며 비지니스 로직을 제외한 인프라 스트럭처 레이어의 로직을 AOP 방식으로 푼다고 할 수 있겠습니다.
 
 [실행 흐름에 끼어들기 3가지]
+스프링 내부에 존재하는 Interceptor  
+스프링 외부에서 존재하는 Filter 
+스프링 빈 객체를 쓰냐 안쓰냐 접근 가능하냐 안하냐에 따라서 Interceptor를 사용할지 안할지를 결정한다. 
+UserService는 스프링 내부 객체이므로 인터셉터에서 처리한다. 
 ![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=http%3A%2F%2Fcfile25.uf.tistory.com%2Fimage%2F9956743A5B642F7F03757E) 
 
 [프록시와 AOP]
