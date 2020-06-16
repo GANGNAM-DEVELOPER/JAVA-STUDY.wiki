@@ -78,6 +78,8 @@ Object 클래스의 `equals()`는 위와 같은 기능으로써 이 메소드는
 
 이러한 이유로 객체의 정확한 동등 비교를 위해서는 (특히 Hash 관련 컬렉션 프레임워크를 사용할때!) Object의 `equals()` 메소드만 재정의하지 말고 `hashCode()`메소드도 재정의해서 논리적 동등 객체일경우 동일한 해시코드가 리턴되도록 해야한다.
 
+https://www.journaldev.com/21095/java-equals-hashcode#:~:text=Java%20hashCode(),-Java%20Object%20hashCode&text=An%20object%20hash%20code%20value,not%20required%20to%20be%20different.
+
 ## 패러럴GC, G1GC의 차이점 설명해주세요
 ### Old 영역에 대한 GC
 
