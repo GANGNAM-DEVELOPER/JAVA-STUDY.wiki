@@ -111,6 +111,16 @@ public PlatformTransactionManager transactionManager() {
 [스프링 시큐리티 기능]
 ![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=http%3A%2F%2Fcfile23.uf.tistory.com%2Fimage%2F99A7223C5B6B29F003F5F0)
 
+[Spring Security 인증 순서]
+* 1. UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
+* 2. AuthenticationProvider 에서 authenticate(Authentication authentication)메소드를 이용한다.
+* 3. UserDetailsService.loadUserByUsername(String username) 메소드로 가지고온 DB 유저 정보와 authenticate(Authentication authentication)로 접속한 유저 정보(authentication)로 비밀번호를 인증을 처리한다.
+* 4. AuthenticationProvider 인증에 성공하게되면 Authentication객체 를 돌려준게된다.
+
+> DB에서 유저정보를 불러오려면 UserDetailsService interface를 직접 구현하면 된다.
+> 비밀번호 비교를 직접 구현하려면 AuthenticationProvider 구현하면 된다.
+> AuthenticationProvider을 따로 구현안해도 UserDetailsService로 유저정보를 추가할수 있다.
+
 
 * 스프링 시큐리티로 웹 애플리케이션을 보호하려면 어떻게 할까?
 * 웹 애플리케이션에서 스프링 시큐리티를 사용했었던 내용으로 4가지 정도의 적용 단계를 말씀 드리겠습니다. 
