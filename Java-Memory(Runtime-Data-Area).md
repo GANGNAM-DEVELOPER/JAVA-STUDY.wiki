@@ -85,13 +85,15 @@ Class Variable
 
 그리고 `String str2 = str;` 코드를 보면 `str`이 가리키고 있는 주소가 `str2`에 
 
-할당되고 있다. `"hello"`라는 인스턴스를 복사하는 것이 아닌 `"hello"`의 주소를 복사하여 할당하는 것이다. 
+할당되고 있다. `"hello"`라는 인스턴스를 복사하는 것이 아닌 `"hello"`의 주소를 복사하여 
 
-그러나 메모리 주소를 참조 변수에 직접 할당할 수는 없다. 
+할당하는 것이다. 그러나 메모리 주소를 참조 변수에 직접 할당할 수는 없다. 
 
-왜냐하면 실제 주소를 알 수 없기 때문이다. JVM만이 객체가 메모리에 저장되어 있는 위치를 알고 있으며, 
+왜냐하면 실제 주소를 알 수 없기 때문이다. JVM만이 객체가 메모리에 저장되어 있는 위치를 
 
-할당 작업을 실행하는 동안 해당 주소를 변수에 할당한다. 참조 변수에 직접 지정할 수 있는 주소는 `null` 뿐이다.
+알고 있으며, 할당 작업을 실행하는 동안 해당 주소를 변수에 할당한다.
+
+참조 변수에 직접 지정할 수 있는 주소는 `null` 뿐이다.
 
 [원문](https://books.google.co.kr/books?id=TM5tDwAAQBAJ&pg=PA61&dq=java+memory+address+refer+to+instance&hl=ko&sa=X&ved=0ahUKEwjf1MCDz4bqAhUjzIsBHTiqAIgQ6AEIMzAB#v=onepage&q=java%20memory%20address%20refer%20to%20instance&f=false)
 ```
