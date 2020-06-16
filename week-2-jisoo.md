@@ -123,9 +123,14 @@ Parallel GC는 Serial GC와 기본적인 알고리즘은 같지만, **Minor GC�
 
 G1 GC를 이해하려면 지금까지의 Young 영역과 Old 영역에 대해서는 잊는 것이 좋다.
 
-다음 그림에서 보다시피, G1 GC는 바둑판의 각 영역에 객체를 할당하고 GC를 실행한다. 그러다가, 해당 영역이 꽉 차면 다른 영역에서 객체를 할당하고 GC를 실행한다. 즉, 지금까지 설명한 **Young의 세가지 영역에서 데이터가 Old 영역으로 이동하는 단계가 사라진 GC 방식**이라고 이해하면 된다.
+하드웨어가 발전되면서 Java 애플리케이션에 사용할 수 있는 메모리의 크기도 점차 켜저갔다. 하지만 기존의 GC 알고리즘들로는 큰 메모리에서 좋은 성능(짧은 STW)을 내기 힘들었기 때문에 이에 초점을 둔 G1 GC가 등장하게 되었다.
+
+즉, G1 GC는 **큰 힙 메모리에서 짧은 GC 시간을 보장**하는데 그 목적을 둔다.
+
+G1 GC는 앞서 살펴본 GC와는 다른 방식으로 힙 메모리를 관리한다. 앞서 살펴보았던 Eden, Survivor, Old 영역이 존재하지만 고정된 크기로 고정된 위치에 존재하는 것이아니며, 전체 힙 메모리 영역을 Region 이라는 특정한 크기로 나눠서 각 Region의 상태에 따라 그 Region에 역할(Eden, Survivor, Old)이 동적으로 부여되는 상태이다.
 
 ![https://d2.naver.com/content/images/2015/06/helloworld-1329-6.png](https://d2.naver.com/content/images/2015/06/helloworld-1329-6.png)
+![https://mirinae312.github.io/img/jvm_gc/G1Heap.png](https://mirinae312.github.io/img/jvm_gc/G1Heap.png)
 
 G1 GC의 가장 큰 장점은 성능이다. 지금까지 설명한 어떤 GC 방식보다도 빠르다. 하지만, JDK 6에서는 G1 GC를 early access라고 부르며 그냥 시험삼아 사용할 수만 있도록 한다. 그리고 JDK 7에서 정식으로 G1 GC를 포함하여 제공한다.
 
