@@ -2,7 +2,10 @@
 ## [Question 1] Spring의 AOP의 특징과 어드바이스 종류와 사용된 proxy 패턴에 대해 설명해보세요.
 
 > [Answer 1] 
-> AOP는 여기저기 흩어진 코드를 한곳에 모은다는 의미를 가집니다. 
+> AOP는 여기저기 흩어진 코드를 한곳에 모은다는 의미를 가집니다. 공통 부분을 따로빼서 관리합니다. 중복되는 로직이 제거되며 비지니스 로직을 제외한 인프라 스트럭처 레이어의 로직을 AOP 방식으로 푼다고 할 수 있겠습니다.
+
+![](https://sjh836.tistory.com/163?category=680970
+https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=http%3A%2F%2Fcfile25.uf.tistory.com%2Fimage%2F9956743A5B642F7F03757E) 
 
 AOP를 사용 하는 방법에 대해서 생각해보면 두가지 정도로 이야기할 수 있습니다.  
 > 스프링 AOP를 사용해 횡단 관심 - 서로 다른 레이어에 대한 전반적인 관심사 (로깅, 트랜젝션 관리, 보안, 예외처리 등)을 구현할 수 있습니다. 
