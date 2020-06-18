@@ -125,10 +125,6 @@ I/O를 처리할때 어떻게 조합을 하냐에 따라서 4가지 모델로 �
 - 스레드를 생성하는 비용과 스레드간 context-switing이 발생하는것을 생각하면 비효율적인 측면이 있다.
 
 
-## non-blocking 모델이 필요한 이유
-
-- thread-per-connection 모델은 동시에 엄청난 요청을 처리하기에는 충분하지 않다.
-- Nginx와 Node.js는 대표적으로 non-blocking 모델을 사용한다.
 
 ## non-blocking API는 요청 처리가 완료된것을 어떻게 통지할까?
 
