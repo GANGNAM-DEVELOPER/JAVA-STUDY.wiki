@@ -74,11 +74,43 @@ Object 클래스의 `equals()`는 위와 같은 기능으로써 이 메소드는
 객체 해시코드란 `객체를 식별하는 하나의 정수값`을 말한다. Object의 hashCode() 메소드는 **객체의 메모리 번지**를 이용해서 해시코드를 만들어 리턴하기 때문에 `객체 마다 다른 값`을 가지고 있다. 객체의 값을 동등성 비교시 hashCode()를 오버라이딩할 필요성이 있는데, 컬렉션 프레임워크에서 `HashSet, HashMap, HashTable`은 다음과 같은 방법으로 두 객체가 동등한지 비교한다.
 
 우선 `hashCode()` 메소드를 실행해서 리턴된 해시코드 값이 같은지를 본다. 해시 코드값이 다르면 다른 객체로 판단하고, 해시 코드값이 같으면 `equals()`메소드로 다시 비교한다. 이 두 개가 모두 맞아야 동등 객체로 판단한다.
-![](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/89eb95ae-8df5-4fa1-80c0-02fe82284207/Untitled.png)
+즉, 해시코드 값이 다f른 엔트리끼리는 동치성 비교를 시도조차 하지 않는다.
+![](https://media.vlpt.us/images/sonypark/post/8bfdf8d8-51ac-4a8a-ad7c-70eeb1363496/image.png)
+
+## Java HashTable
+
+`equals`와 `hashcode` 메서드를 이해하기 위해서 자바에서 HashTable이 작동하는 원리를 간단히 살펴보자.
+
+HashTable은 <key,value> 형태로 데이터를 저장한다. 이 때 해시 함수(Hash Function)을 이용하여 key값을 기준으로 고유한 식별값인 해시값을 만든다. (`hashcode`가 해시값을 만드는 역할을 한다.) 이 해시값을 버킷(Bucket)에 저장한다.
+
+하지만 HashTable 크기는 한정적이기 때문에 같은 `서로 다른 객체라 하더라도 같은 해시값을 갖게 될 수도 있다`. 이것을 **해시 충돌(Hash Collisions)**이라고 한다. 이런 경우 아래와 같이 해당 버킷(Bucket)에 LinkedList 형태로 객체를 추가한다.
+
+이처럼 같은 해시값의 버킷 안에 다른 객체가 있는 경우 `equals` 메서드가 사용된다.
+
+HashTable에 `put` 메서드로 객체를 추가하는 경우
+
+- **값이 같은 객체가 이미 있다면**(*equals()가 true*) **기존 객체를 덮어쓴다**.
+- **값이 같은 객체가 없다면**(*equals()가 false*) **해당 entry를 LinkedList에 추가한다**.
+
+HashTable에 `get` 메서드로 객체를 조회하는 경우
+
+- **값이 같은 객체가 있다면** (*equals()가 true*) **그 객체를 리턴한다**.
+- **값이 같은 객체가 없다면**(*equals()가 false*) **null을 리턴한다**.
+
+![](https://media.vlpt.us/images/sonypark/post/9f0ac446-a323-4625-b5a6-18ed3ca2972b/Untitled%20(3).png)
+
+위 그림에서 세 객체 `(Entry<K1,V1>, Entry<K2,V2>, Entry<K3,V3>)`는 서로 같은 해시값을 같는다. 따라서 hashcode() 메서드는 같은 값을 리턴한다. 하지만 서로 값이 다른 객체이기 때문에 equals() 메서드는 false를 리턴한다.
+
+### equals()와 hashcode()를 같이 재정의해야 하는 이유
+
+만약 `equals()`와 `hashcode()` 중 하나만 재정의 하면 어떻게 될까? 위 예에서도 봤듯이 `hashcode()`를 재정의 하지 않으면 같은 값 객체라도 해시값이 다를 수 있다. 따라서 HashTable에서 해당 객체가 저장된 버킷을 찾을 수 없다.
+
+반대로 `equals()`를 재정의하지 않으면 `hashcode()`가 만든 해시값을 이용해 객체가 저장된 버킷을 찾을 수는 있지만 해당 객체가 자신과 같은 객체인지 값을 비교할 수 없기 때문에 *null*을 리턴하게 된다. 따라서 역시 원하는 객체를 찾을 수 없다.
+
 
 이러한 이유로 객체의 정확한 동등 비교를 위해서는 (특히 Hash 관련 컬렉션 프레임워크를 사용할때!) Object의 `equals()` 메소드만 재정의하지 말고 `hashCode()`메소드도 재정의해서 논리적 동등 객체일경우 동일한 해시코드가 리턴되도록 해야한다.
 
-https://www.journaldev.com/21095/java-equals-hashcode#:~:text=Java%20hashCode(),-Java%20Object%20hashCode&text=An%20object%20hash%20code%20value,not%20required%20to%20be%20different.
+
 
 ## 패러럴GC, G1GC의 차이점 설명해주세요
 ### Old 영역에 대한 GC
