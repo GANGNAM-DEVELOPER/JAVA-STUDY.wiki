@@ -9,8 +9,7 @@
 2. Runnable 인터페이스를 구현한다
 대신 Thread 클래스의 메서드를 사용할 수 없어 Thread의 static 메서드인 currentThread()를 통해 참조한다.
 
-### hashCode() 값이 모두 같다면 어떤 일이 벌어지나요?   
-hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
+### hashCode() 값이 모두 같다면 어떤 일이 벌어지나요? hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
 
 **hashCode()**
 
@@ -25,10 +24,14 @@ hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
 - 둘 모두 Object 객체에 존재하는 메서드이나, 오버라이드 되어 하위 클래스에서는 다른 역할을 할 수도 있다.
 - equals() 가 true라면 hashCode() 값은 같아야 한다.  
 그러나, hashCode() 값이 같다고 해서 equals()가 true인건 아니다.
-- 서로 다른 내용물을 가진 객체라도 가끔 hashCode 가 동일하게 나올 수 있다.
+- 서로 다른 내용물을 가진 객체라도 (희박한 확률로) hashCode 가 동일하게 나올 수 있다.
+#### hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
 - 만약 hashCode() 값이 모두 같다면 **충돌(Collusion)** 이 일어난다.
     - 다른 k 값이 동일한 h(k) 값을 가져 동일한 슬롯에 저장되는 경우
     - h(k1) == h(k12)
+- HashCode() 메서드를 오버라이드해 모든 객체가 같은 hash 값을 가지게 되도록 만들어 HashMap에 저장을 한다면?
+- HashMap 내부적으로 키를 구분할 때 두 단계를 거친다. hashCode가 같은지를 비교한 후, equals()로 같은 내용물인지를 비교하게 되는데,  
+모든 객체가 같은 hash값을 가지면 첫번째 단계를 거쳐 두번째 까지 가게 되는데 equals 비교는 시간이 더 오래 걸리기 때문에 수행속도에 무리가 생길 것이다.
 
 &nbsp;
 
