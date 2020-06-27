@@ -1,4 +1,6 @@
 ## Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
+
+![](https://i.stack.imgur.com/cFTf6.jpg)
 ### **Runtime Data Area**
 
 JVM의 메모리 영역으로 자바 애플리케이션을 실행할 때 사용되는 데이터들을 저장하는 영역이다.
@@ -7,7 +9,10 @@ JVM이 운영체제 위에서 실행되면서 할당받는 메모리 영역이�
 
 이 영역은 크게 `Method Area, Heap Area, Stack Area, PC Register, Native Method Stack`로 나눌 수 있다.
 
-이중에  Heap 영역과 Stack 영역을 비교해보려 한다.
+이중에  Heap 영역과 Stack 영역을 비교해보려 한다. <br>
+
+![](https://androidexample.com/upload/content/heap_stack.png)
+
 ### **Heap area (힙 영역)**
 
 - JVM이 관리하는 프로그램 상에서 데이터를 저장하기 위해 런타임 시 `동적으로 할당`하여 사용하는 영역이다.
