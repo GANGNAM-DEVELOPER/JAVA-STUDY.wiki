@@ -253,7 +253,29 @@ Web MVC 코드에 사용되는 어노테이션이다. `@RequestMapping` 어노�
 ### @Service
 
 **비즈니스 로직**이나 `respository layer` 호출하는 함수에 사용된다. 다른 어노테이션과 다르게 `@Component`에 추가된 기능은 없다. 하지만 나중에 Spring 측에서 추가적인 exception handling을 해줄 수도 있으니 비즈니스 로직에는 해당 어노테이션을 사용하자.
+
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
+![](https://t1.daumcdn.net/cfile/tistory/227B5534593A28372A)
+### Spring MVC의 처리과정
+
+1. 클라이언트의 요청이 `DispatcherServlet`에 전달
+2. `DispatcherServlet`은 `HandlerMapping`을 사용, 클라이언트의 요청을 처리할 컨트롤러 객체를 찾음
+3. `DispatcherServlet`은 컨트롤 객체의 `handleRequest()` 메소드를 호출하여, 클라이언트의 요청을 처리한다.
+4. `Controller.handleRequest()` 메소드는 처리 결과 정보를 담은 `ModelAndView` 객체를 리턴한다.
+5. `DispatcherServlet`은 `ViewResolver`로 부터 처리결과를 보여줄 `View`를 구한다.
+6. `View`는 클라이언트에 전송할 응답을 생성한다.
+
+### Spring MVC 구성요소
+
+1. DispatcherServlet : 클라이언트의 요청을 전달받아 요청에 맞는 컨트롤러가 리턴한 결과값을 `View`에 전달하여 알맞은 응답을 생성한다.
+2. HandlerMapping : 클라이언트의 요청 URL을 어떤 컨트롤러가 처리할지 결정
+3. Controller : 클라이언트의 요청을 처리한 뒤, 결과를 `DispatcherServlet`에게 리턴
+4. ModelAndView : 컨트롤러가 처리한 결과 정보 및 뷰 선택에 필요한 정보들 담음
+5. ViewResolver : 컨트롤러의 처리 결과를 생성 할 뷰를 결정
+6. View : 컨트롤러의 처리 결과 화면을 생성
+
+출처: https://csw7432.tistory.com/entry/Spring-MVC-주요-구성-요소-및-처리-흐름 [최느님 프알못]
+
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
 
 ## heap dump를 튜닝하는 방법에 대해 설명해보세요.
