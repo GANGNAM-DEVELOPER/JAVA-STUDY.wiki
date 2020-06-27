@@ -36,6 +36,8 @@
 
     ⇒ 즉 함수형 인터페이스와 람다식의 도입으로 JAVA는 `함수형 프로그래밍의 조건을 만족` 하게 됨.
 
+***
+
 ### 2. 함수형 인터페이스
 
 - Java8에서는 **함수를 일급객체처럼 다룰 수 있게** **`함수형 인터페이스`**를 제공한다. = 람다식을 다루기 위한 인터페이스
@@ -48,6 +50,8 @@
 - `함수의 파라미터`로 넘겨줄 수 있어야 한다.
 - 함수의 `반환값`이 될 수 있어야 한다.**
 - 함수형 인터페이스를 이용함으로서 객체를 선언하고 오버라이딩하는... 이런 번거로운 작업들을 없애고 `단순히 람다식 함수를 통해 코드를 간결하게 작성 할 수 있다.`
+
+***
 
 ### 3. 람다식
 
@@ -74,6 +78,72 @@ int method() {
  게다가 람다식은 메서드의 **매개변수로 전달**되어지는 것이 가능하고, **메서드의 결과로 반환**될 수 있다. 람다식으로 인해 `메서드를 변수처럼 다루는 것`이 가능해진 것이다.
 
 - **메서드와 함수의 차이** : 객체지향 개념에서는 함수 대신 객체의 행위나 동작을 의미하는 메서들는 용어를 사용했다. (메서드는 객체에 반드시 속해야함). 그러나 이제 다시 람다식을 통해 메서드가 하나의 독립적인 기능을 하기때문에 함수라는 용어를 사용할 수 있다.
+
+***
+
+### 메소드 레퍼런스란
+메소드 레퍼런스(Method Reference)는 **Lambda 표현식을 더 간단하게 표현하는 방법**이다.
+
+메서드 레퍼런스는 이름에서 알 수 있듯이 `메서드의 레퍼런스를 전달`한다는 의미이며, 람다표현식에서 메서드 호출 1회로 코드가 끝나는 경우 메서드 레퍼런스를 이용해 이미 줄인 코드를 더 줄일수도있다.
+
+메서드의 레퍼런스라고하지만 엄밀히 말해 자바에서의 메서드는 일급 객체가 아니기때문에 객체의 레퍼런스를 전달하는 방식으로 작동한다.
+
+`Method Reference`를 만드는 유형에는 다음 **3**가지가 있다. 
+
+1. **정적 메서드 참조**: Integer의 parseInt를 `Integer::parseInt`로 사용 가능
+2. **다양한 형식의 인스턴스 메서드 참조**: String의 length 메서드를 `String::length`로 사용 가능
+3. **기존 객체의 인스턴스 메서드 참조**: Transaction 객체를 할당받은 transaction 지역 변수가 있고, Transaction 객체에는 getValue 메서드가 있다면, `transaction::getValue`로 사용 가능
+
+**1. 정적 메서드 참조 (`정적 클래스::메서드명`)**
+
+: 파라미터로 전달받은 변수의 메서드를 사용하지 않고, **정적 메서드**의 인자로 사용됨. (String **x**) -> Integer.parseInt(**x**) 의 경우 파라미터 x를 parseInt의 인자로 사용되는 것을 볼 수 있음. 
+
+```java
+Function<String, Integer> f = Integer::parseInt;
+Integer result = f.apply("123");
+
+출처: https://multifrontgarden.tistory.com/126 [우리집앞마당]
+```
+
+Integer 클래스의 정적 메서드인 `parseInt()`를 메서드 레퍼런스로 전달하는 예시를 생각해보자. 해당 구현체 소스에서 사용할 수 있는 지역변수는 `String` 타입의 str밖에 없다. 그리고 리턴타입은 제네릭을 이용해 `Integer`를 건네줘야하는걸 추론할 수 있다. 때문에 메서드만 전달해주면 컴파일러가 알아서 호출해주는것이다.
+
+**2. 인스턴스 메서드 참조**
+
+: 1번과 비슷한데 차이점이라면 정적 메서드의 인자가 아닌 **기존에 이미 생성된 인스턴스**의 인자로 사용 된다.
+
+인자의 타입이 명확할때 `해당 타입 클래스::메서드명` 형식으로 작성한다.
+
+```java
+Function<String, Boolean> f = String::isEmpty;
+Boolean result = f.apply("123");
+```
+
+**3. 생성자 메서드 참조**
+
+: Constructor 메소드 레퍼런스는 Constructor를 생성해주는 코드이다.
+
+```java
+public static class Company {
+    String name;
+    public Company(String name) {
+        this.name = name;
+    }
+
+    public void printName() {
+        System.out.println(name);
+    }
+}
+
+public static void main(String args[]) {
+		List<String> companies = Arrays.asList("google", "apple", "google", "apple", "samsung");
+		companies.stream()
+			      .map(Company::new)
+		        .forEach(Company::printName);
+}
+
+```
+
+위 예제 코드에서 `Company::new` 의 의미는 `name -> new Company(name)`와 같다.
 
 ## checked-exception VS unchecked-exception 차이점을 설명해보세요.
 ![](http://www.nextree.co.kr/content/images/2016/09/Exception-Class.png)
