@@ -20,19 +20,21 @@
 ![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2775144B54D9DA7132856D)
 - Checked Exception과 Unchecked Exception의 가장 명확한 구분 기준은 `‘꼭 처리를 해야 하느냐’`이다. <br>
 
-`Checked Exception`이 발생할 가능성이 있는 메소드라면 **반드시 로직을 try/catch로 감싸거나 throw로 던져서 처리해야 한다.**  <br>
+- `Checked Exception`이 발생할 가능성이 있는 메소드라면 **반드시 로직을 try/catch로 감싸거나 throw로 던져서 처리해야 한다.**  <br>
 
-반면에 `Unchecked Exception`은 **명시적인 예외처리를 하지 않아도 된다**. 이 예외는 피할 수 있지만 개발자가 부주의해서 발생하는 경우가 대부분이고, 미리 예측하지 못했던 상황에서 발생하는 예외가 아니기 때문에 굳이 로직으로 처리를 할 필요가 없도록 만들어져 있다. <br>
+- 반면에 `Unchecked Exception`은 **명시적인 예외처리를 하지 않아도 된다**. 이 예외는 피할 수 있지만 개발자가 부주의해서 발생하는 경우가 대부분이고, 미리 예측하지 못했던 상황에서 발생하는 예외가 아니기 때문에 굳이 로직으로 처리를 할 필요가 없도록 만들어져 있다. <br>
 
-또한 예외를 확인할 수 있는 시점에서도 구분할 수 있다. 일반적으로 **컴파일 단계**에서 명확하게 Exception 체크가 가능한 것을 `Checked Exception`이라 하며, **실행과정 중 어떠한 특정 논리에 의해 발견되는 Exception**을 `Unchecked Exception`이라 한다.  <br>
+- 또한 예외를 확인할 수 있는 시점에서도 구분할 수 있다. 일반적으로 **컴파일 단계**에서 명확하게 Exception 체크가 가능한 것을 `Checked Exception`이라 하며, **실행과정 중 어떠한 특정 논리에 의해 발견되는 Exception**을 `Unchecked Exception`이라 한다.  <br>
 
-따라서 **컴파일 단계에서 확인할 수 없는 예외**라 하여 `Unchecked Exception`이며, 실행과정 중 발견된다 하여서 `Runtime Exception`이라 하는 것이다. <br>
+- 따라서 **컴파일 단계에서 확인할 수 없는 예외**라 하여 `Unchecked Exception`이며, 실행과정 중 발견된다 하여서 `Runtime Exception`이라 하는 것이다. <br>
 
-또한 **Checked Exception / Unchecked Exception** 예외발생시 **트랜잭션의 roll-back 여부도 다르다.** <br>
+- 또한 **Checked Exception / Unchecked Exception** 예외발생시 **트랜잭션의 roll-back 여부도 다르다.** <br>
 
-기본적으로 `Checked Exception`은 예외가 발생하면 **트랜잭션을 roll-back하지 않고 예외를 던져준다.**  하지만 `Unchecked Exception`은 예외 발생 시 **트랜잭션을 roll-back한다**는 점에서 차이가 있다. <br> 
+- 기본적으로 `Checked Exception`은 예외가 발생하면 **트랜잭션을 roll-back하지 않고 예외를 던져준다.** 
+- 하지만 `Unchecked Exception`은 예외 발생 시 **트랜잭션을 roll-back한다**는 점에서 차이가 있다. <br> 
 
-트랜잭션의 전파방식 즉, 어떻게 묶어놓느냐에 따라서 Checked Exception이냐 Unchecked Exception이냐의 영향도가 크다. roll-back이 되는 범위가 달라지기 때문에 개발자가 이를 인지하지 못하면, 실행결과가 맞지 않거나 예상치 못한 예외가 발생할 수 있다. <br>
+- 트랜잭션의 전파방식 즉, 어떻게 묶어놓느냐에 따라서 `Checked Exception`이냐 `Unchecked Exception`이냐의 영향도가 크다. <br>
+roll-back이 되는 범위가 달라지기 때문에 개발자가 이를 인지하지 못하면, 실행결과가 맞지 않거나 예상치 못한 예외가 발생할 수 있다. <br>
 
 그러므로 이를 인지하고 트랜잭션을 적용시킬 때 전파방식(propagation behavior)과 롤백규칙 등을 적절히 사용하면 더욱 효율적인 애플리케이션을 구현할 수 있을 것이다. <br>
 
