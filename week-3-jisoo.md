@@ -233,6 +233,26 @@ roll-back이 되는 범위가 달라지기 때문에 개발자가 이를 인지�
 
 
 ## @Service, @Component의 차이는 무엇인가?
+![](https://k.kakaocdn.net/dn/HNF47/btqBZqJKhYN/QRfIkLBIkA85hKvZFr83v1/img.jpg)
+### @Service, @Controller, @Repository ⇒ {@Component + 더 특별한 기능}
+
+### @Component
+
+Spring의 IoC 컨테이너에서 관리되는 객체임을 표시하기 위해 사용하는 가장 기본적인 annotation이다. 즉, `scan-auto-detection`과 `dependency injection`을 사용하기 위해서 사용되는 가장 기본 어노테이션이다.
+
+이외에 나머지 `@Service, @Controller, @Repository`  어노테이션은 **애플리케이션에서 레이어를 분리**하는데 사용된다.
+
+### @Controller
+
+Web MVC 코드에 사용되는 어노테이션이다. `@RequestMapping` 어노테이션을 해당 어노테이션 밑에서만 사용할 수 있다.
+
+### @Repository
+
+다 알고 있듯이 `data repository`를 나타내는 어노테이션이다. @Repository는 **플랫폼 특정 exception**을 잡아 Spring의 `unchecked exception`으로 뱉어내준다. ( PersistenceExceptionTranslationPostProcessor )
+
+### @Service
+
+**비즈니스 로직**이나 `respository layer` 호출하는 함수에 사용된다. 다른 어노테이션과 다르게 `@Component`에 추가된 기능은 없다. 하지만 나중에 Spring 측에서 추가적인 exception handling을 해줄 수도 있으니 비즈니스 로직에는 해당 어노테이션을 사용하자.
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
 
