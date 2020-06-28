@@ -13,7 +13,7 @@
     - 9. SSL 핸드쉐이킹 과정은?
 
 &nbsp;
-# Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
+# 1. Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
 
 ## Heap
 
@@ -118,3 +118,46 @@ JVM stack Naver D2
 java PermGen이 삭제된 이유  
 [https://johngrib.github.io/wiki/java8-why-permgen-removed/](https://johngrib.github.io/wiki/java8-why-permgen-removed/)  
 [https://openjdk.java.net/jeps/122](https://openjdk.java.net/jeps/122)
+
+&nbsp;
+# 2. Java 8의 람다식과 메서드 레퍼런스 설명
+## 람다식
+
+함수를 변수처럼 사용할 수 있는 개념.
+
+java 8 이전에는 메서드를 실행하려면 클래스를 통해 해당 메서드에 접근해야 하며 메서드를 변수에 넣을 수 없었다.
+
+이제는 메서드를 변수처럼 사용할 수 있기 때문에 메서드를 다른 메서드의 파라미터로 전달하거나, 메서드의 리턴값으로 함수를 받을 수 있다.
+
+이제 Java의 메서드도 제한적으로 일급 객체라고 볼 수 있다.
+
+일급 객체의 조건
+
+- 변수(variable)에 담을 수 있다
+- 인자(parameter)로 전달할 수 있다
+- 반환값(return value)으로 전달할 수 있다
+
+다만, 모든 메서드가 일급 객체가 될 수 없다. 람다식의 조건인 `@FunctionalInterface 를 붙인 인터페이스` 내의 메서드가 아니라면 람다 표현식을 사용할 수 없기 때문이다.
+
+또한 한계로서 함수형을 새로 정의한 것이 아닌, 기존에 존재하는 interface의 형태를 빌어 람다식을 표현했을 뿐이라는 점도 있다.
+
+### 장점
+
+1. 코드의 라인수가 줄어든다
+2. 병렬 프로그래밍이 가능하다.
+3. 메소드로 행동방식을 전달할수 있다.
+4. 의도의 명확성
+
+### 단점
+
+1. 람다식의 호출을 위해 직접 메소드를 불러야 한다.
+2. 재귀 람다식의 호출이 까다롭다.
+3. 클로저가 지원되지 않는다.
+4. 함수 외부의 값을 변경한다.
+
+### 람다식이 적용된 인터페이스
+
+- java.util.Predicate
+- java.util.Function
+- java.util.Consumer
+- java.util.Supplier
