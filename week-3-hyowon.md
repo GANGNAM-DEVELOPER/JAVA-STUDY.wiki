@@ -161,3 +161,48 @@ java 8 이전에는 메서드를 실행하려면 클래스를 통해 해당 메�
 - java.util.Function
 - java.util.Consumer
 - java.util.Supplier
+
+
+&nbsp;
+## 메서드 레퍼런스
+
+메서드명으로 메서드를 가리키는데 도움을 준다. 
+
+`::` 심볼로 표현되며, 아래와 같은 타입의 메서드를 가리킬 수 있다.
+
+1. static 메서드
+2. instance 메서드(public)
+3. new 연산자를 사용한 생성자 (TreeSet::new)
+
+```java
+public class Java8Tester {
+
+    public static void main(String args[]) {
+        List names = new ArrayList();
+
+        names.add("Mahesh");
+        names.add("Suresh");
+        names.add("Ramesh");
+        names.add("Naresh");
+        names.add("Kalpesh");
+
+        names.forEach(System.out::println);
+        // 기존 방식
+//        for(String s : names)
+//            System.out.println(s);
+    }
+}
+```
+
+| 함수형 인터페이스              | 파라미터타입 | 반환 타입   | 추상 메서드 이름 | 설명                               | 다른 메소드                       |
+| ---------------------- | ------ | ------- | --------- | -------------------------------- | ---------------------------- |
+| Runnable               | 없음     | void    | run       | 인자나 반환 값 없이 액션을 수행한다.            | 없음                           |
+| Supplier               | 없음     | T       | get       | T 타입 값을 공급한다.                    | 없음                           |
+| Consumer               | T      | void    | accept    | T 타입 값을 소비한다.                    | andThen                      |
+| BiConsumer&lt;T, U>    | T, U   | void    | accept    | T와 U타입 값을 소비한다.                  | andThen                      |
+| Function&lt;T, R>      | T      | R       | apply     | T 타입 인자를 받는 함수다.                 | compose, andThen, identity |
+| BiFunction&lt;T, U, R> | T, U   | R       | apply     | T와 U타입 인자를 받는 함수다.               | andThen                      |
+| UnaryOperator          | T      | T       | apply     | T 타입에 적용하는 단항 연산자다.              | compose, andThen, identity |
+| BinaryOperator         | T, T   | T       | apply     | T 타입에 적용하는 이항 연산자다.              | andThen, maxBy, minBy      |
+| Predicate              | T      | boolean | test      | Boolean 값을 반환하는 함수다.             | and, or, negate, isEqual  |
+| BiPredicate&lt;T, U>   | T, U   | boolean | test      | 두 가지 인자를 받고 boolean 값을 반환하는 함수다. | and, or, negate            |
