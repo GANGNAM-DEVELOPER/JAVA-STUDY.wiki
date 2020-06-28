@@ -38,6 +38,62 @@ OS가 자동으로 크기를 조절하기 때문에 기존과 비교해 큰 메�
 * metaspace 사용량은 GC log output을 통해서 확인 가능합니다.
 * Jstat * JVirtualVM 은 아직 metaspace를 monitoring 하지 못합니다. 아직 예전 PermGen space reference를 확인하도록 되어 있습니다.
 
+**Heap Space**
+
+Java Heap Space는 Java Runtime에서 Memory를 Object 및 JRE Class에 할당하는 데 사용됩니다.
+객체를 만들 때마다 항상 Heap Space에 만들어집니다.
+
+Garbage Collection은 Heap Memory에서 실행되어 참조가 없는 Object가 사용하는 Memory를 해제합니다.
+Heap Space에서 생성 된 모든 개체는 전역 액세스 권한을 가지며 응용 프로그램의 어느 곳에서나 참조 할 수 있습니다.
+
+**Stack Memory**
+
+Java Stack Memory는 Thread 실행에 사용됩니다. 여기에는 수명이 짧은 Method 별 값과 Method에서 참조되는 Heap의 다른 Object에 대한 참조가 포함됩니다.
+
+Stack Memory는 항상 LIFO(Last-In-First-Out) 순서로 참조됩니다. Method가 호출 될 때마다 Method가 로컬 기본 값을 보유하고 Method의 다른 Object에 대한 참조를 보유 할 수 있도록 Stack Memory에 새 블록이 작성됩니다.
+
+Method가 종료되자마자 블록은 사용되지 않고 다음 Method에 사용할 수 있게 됩니다.
+Stack Memory 크기는 Heap Memory에 비해 매우 작습니다.
+
+**Java 프로그램의 힙 및 스택 메모리**
+
+    public class Memory {
+        public static void main(String[] args) { // Line 1
+            int i=1; // Line 2
+            Object obj = new Object(); // Line 3
+            Memory mem = new Memory(); // Line 4
+                mem.foo(obj); // Line 5
+            } // Line 9
+            
+            private void foo(Object param) { // Line 6
+                String str = param.toString(); //// Line 7
+                System.out.println(str);
+            } // Line 8
+        }
+    }
+
+아래 이미지는 위 프로그램을 참조한 스택 및 힙 메모리와 기본, 객체 및 참조 변수를 저장하는 데 사용되는 방법을 보여줍니다.
+
+![](https://cdn.journaldev.com/wp-content/uploads/2014/08/Java-Heap-Stack-Memory-768x434.png)
+
+* 프로그램을 실행하면 모든 런타임 클래스를 힙 공간으로 로드합니다.
+main() 메소드가 1행에서 발견되면 Java 런타임은 main() 메소드 스레드에서 사용할 스택 메모리를 작성합니다.
+
+* Line 2에서 로컬 변수를 만들고 있으므로 main()메소드의 스택 메모리에 만들어 저장됩니다.
+
+* Line 3에서는 객체를 생성하고 있기 때문에 힙 메모리에 생성되며 스택 메모리에는 이에 대한 참조가 포함됩니다.
+Line 4에서 Memory 객체를 만들 때 비슷한 프로세스가 발생됩니다.
+
+* Line 5에서 foo() 메소드를 호출하면 스택 맨 위에 있는 블록이 foo() 메소드에서 사용되도록 작성됩니다.
+Java는 값으로 전달되므로 Line 66의 foo() 스택 블록에 Object에 대한 새로운 참조가 작성됩니다.
+
+* 문자열은 Line 7에서 만들어지고, 힙 공간의 String Pool에 들어가고 이에 대한 foo() 스택 공간에 참조가 만들어집니다.
+
+* foo() 메소드는 Line 8에서 종료되며, 이때 스택의 foo()에 할당 된 메모리 블록은 사용 가능해집니다.
+
+* Line 9에서 main() 메소드가 종료되고 main() 메소드에 대해 작성된 스택 메모리가 손상됩니다. 
+또한 프로그램은 이 행에서 종료되므로 Java Runtime은 모든 메모리를 해제하고 프로그램 실행을 종료합니다.
+
 **힙 메모리와 스택 메모리의 차이점**
 
 1. 힙 메모리는 응용 프로그램의 모든 부분에서 사용되는 반면 스택 메모리는 하나의 실행 스레드에서만 사용됩니다.
