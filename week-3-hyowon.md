@@ -13,7 +13,8 @@
     - 9. SSL 핸드쉐이킹 과정은?
 
 &nbsp;
-# 1. Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
+
+# 1. Java8의 heap 메모리 구조 설명. 힙영역과 스택영역 설명
 
 ## Heap
 
@@ -206,3 +207,54 @@ public class Java8Tester {
 | BinaryOperator         | T, T   | T       | apply     | T 타입에 적용하는 이항 연산자다.              | andThen, maxBy, minBy      |
 | Predicate              | T      | boolean | test      | Boolean 값을 반환하는 함수다.             | and, or, negate, isEqual  |
 | BiPredicate&lt;T, U>   | T, U   | boolean | test      | 두 가지 인자를 받고 boolean 값을 반환하는 함수다. | and, or, negate            |
+
+&nbsp;
+# 3. checked exception VS unchecked exception
+
+자바에는 RuntimeException을 상속하지 않고 꼭 처리해야 하는 `Checked Exception` 과, 명시적으로 처리하지 않아도 되는 `Unchecked Exception` 이 있다.
+
+&nbsp;  
+
+![](https://madplay.github.io/img/post/2019-03-02-java-checked-unchecked-exceptions-2.png)
+
+
+&nbsp;
+# 4. @Service와 @Component의 차이
+
+스프링 프레임워크에서 사용되는 어노테이션들로, @Component를 상속받아 만든 것이 @Service 이다.
+
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fk.kakaocdn.net%2Fdn%2FHNF47%2FbtqBZqJKhYN%2FQRfIkLBIkA85hKvZFr83v1%2Fimg.jpg)
+
+## @Component
+
+Spring에서 관리되는 객체임을 표시해주는 어노테이션
+
+scan-auto-detection과 dependency injection을 사용하기 위해서 사용되는 가장 기본 어노테이션
+
+이 어노테이션이 없으면 DI 컨테이너는 객체를 찾지 못한다.
+
+## **@Controller**
+
+Web MVC 코드에 사용되는 어노테이션이다. @RequestMapping 어노테이션을 해당 어노테이션 밑에서만 사용할 수 있다.
+
+## @Repository
+
+데이터 저장소를 정의함
+
+퍼시스턴스(persistence) 레이어, 영속성을 가지는 속성(파일, 데이터베이스 등)
+
+## **@Service**
+
+비즈니스 로직이나 respository layer를 호출하는 함수에 사용된다.
+
+다른 어노테이션과 다르게 @Component에 추가된 기능은 없다. 
+
+그러나 필요할 때 특정 예외, 예외처리 로직을 추가할 수 있다.
+
+## @Service VS @Component
+
+> Therefore, you can annotate your component classes with @Component, but by annotating them with @Repository, @Service, or@Controller instead, your classes are more properly suited for processing by tools or associating with aspects.
+ [spring reference](https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans)
+
+일반적으로 컴포넌트 클래스에 단순히 @Component를 붙일 수도 있지만,  
+@Repository, @Service, @Controller를 붙인다면 그 클래스가 가진 관점(aspect)에 맞게 더 잘 처리될 것이다.
