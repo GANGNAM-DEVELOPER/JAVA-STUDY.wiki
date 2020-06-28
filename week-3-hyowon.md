@@ -1,0 +1,120 @@
+# 목차
+- JAVA (두용선)
+    - 1. Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
+    - 2. 자바8에서 소개된 람다식과 메소드 레퍼런스를 설명하라.
+    - 3. checked-exception VS unchecked-exception 차이점을 설명해보세요.
+- SPRING (주종훈)
+    - 4. @Service, @Component의 차이는 무엇인가?
+    - 5. 스프링 MVC 웹 요청 처리과정을 설명하시오
+    - 6. @EnableWebMvc 는 어디에 필요한지 설명하시오
+- Infra/운영 (유정현)
+    - 7. heap dump를 튜닝하는 방법에 대해 설명해보세요.
+    - 8. 레디스 캐시를 어떻게 사용해야하나?
+    - 9. SSL 핸드쉐이킹 과정은?
+
+&nbsp;
+# Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
+
+## Heap
+
+> 객체 인스턴스와 Array가 저장되고 모든 Thread들에 의해 공유되는 영역. 그렇기 때문에 Thread 사이에서 동일한 Instance를 공유하거나 Class Variable을 사용하는 경우, 모든 Thread들이 접근할 수 있기 때문에 동기화 문제가 수반됩니다.
+
+모든 `**클래스 인스턴스**` 및 `**배열**`에 대한 메모리가 할당되는 런타임 데이터 영역입니다. 힙은 모든 Thread들에 의에 공유되는 영역이기 때문에 **동기화 문제**가 발생할 수 있습니다.
+
+Heap은 JVM 시작시 생성되는데, Heap은 단순히 배열과 객체 인스턴스를 저장하는 공간일 뿐이며 이 공간의 넓이나 그 안의 객체를 할당 해제하는 작업은 가비지 콜렉터라 불리는 자동 스토리지 관리 시스템에 의해 수행됩니다.
+
+힙의 크기는 고정적으로 정해두거나, 필요에 의해 유동적으로 변경되도록 정해놓을 수도 있으며 힙의 메모리는 연속적일 필요는 없습니다.
+
+개발자 또는 사용자가 Heap 공간을 제어할 수도 있습니다. 이런 작업을 JVM 튜닝이라고 하는데, 힙의 초기 크기를 설정하거나, 힙 공간이 동적으로 변경되는 경우엔 최대, 최소 힙 크기도 설정 가능합니다. 힙 공간이 클수록 가비지 수집 빈도는 줄지만 수행시간이 늘어납니다.
+
+다만, 가비지 컬렉터가 만들수있는 최대 공간을 넘는 heap 공간이 필요하게 되면 JVM은 **`OutOfMemoryError`** 를 던집니다.
+
+```
+// Oracle 사의 atomic JVM Heap 튜닝 옵션
+Setting the New generation heap size
+-XX:NewSize
+
+Setting the maximum New generation heap size
+-XX:MaxNewSize
+
+Setting New heap size ratios
+-XX:SurvivorRatio
+
+Setting initial heap size
+-Xms
+
+Setting maximum heap size
+-Xmx
+
+Setting Big Heaps and Intimate Shared Memory
+-XX:+UseISM -XX:+AggressiveHeap
+```
+
+사용예시
+
+```
+$ java -XX:NewSize=128m -XX:MaxNewSize=128m -XX:SurvivorRatio=8 -Xms512m -Xmx512m
+```
+
+메모리 표기는 기본적으로 바이트 단위로 작성됩니다. 더 큰 단위를 작성하려면
+
+K : 킬로바이트
+
+M : 메가바이트
+
+G : 기가바이트
+
+를 사용하며, 대소문자 구분 없이 사용 가능합니다.
+
+&nbsp;
+## Stack
+
+JVM 내에는 스택이 두 종류(JVM stack, native method stack)이 존재하는데, 우리가 익히 아는 JVM 스택에 대해 얘기해보겠습니다.
+
+![helloworld-1230-4.png](https://d2.naver.com/content/images/2015/06/helloworld-1230-4.png)
+
+> 메서드와 로컬 변수들이 저장되는 공간.   
+각 스레드마다 하나씩 존재하며 스레드가 시작될 때 생성됩니다.
+
+스택은 스택 프레임이라는 구조체를 저장합니다. JVM은 스택 프레임을 추가하고(push) 제거하는(pop) 동작만 수행합니다. 예외가 발생하면 printStackTrace()가 돌면서 찍는 로그 한 줄이 하나의 스택 프레임을 나타냅니다.
+
+### 스택 프레임
+
+JVM 내에서 `**메서드**`가 수행될 때마다 스택 프레임이 생성되어 JVM 스택에 추가되고, 메서드가 종료되면 스택 프레임이 제거됩니다. 스택 프레임의 크기는 내부의 세 공간의 합으로 결정됩니다.
+
+1. 지역 변수 배열 
+2. 피연산자 스택(operand stack)
+3. 현재 실행중인 메서드가 속한 클래스의 런타임 상수 풀의 레퍼런스
+
+각각의 크기는 컴파일 시에 결정되기 때문에 스택 프레임의 크기도 메서드에 따라 크기가 고정됩니다.
+
+### 기타
+**Java 8에서 PermGen이 삭제된 이유**
+- JDK 8부터 Permanent Heap 영역이 제거되었다.
+    - 대신 Metaspace 영역이 추가되었다.
+    - Perm은 JVM에 의해 크기가 강제되던 영역이다.
+- Metaspace는 Native memory 영역으로, OS가 자동으로 크기를 조절한다.
+    - 옵션으로 Metaspace의 크기를 줄일 수도 있다.
+- 그 결과 기존과 비교해 큰 메모리 영역을 사용할 수 있게 되었다.
+    - Perm 영역 크기로 인한 `java.lang.OutOfMemoryError`를 더 보기 힘들어진다.
+
+## 참고
+JVM specification 7, 8  
+[Chapter 2. The Structure of the Java Virtual Machine](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-2.html#jvms-2.5.3)  
+[The Java® Virtual Machine Specification](https://docs.oracle.com/javase/specs/jvms/se8/html/)
+
+JVM 튜닝  
+[Tuning Java Virtual Machines (JVMs)](https://docs.oracle.com/cd/E15523_01/web.1111/e13814/jvm_tuning.htm#PERFM159)
+
+oracle JVM heap 공식문서  
+[https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5.3](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5.3)
+
+JVM Heap 관련 포스팅  
+[https://12bme.tistory.com/382](https://12bme.tistory.com/382)
+
+JVM stack Naver D2  
+[https://d2.naver.com/helloworld/1230](https://d2.naver.com/helloworld/1230)
+
+java PermGen이 삭제된 이유  
+[https://johngrib.github.io/wiki/java8-why-permgen-removed/](https://johngrib.github.io/wiki/java8-why-permgen-removed/)  
+[https://openjdk.java.net/jeps/122](https://openjdk.java.net/jeps/122)
