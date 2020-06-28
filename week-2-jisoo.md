@@ -349,7 +349,7 @@ BooksProxy::addBooks -> BooksImpl::addBooks → BooksImpl::addBook
 
 ## 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
 ### Spring security 인증관련 architecture
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/693c9287-316f-4b7e-b128-a5eae6ce411d/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/693c9287-316f-4b7e-b128-a5eae6ce411d/Untitled.png)
+![](https://chathurangat.files.wordpress.com/2017/08/blogpost-spring-security-architecture.png)
 
 ### spring security는 세션-쿠키방식으로 인증한다.
 
