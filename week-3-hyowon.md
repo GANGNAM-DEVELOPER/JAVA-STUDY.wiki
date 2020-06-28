@@ -277,7 +277,7 @@ Web MVC 코드에 사용되는 어노테이션이다. @RequestMapping 어노테
 &nbsp;
 # 5. 스프링 MVC의 웹 요청 처리과정 설명
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fda666c3-e177-4a35-81f4-f0029647a692/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fda666c3-e177-4a35-81f4-f0029647a692/Untitled.png)
+![](https://postfiles.pstatic.net/MjAxOTA2MTFfODIg/MDAxNTYwMjU4OTE4OTYw.fIfiuysYcC-vhomC3tMXdCv2v2yO38Pbvi2WB6bWuSkg.aoraKUDHw-_gWYuseXokwFWidtZbGd09kHT1a--ayosg.PNG.willow_weed/image.png?type=w773)
 
 1. HTTP요청
 
