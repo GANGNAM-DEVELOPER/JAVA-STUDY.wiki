@@ -277,6 +277,24 @@ Web MVC 코드에 사용되는 어노테이션이다. `@RequestMapping` 어노�
 출처: https://csw7432.tistory.com/entry/Spring-MVC-주요-구성-요소-및-처리-흐름 [최느님 프알못]
 
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
+Annotation기반의 스프링 MVC를 사용할 때에 설정을 편하게 해주는 기능을 한다. 어플리케이션 컨텍스트 설정 파일에 `@EnableWebMvc`를 붙여주면 이 어플리케이션 컨텍스트 설정파일을 사용하고 있는 `DispatcherServlet`이 갖게 되는 여러가지 전략들에 변화 혹은 추가가 생기고 커스터마이징 하기가 더 용이해진다.
+<br>
+@EnableWebMvc를 통해 추가된 bean들의 설정을 커스터마이징하게 하는 원리는 '위임'구조이다.
+@EnableWebMvc에 들어가보면 여러 내장 함수들이 `WebMvcConfigurerComposite`의 설정을 잡아주도록 생성되어있다. 따라서 이를 우리가 원하는 대로 커스터마이징 하기 위해서는 `WebMvcConfigurer`를 상속하도록 하여 `WebMvcConfigurer`이 가진 자원을 통해 원하는 커스터마이징을 실현하는 것이다.
+
+```
+@Configuration
+@ComponentScan
+@EnableWebMvc
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void configureViewResolvers(ViewResolverRegistry registry) {
+        registry.jsp("/WEB-INF/", ".jsp");
+    }
+}
+```
+
 
 ## heap dump를 튜닝하는 방법에 대해 설명해보세요.
 ## 레디스 캐시를 어떻게 사용해야하나?
