@@ -208,6 +208,15 @@ public class Java8Tester {
 | Predicate              | T      | boolean | test      | Boolean 값을 반환하는 함수다.             | and, or, negate, isEqual  |
 | BiPredicate&lt;T, U>   | T, U   | boolean | test      | 두 가지 인자를 받고 boolean 값을 반환하는 함수다. | and, or, negate            |
 
+## 참고
+람다 표현식
+[https://m.blog.naver.com/2feelus/220695347170](https://m.blog.naver.com/2feelus/220695347170)  
+[https://imcts.github.io/java-lambda/](https://imcts.github.io/java-lambda/)  
+[https://www.tutorialspoint.com/java8/java8_lambda_expressions.htm](https://www.tutorialspoint.com/java8/java8_lambda_expressions.htm)  
+메서드 레퍼런스
+[https://imcts.github.io/java-method-reference/](https://imcts.github.io/java-method-reference/)  
+[https://www.tutorialspoint.com/java8/java8_method_references.htm](https://www.tutorialspoint.com/java8/java8_method_references.htm)
+
 &nbsp;
 # 3. checked exception VS unchecked exception
 
@@ -258,3 +267,67 @@ Web MVC 코드에 사용되는 어노테이션이다. @RequestMapping 어노테
 
 일반적으로 컴포넌트 클래스에 단순히 @Component를 붙일 수도 있지만,  
 @Repository, @Service, @Controller를 붙인다면 그 클래스가 가진 관점(aspect)에 맞게 더 잘 처리될 것이다.
+
+## 참고
+[https://madplay.github.io/post/java-checked-unchecked-exceptions](https://madplay.github.io/post/java-checked-unchecked-exceptions)  
+[https://boss109.tistory.com/64](https://boss109.tistory.com/64)
+
+
+
+&nbsp;
+# 5. 스프링 MVC의 웹 요청 처리과정 설명
+
+![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fda666c3-e177-4a35-81f4-f0029647a692/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fda666c3-e177-4a35-81f4-f0029647a692/Untitled.png)
+
+1. HTTP요청
+
+(브라우저,웹컨테이너의 도움을 받아) 화면의 HTTP요청을 `DispatcherServlet`의 `RequestMappingHandlerMapping`/`RequestMappingHandlerAdaptor` 가 받습니다.
+
+`DispatcherServlet`은 일종의 프론트 컨트롤러 역할을 합니다.
+
+2. 요청
+
+받아서 컨트롤러로 갔습니다.
+
+3. 생성
+
+MVC. 서비스, 서비스dao, 매퍼 열심히 해서 결과물을 모델에 넣어줍니다.
+
+4. 모델/뷰 반환
+
+model과 뷰(return 옆의 문자열)를 디스패처 서블릿으로 반환합니다.
+
+5. 모델
+
+그걸 JstlView가 받아가지고 그리다가 JSTL을 만나면 모델을 참고하여 HTML을 생성합니다.
+
+6. 생성
+
+생성한 HTML을 (HTTP통신을 관장하는) 서블릿컨테이너한테 넘겨줍니다.
+
+7. HTTP응답
+
+걔가 HTTP통신을 통해서 파싱해서 화면에 떨궈줍니다.
+
+## 출처
+[week 9(MVC,spring,배열)](https://blog.naver.com/willow_weed/221557376088)|**작성자** [hwp](https://blog.naver.com/willow_weed)
+
+
+&nbsp;
+# 6. @EnableWebMvc의 사용처
+
+@Enable 어노테이션은 개발자를 대신해 많은 설정을 대신해주는 어노테이션입니다.
+
+즉, @EnableWebMvc은 Spring MVC에서 필요한 bean 설정을 자동으로 해주는 어노테이션이며,
+
+@Configuration 설정을 임포트하는 방식으로 구현되어있습니다.
+
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@Documented
+@Import(DelegatingWebMvcConfiguration.class) // == @Configuration 설정
+public @interface EnableWebMvc {
+}
+```
+또한, 기본적으로 등록되는 Bean 이외에 추가적으로 개발자가 Bean 등록을 손쉽게 할 수 있도록 지원합니다.
