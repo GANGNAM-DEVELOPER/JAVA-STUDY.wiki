@@ -1,1 +1,1 @@
-- [Redis @junghyunlyoo](https://github.com/GANGNAM-DEVELOPER/JAVA-STUDY/wiki/??)
+- [Redis](https://github.com/GANGNAM-DEVELOPER/JAVA-STUDY/wiki/junghyunlyoo-redis)
