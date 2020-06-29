@@ -59,3 +59,5 @@ Redis는 싱글 스레드이기 때문에 1번에 1개의 명령어만 실행할
 - **volatile-random** : 새 데이터를 추가 할 공간을 만들기 위해 무작위 키를 제거 (만료 세트가 있는 키만 제거)
 
 - **volatile-ttl** : 새 데이터를 저장할 공간을 만들기 위해 만료 집합이있는 키만 제거하고 TTL (Short Time to Live) 키를 먼저 제거
+
+[출처](https://postitforhooney.tistory.com/entry/DBRedisRedis%EC%97%90-%EB%8C%80%ED%95%B4%EC%84%9C-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0-Redis-vs-Ehcache-vs-Memcached-%EB%B9%84%EA%B5%90%ED%95%98%EB%A9%B0-%ED%8C%8C%EC%95%85%ED%95%98%EA%B8%B0)
