@@ -50,10 +50,10 @@ Aspect : 여러 객체에 공통으로 적용되는 기능을 Aspect라고 한�
 ## Advice 종류
 > 가장 주로 사용되는 것은? Around(모두다 포함) Advice 이다. 캐시 기능, 성능 모니터링 기능과 같은 Aspect를 구현할 때에 사용한다.  
 ```
-* Before Advise : 대상 객체의 메서드 호출 전에 공통 기능을 실행한다. 
-* After Returning Advice : 대상 객체의 메서드가 익셉션 없이 실행된 이후에 공통 기능을 실행한다. 
-* After Throwing Advice :  대상 객체의 메서드를 실행하는 도중 익셉션이 발생한 경우에 공통 기능을 실행한다. 
-* After Advice : Exception 발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
+Before Advise : 대상 객체의 메서드 호출 전에 공통 기능을 실행한다. 
+After Returning Advice : 대상 객체의 메서드가 익셉션 없이 실행된 이후에 공통 기능을 실행한다. 
+After Throwing Advice :  대상 객체의 메서드를 실행하는 도중 익셉션이 발생한 경우에 공통 기능을 실행한다. 
+After Advice : Exception 발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
 ```
 
 ## 스프링 AOP 구현
