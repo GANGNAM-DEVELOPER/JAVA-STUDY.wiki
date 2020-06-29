@@ -34,14 +34,15 @@
 * Pointcut : Advice를 핵심 로직 코드에 적용하는 것을 weaving이라고 한다. 
 * Aspect : 여러 객체에 공통으로 적용되는 기능을 Aspect라고 한다. 트랜잭션이나 보안등이 Aspect의 좋은 예이다. 
 
-[Advice 종류] 가장 주로 사용되는 것은? Around(모두다 포함) Advice 이다. 캐시 기능, 성능 모니터링 기능과 같은 Aspect를 구현할 때에 사용한다.  
+## Advice 종류
+> 가장 주로 사용되는 것은? Around(모두다 포함) Advice 이다. 캐시 기능, 성능 모니터링 기능과 같은 Aspect를 구현할 때에 사용한다.  
 * Before Advise : 대상 객체의 메서드 호출 전에 공통 기능을 실행한다. 
 * After Returning Advice : 대상 객체의 메서드가 익셉션 없이 실행된 이후에 공통 기능을 실행한다. 
 * After Throwing Advice :  대상 객체의 메서드를 실행하는 도중 익셉션이 발생한 경우에 공통 기능을 실행한다. 
 * After Advice : Exception 발생 여부에 상관없이 대상 객체의 메서드 실행 후 공통 기능을 실행한다. (try-catch-finally의 finally 블록과 비슷하다.) 
 
 
-[스프링 AOP 구현]
+## 스프링 AOP 구현
 @Aspect, @PointCut, @Around를 이용한 AOP 구현
 * Aspect로 사용할 클래스에 @Aspect 애노테이션을 붙인다. 
 * @Pointcut 애노테이션으로 공통 기능을 적용한 Pointcut을 정의한다. 
@@ -54,14 +55,6 @@
 * 이메일이 유효한지 여부를 판단하기 위해 실제로 검증 목적의 메일을 발송하는 서비스를 사용한 경험이 있을 것이다. 
 * 이들 서비스는 이메일에 함께 보낸 링크를 클릭하면 최종적으로 이메일이 유효하다고 판단하고 해당 이메일을 사용할 수 있도록한다. 
 * 이메일 인증 시점에 테이블의 데이터를 변경하는 기능은 다음 코드처럼 회원 정보에서 이메일을 수정하고  인증 상태를 변경하는 두 쿼리를 실행할 것이다. 
-
-```
-update MEMBER set EMAIL = ?
-```
-```
-insert into EMAIL_AUTH values(?, 'T');
-```
-
 * 그런데 만약 첫번째 쿼리를 실행한 후 두 번째 쿼리를 실행하는 시점에 문제가 발생하면 어떻게 될까? 중복된 값이 존재해서 INSERT 쿼리를 실행하는데 실패할 수도 있다. 
 * 두번째 쿼리 실행에 실패하면 첫번째 쿼리 실행 결과도  취소해야 올바른 상태를 유지한다. 
 
@@ -70,7 +63,7 @@ insert into EMAIL_AUTH values(?, 'T');
 * 쿼리 실행 결과를 취소하고 DB를 기존 상태로 되돌리는 것을 롤백(rollback) 이라고 부른다. 
 * 반면에 트랜잭션으로 묶인 모든 쿼리가 성공해서 쿼리 결과를 DB에 반영하는 것을 커밋이라고 부른다. 
 
-> 트랜잭션을 시작하면 트랜잭션을 커밋하거나  롤백할 때까지 실행한 쿼리들이 하나의 작업 단위가 된다. 
+> 트랜잭션을 시작하면 트랜잭션을 커밋하거나 롤백할 때까지 실행한 쿼리들이 하나의 작업 단위가 된다. 
 
 [@Transactional을 이용한 트랜젝션 처리]
 *  트랜잭션 범위에서 실행하고 싶은 메서드에 @Transactional 애노테이션만 붙이면 된다. 
@@ -97,7 +90,6 @@ public PlatformTransactionManager transactionManager() {
 ```
 ## [Question 3] 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
 
-> [Answer 3]
 *  스프링 시큐리티를 구성하는 영역 두가지는 인증과 권한 부여 입니다. 자격 증명을 통해 접근 제어권을 부여합니다. 
 > 인증은 사용자를 식별하는 프로세스 입니다. 
 
@@ -112,9 +104,9 @@ public PlatformTransactionManager transactionManager() {
 * 요청을 받은 사용자에 대한 데이터 베이스의 저장 결과가 일치하여 검증된 회원일 경우, JSESSIONID 부여하고 이 후 요청에서 JSESSIONID을 검증 후 유효하면 인증을 준다.
 ![](https://jungeunlee95.github.io/assets/post-img/java/1563347155123.png)
 
-[스프링 시큐리티 Architecture]
+## 스프링 시큐리티 Architecture
 
-[Spring Security 인증 순서]
+## Spring Security 인증 순서
 * 1. UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
 * 2. AuthenticationProvider 에서 authenticate(Authentication authentication)메소드를 이용한다.
 * 3. UserDetailsService.loadUserByUsername(String username) 메소드로 가지고온 DB 유저 정보와 authenticate(Authentication authentication)로 접속한 유저 정보(authentication)로 비밀번호를 인증을 처리한다.
@@ -127,7 +119,7 @@ public PlatformTransactionManager transactionManager() {
 > AuthenticationProvider을 따로 구현안해도 UserDetailsService로 유저정보를 추가할수 있다.
 
 
-* 스프링 시큐리티로 웹 애플리케이션을 보호하려면 어떻게 할까?
+### 스프링 시큐리티로 웹 애플리케이션을 보호하려면 어떻게 할까?
 * 웹 애플리케이션에서 스프링 시큐리티를 사용했었던 내용으로 4가지 정도의 적용 단계를 말씀 드리겠습니다. 
 1. 스프링 시큐리티 의존성 추가
 2. 모든 요청에 인터셉터를 설정
@@ -143,13 +135,19 @@ public PlatformTransactionManager transactionManager() {
 
 # JAVA 
 ## 자바에서 쓰레드를 구현하는 방법과 동기화되는 과정을 설명하시오.
+
 ## hashCode() 값이 모두 같다면 어떤 일이 벌어지나요? hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
+
 ## 패러럴GC, G1GC의 차이점 설명해주세요
 
 # DATABASE/SQL 
+
 ## SQL의 HINT를 설명해주세요.
+
 ## memcached보다 redis의 공통점과 차이점은?
+
 ## 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요.
+
 * 트랜잭션 격리 수준의 종류
 * READ UNCOMMITTED
 * READ COMMITTED
