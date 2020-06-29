@@ -28,6 +28,9 @@
 @Repository, @Service, @Controller를 붙인다면  도구들이 클래스들을 처리하는데 더 적합하도록 할 수 있고 관점(aspects)에 더 연관성을 부여할 수 있다.
 
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
+![mvcFlow](https://media.vlpt.us/images/lacomaco/post/c256efaa-1e94-400b-a2b2-ff249da6136e/SpringMvcFlow.png)
+
+
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
 
 ***
