@@ -143,6 +143,7 @@ public PlatformTransactionManager transactionManager() {
 
 ### 패러럴GC, G1GC의 차이점 설명해주세요
 
+
 # DATABASE/SQL 
 
 ### SQL의 HINT를 설명해주세요.
