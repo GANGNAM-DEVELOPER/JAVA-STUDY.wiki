@@ -121,10 +121,10 @@ public PlatformTransactionManager transactionManager() {
 ## 스프링 시큐리티 Architecture
 
 ## Spring Security 인증 순서
-* 1. UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
-* 2. AuthenticationProvider 에서 authenticate(Authentication authentication)메소드를 이용한다.
-* 3. UserDetailsService.loadUserByUsername(String username) 메소드로 가지고온 DB 유저 정보와 authenticate(Authentication authentication)로 접속한 유저 정보(authentication)로 비밀번호를 인증을 처리한다.
-* 4. AuthenticationProvider 인증에 성공하게되면 Authentication객체 를 돌려준게된다.
+* UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
+* AuthenticationProvider 에서 authenticate(Authentication authentication)메소드를 이용한다.
+* UserDetailsService.loadUserByUsername(String username) 메소드로 가지고온 DB 유저 정보와 authenticate(Authentication authentication)로 접속한 유저 정보(authentication)로 비밀번호를 인증을 처리한다.
+* AuthenticationProvider 인증에 성공하게되면 Authentication객체 를 돌려준게된다.
 
 > DB에서 유저정보를 불러오려면 UserDetailsService interface를 직접 구현하면 된다.
 
