@@ -12,6 +12,16 @@
 @Component는 어떤 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
 좀더 세부적인 유스 케이들을 위하여 @Component의 구체화된 형태로 @Repository, @Service,  @Controller들이 있다.
 
+<context:component-scan>는 @Component 만 검색하며 일반적으로 @Controller, @Service 및 @Repository를 찾지 않는다.  
+하지만 @Component로 주석이 붙어 있기 때문에 스캔된다!!!
+ex)
+``
+@Component
+public @interface Service {
+    ….
+}
+``
+
  @Repository
 
  퍼시스턴스(persistence) 레이어, 영속성을 가지는 속성(파일, 데이터베이스 등)
