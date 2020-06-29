@@ -61,3 +61,13 @@ Redis는 싱글 스레드이기 때문에 1번에 1개의 명령어만 실행할
 - **volatile-ttl** : 새 데이터를 저장할 공간을 만들기 위해 만료 집합이있는 키만 제거하고 TTL (Short Time to Live) 키를 먼저 제거
 
 [출처](https://postitforhooney.tistory.com/entry/DBRedisRedis%EC%97%90-%EB%8C%80%ED%95%B4%EC%84%9C-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0-Redis-vs-Ehcache-vs-Memcached-%EB%B9%84%EA%B5%90%ED%95%98%EB%A9%B0-%ED%8C%8C%EC%95%85%ED%95%98%EA%B8%B0)
+
+## value 타입
+
+![](https://t1.daumcdn.net/cfile/tistory/9997FC415EF4AAE601)
+
+| 타입 | 설명 |
+| ---------- | :--------- |
+| String | 일반적인 문자열로 최대 512Mbyte 길이까지 지원. Text 문자열뿐만 아니라 Integer와 같은 숫자나 JPEG와 같은 Binary 파일까지 저장 가능|
+|||
+|||
