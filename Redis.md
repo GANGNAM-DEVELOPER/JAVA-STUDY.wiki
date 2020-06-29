@@ -27,3 +27,35 @@ Redis는 Memcached와 자주 비교된다. 왜냐하면 캐시 솔루션으로�
 
 > Memcached는 2003년 Brad Fitzpatrick에 의해, Redis는 2009년 Salvatore Sanfilippo에 의해 만들어졌다고 한다
 
+|Memcached|Redis|
+|------|---|
+|다양한 프로그래밍 언어 지원(c, ptyhon, java, etc)|_동일_|
+|In Memory Storage|_동일_|
+|명료하고 단순|복잡하고 다양한 활용 가능|
+|멀티 스레드|싱글 스레드|
+|String value 타입 지원|다양한 value 타입 지원|
+|Memory에만 데이터 저장 가능|Memory와 Disk에 데이터 저장 가능|
+|LRU 알고리즘을 이용하여 Eviction|6가지 방법을 통해 Eviction|
+|읽기 전용 데이터 캐싱에 사용|값이 변경되는 데이터 캐싱에 사용|
+
+대부분 Redis가 더 우수해 보인다. 하지만 Redis 사용시 주의할 점이 있다.
+
+Redis는 싱글 스레드이기 때문에 1번에 1개의 명령어만 실행할 수 있다.
+
+이는 Memchached보다 데이터 처리 속도가 떨어지는 이유가 되기도 한다.
+
+또한 RDB(Snapshotting)는 처리 속도가 느린 작업이다. [출처](https://medium.com/@chrisjune_13837/redis-vs-memcached-10e796ddd717)
+
+## Redis의 6가지 Eviction 방법
+
+- **noeviction**: 메모리 제한에 도달하여 클라이언트가 더 많은 메모리를 사용하려 할 때 오류를 리턴
+
+- **allkeys-lru** : 가장 최근에 사용되지 않은 (LRU) 키를 먼저 제거하여, 새 데이터를 위한 공간을 추가
+
+- **volatile-lru** : 가장 최근에 사용되지 않은 (LRU) 키와 만료 집합이있는 키를 먼저 제거하여, 새 데이터 공간을 추가
+
+- **Allkeys-random** : 새 데이터를 추가 할 수 있도록 임의의 키를 제거
+
+- **volatile-random** : 새 데이터를 추가 할 공간을 만들기 위해 무작위 키를 제거 (만료 세트가 있는 키만 제거)
+
+- **volatile-ttl** : 새 데이터를 저장할 공간을 만들기 위해 만료 집합이있는 키만 제거하고 TTL (Short Time to Live) 키를 먼저 제거
