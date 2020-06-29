@@ -30,8 +30,59 @@
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
 ![mvcFlow](https://media.vlpt.us/images/lacomaco/post/c256efaa-1e94-400b-a2b2-ff249da6136e/SpringMvcFlow.png)
 
+스프링 MVC의 주요 구성 요소
+DispatcherServlet : 클라이언트의 요청을 전달 받는다. 컨트롤러에게 클라이언트의 요청을 전달하고, 컨트롤러가 리턴한 결과 값을 View에 전달하여 알맞은 응답을 생성하도록 함(스프링 제공)
+HandlerMapping : 클라이언트의 요청 URL을 어떤 컨트롤러가 처리할지를 결정(스프링 제공)
+Controller : 클라이언트의 요청을 처리한 뒤, 그 결과를 DispatcherServlet에 알려 준다.(실제 로직을 담당)
+ModelAndView : 컨트롤러가 처리한 결과 정보 및 뷰 선택에 필요한 정보를 담는다.
+ViewResolver : 컨트롤러의 처리 결과를 생성할 뷰를 결정(스프링 제공)
+View : 컨트롤러의 처리 결과 화면을 생성
+
+1. 클라이언트의 요청이 DispatcherServlet에 전달
+2. DispatcherServlet은 HandlerMapping을 사용하여 클라이언트의 요청을 처리할 컨트롤러 객체를 구함
+3. DispatcherServlet은 컨트롤러 객체의 handleRequest() 메서드를 호출하여 클라이언트의 요청을 처리
+4. 컨트롤러의 handlerRequest() 메서드는 처리 결과 정보를 담은 ModelAndView 객체를 리턴
+5. DispatcherServlet은 ViewResolver로부터 응답 결과를 생성할 뷰 객체를 구함
+6. 뷰는 클라이언트에 전송할 응답을 생성
+
+스프링 MVC에서 모든 요청의 흐름을 관리하는건 DispatcherServlet   
+DispatcherServlet은 전달받은 설정 파일을 이용해서 스프링 컨테이너를 생성한다.
+
+1 단계 : DispatcherServlet 설정 및 스프링 컨텍스트 설정
+
+자바 웹 어플리케이션의 설정 파일인 web.xml에 다음의 정보를 추가
+     a : 클라이언트의 요청을 전달받을 DispatcherServlet 설정
+     b : 공통으로 사용할 어플리케이션 컨텍스트 설정
+
+DispatcherServlet의 설정은 웹 어플리케이션의 /WEB-INF/web.xml파일에 추가하면 됨.
+
+2 단계 : 설정 파일에 HandlerMapping 설정 추가
+HandlerMapping은 클라이언트의 요청을 어떤 Controller가 처리할지에 대한 정보를 제공
+
+3 단계 : Controller 구현 및 설정
+스프링에서 제공하는 Controller 인터페이스를 구현하면 됨.(다양한 Controller 인터페이스를 제공)
+
+4 단계 : 설정 파일에 ViewResolver 설정 추가
+Controller가 리턴하는 ModelAndView는 뷰 정보를 담고 있음.
+
+5 단계 : 뷰 코드 구현
+JSP와 같은 웹 어플리케이션 자원을 이용하여 뷰를 생성
+
 
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
+
+@EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
+
+Spring Java Config 설정
+Spring MVC 설정
+무엇을 설정하는가?
+MVC와 관련된 설정들.
+
+HandlerMapping , HandlerAdapter , ViewResolver에 관련된 설정을 진행한다.
+많은 설정을 해야하지만 @EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
+
+나머지, 추가적인 설정을 해야한다면 spring 5 버전부터 WebMvcConfigurer 가상 객체 상속시켜
+오버라이딩 하여 고쳐나가면 된다.
 
 ***
 
