@@ -71,18 +71,18 @@ JSP와 같은 웹 어플리케이션 자원을 이용하여 뷰를 생성
 
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
 
-@EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
+@EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.  
 
-Spring Java Config 설정
-Spring MVC 설정
-무엇을 설정하는가?
-MVC와 관련된 설정들.
+Spring Java Config 설정  
+Spring MVC 설정  
+무엇을 설정하는가? => MVC와 관련된 설정들.  
 
-HandlerMapping , HandlerAdapter , ViewResolver에 관련된 설정을 진행한다.
+1.HandlerMapping  
+2.HandlerAdapter   
+3.ViewResolver에 관련된 설정을 진행한다.  
 많은 설정을 해야하지만 @EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
 
-나머지, 추가적인 설정을 해야한다면 spring 5 버전부터 WebMvcConfigurer 가상 객체 상속시켜
-오버라이딩 하여 고쳐나가면 된다.
+나머지, 추가적인 설정을 해야한다면 spring 5 버전부터 WebMvcConfigurer 가상 객체 상속시켜 오버라이딩 하여 고쳐나가면 된다.
 
 ***
 
