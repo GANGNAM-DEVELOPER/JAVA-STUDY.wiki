@@ -297,6 +297,19 @@ public class WebConfig implements WebMvcConfigurer {
 
 
 ## heap dump를 튜닝하는 방법에 대해 설명해보세요.
+
+**JVM Heap Area 의 구성**
+new 연산자로 생성된 객체와 배열을 저장하는 공간입니다.
+GC 로 사용하지 않는 객체들은 메모리로 반환됩니다.
+Heap Area 종류
+Permanent Generation: 생성된 객체들의 정보의 주소값이 저장된 공간
+New Area
+Eden: 객체들이 최초로 새성되는 공간
+Survivor: Eden에서 참조되는 객체들이 저장되는 공간
+실제 통계로도 생성된 98% 객체가 곧바로 쓰레기 객체가 된다고 한다.
+Old Area
+New Area 에서 일정시간이상 참조되고 있는 객체들이 저장되는 공간
+
 ## 레디스 캐시를 어떻게 사용해야하나?
 
 ### Cache? Cache를 왜 사용하는가?
