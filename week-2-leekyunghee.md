@@ -110,7 +110,6 @@ public PlatformTransactionManager transactionManager() {
 ![](https://jungeunlee95.github.io/assets/post-img/java/1563347155123.png)
 
 [스프링 시큐리티 Architecture]
-![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=http%3A%2F%2Fcfile23.uf.tistory.com%2Fimage%2F99A7223C5B6B29F003F5F0)
 
 [Spring Security 인증 순서]
 * 1. UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
