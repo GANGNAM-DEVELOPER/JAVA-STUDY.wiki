@@ -48,7 +48,6 @@
 * @Pointcut 애노테이션으로 공통 기능을 적용한 Pointcut을 정의한다. 
 * 공통 기능을 구현한 메서드에 @Around 애노테이션을 적용한다.  
 > 개발자는 공통 기능을 제공하는 Aspect 구현 클래스를 만들고 자바 설정을 이용해서 Aspect를 어디에 적용할지 설정하면 된다.     
-`src/main/java/aspect/ExeTimeAspect.java`
 
 ## [Question 2] 스프링에서 @Transactional은 어떻게 동작하는가?
 
