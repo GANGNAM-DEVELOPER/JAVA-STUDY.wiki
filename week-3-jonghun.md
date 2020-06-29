@@ -71,7 +71,11 @@ JSP와 같은 웹 어플리케이션 자원을 이용하여 뷰를 생성
 
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
 
-@EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.  
+@EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
+
+![springContainer](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fk.kakaocdn.net%2Fdn%2FelZ1sf%2FbtqyfZIZ8Rx%2FQ1ZOi0pBMcK1cTkSvBMJ01%2Fimg.png)
+DispatcherServlet가 스프링 컨테이너를 생성하기 위해선 입력으로 받는 설정 클래스에는 HandlerMapping 빈과 HandlerAdapter 빈이 등록되어있어야 한다.  
+하지만 설정 클래스에 @EnableWebMvc 애노테이션을 추가해주면 해당 빈을 자동으로 추가해준다.  
 
 Spring Java Config 설정  
 Spring MVC 설정  
