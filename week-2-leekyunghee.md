@@ -137,19 +137,20 @@ public PlatformTransactionManager transactionManager() {
  
 
 # JAVA 
-## 자바에서 쓰레드를 구현하는 방법과 동기화되는 과정을 설명하시오.
+### 자바에서 쓰레드를 구현하는 방법과 동기화되는 과정을 설명하시오.
 
-## hashCode() 값이 모두 같다면 어떤 일이 벌어지나요? hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
+### hashCode() 값이 모두 같다면 어떤 일이 벌어지나요? hashcode()와 equls()는 언제 사용하고 왜 사용하는지?
 
-## 패러럴GC, G1GC의 차이점 설명해주세요
+### 패러럴GC, G1GC의 차이점 설명해주세요
 
 # DATABASE/SQL 
 
-## SQL의 HINT를 설명해주세요.
+### SQL의 HINT를 설명해주세요.
 
-## memcached보다 redis의 공통점과 차이점은?
+### memcached보다 redis의 공통점과 차이점은?
 
-## 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요.
+### 트랜잭션 격리 수준 (Isolation Level) 에 대해서 설명하세요.
+> https://www.byteslounge.com/tutorials/spring-transaction-isolation-tutorial
 
 * 트랜잭션 격리 수준의 종류
 * READ UNCOMMITTED
