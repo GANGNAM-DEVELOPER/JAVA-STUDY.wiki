@@ -12,12 +12,6 @@
 @Component는 어떤 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
 좀더 세부적인 유스 케이들을 위하여 @Component의 구체화된 형태로 @Repository, @Service,  @Controller들이 있다.
 
-예)
-
- 애노테이션
-
- 유스케이스
-
  @Repository
 
  퍼시스턴스(persistence) 레이어, 영속성을 가지는 속성(파일, 데이터베이스 등)
@@ -30,9 +24,8 @@
 
  프레젠테이션 레이어
 
-
-
-따라서 당신의 컴포넌트 클래스들에 @Component를 붙일 수 있지만, @Repository, @Service, @Controller를 붙인다면  도구들이 클래스들을 처리하는데 더 적합하도록 할 수 있고 관점(aspects)에 더 연관성을 부여할 수 있다.
+따라서 당신의 컴포넌트 클래스들에 @Component를 붙일 수 있지만,   
+@Repository, @Service, @Controller를 붙인다면  도구들이 클래스들을 처리하는데 더 적합하도록 할 수 있고 관점(aspects)에 더 연관성을 부여할 수 있다.
 
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
