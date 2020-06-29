@@ -30,13 +30,13 @@
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
 ![mvcFlow](https://media.vlpt.us/images/lacomaco/post/c256efaa-1e94-400b-a2b2-ff249da6136e/SpringMvcFlow.png)
 
-스프링 MVC의 주요 구성 요소
-DispatcherServlet : 클라이언트의 요청을 전달 받는다. 컨트롤러에게 클라이언트의 요청을 전달하고, 컨트롤러가 리턴한 결과 값을 View에 전달하여 알맞은 응답을 생성하도록 함(스프링 제공)
-HandlerMapping : 클라이언트의 요청 URL을 어떤 컨트롤러가 처리할지를 결정(스프링 제공)
-Controller : 클라이언트의 요청을 처리한 뒤, 그 결과를 DispatcherServlet에 알려 준다.(실제 로직을 담당)
-ModelAndView : 컨트롤러가 처리한 결과 정보 및 뷰 선택에 필요한 정보를 담는다.
-ViewResolver : 컨트롤러의 처리 결과를 생성할 뷰를 결정(스프링 제공)
-View : 컨트롤러의 처리 결과 화면을 생성
+스프링 MVC의 주요 구성 요소  
+DispatcherServlet : 클라이언트의 요청을 전달 받는다. 컨트롤러에게 클라이언트의 요청을 전달하고, 컨트롤러가 리턴한 결과 값을 View에 전달하여 알맞은 응답을 생성하도록 함(스프링 제공)  
+HandlerMapping : 클라이언트의 요청 URL을 어떤 컨트롤러가 처리할지를 결정(스프링 제공)  
+Controller : 클라이언트의 요청을 처리한 뒤, 그 결과를 DispatcherServlet에 알려 준다.(실제 로직을 담당)  
+ModelAndView : 컨트롤러가 처리한 결과 정보 및 뷰 선택에 필요한 정보를 담는다.  
+ViewResolver : 컨트롤러의 처리 결과를 생성할 뷰를 결정(스프링 제공)  
+View : 컨트롤러의 처리 결과 화면을 생성  
 
 1. 클라이언트의 요청이 DispatcherServlet에 전달
 2. DispatcherServlet은 HandlerMapping을 사용하여 클라이언트의 요청을 처리할 컨트롤러 객체를 구함
