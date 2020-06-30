@@ -1,7 +1,57 @@
 # JAVA
 
 ## Java8의 heap 메모리 구조를 설명해주세요 그리고 힙영역과 스택영역에 대해서 설명하시오
+자바 메모리 구조
+   - stack, method( c로 치면 data + static ), heap
+   - method영역은 실행시점에 소스코드나 static변수들이 할당
+   - heap영역은 런타임에 생성된 인스턴스 변수들이 할당
+   - stack영역은 함수가 호출될때 지역변수나 매개변수들이 메모리에 할당
+![memory](http://tcpschool.com/lectures/img_java_memory_structure.png)
 ## 자바8에서 소개된 람다식과 메소드 레퍼런스를 설명하라.
+람다식을 사용하는 이유는 1회용 익명 메소드가 필요하기 때문 > 하지만 자바는 독립적인 메소드만을 생성하지 못하기 때문에 익명객체를 이용해서 만든다.  
+메서드를 하나의 식(expression)으로 표현한 것  
+메서드를 람다식으로 표현하면 메서드의 이름과 반환값이 없어지므로 람다식을 익명함수(anonymous function)라고도 한다.  
+
+람다식 만드는 방법  
+메서드에서 이름과 반환타입 제거
+매개변수 선언부와 몸통{} 사이에 -> 추가
+//기존
+반환타입 메서드이름 (매개변수 선언)  {
+  ...
+}
+
+//람다식
+(매개변수 선언) ->  {
+  ...
+}
+반환값이 있는 메서드는 return 대신 식(expression)으로 대신할 수 있다.(연산 결과가 자동으로 반환값이 되고 ; 생략)
+매개변수의 타입은 추론가능하면 생략 가능 (대부분 생략 가능)
+두 매개변수 중 하나의 타입만 생략하는 것은 불가능
+매개변수가 하나뿐이면 괄호() 생략 가능
+중괄호{} 안의 문장이 하나일 때는 중괄호{} 생략 가능 (문장 끝에 ; 생략)
+중괄호{} 안의 문장이 return문일경우 중괄호{} 생략 불가능
+//기존
+int max(int a, int b) {
+  return a > b ? a : b;
+}
+
+//람다식
+(int a, int b) -> {
+  return a > b ? a : b;
+}
+
+//return문 대신 expression 사용
+(int a, int b) -> a > b ? a: b
+
+//매개변수 타입 생략
+(a, b) -> a > b ? a : b
+
+//매개변수 1개일 경우 괄호 생략
+a -> a*a     //OK
+int a -> a*a //에러
+
+//본문 문장 1개일 경우 중괄호 생략
+(String name, int i) -> System.out.println(name+"="+i)
 ## checked-exception VS unchecked-exception 차이점을 설명해보세요.
 
 ***
@@ -11,7 +61,7 @@
 ## @Service, @Component의 차이는 무엇인가?
 ![component](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile1.uf.tistory.com%2Fimage%2F999D30415CEA2C10112698)  
 
-@Component는 어떤 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
+@Component는 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
 또한 Spring(IOC) Container에 Bean을 등록하도록 메타데이터를 기입하는 어노테이션이다.  
 설정 클래스에 @ComponentScan을 붙여주면 @Component가 붙은 클래스들을 탐색해 빈으로 등록을 해준다.  
 scan-auto-detection과 dependency injection을 사용하기 위해서 사용되는 가장 기본 어노테이션이다.  
@@ -48,12 +98,13 @@ public @interface Service {
 ![mvcFlow](https://media.vlpt.us/images/lacomaco/post/c256efaa-1e94-400b-a2b2-ff249da6136e/SpringMvcFlow.png)
 
 스프링 MVC의 주요 구성 요소  
-DispatcherServlet : 클라이언트의 요청을 전달 받는다. 컨트롤러에게 클라이언트의 요청을 전달하고, 컨트롤러가 리턴한 결과 값을 View에 전달하여 알맞은 응답을 생성하도록 함(스프링 제공)  
-HandlerMapping : 클라이언트의 요청 URL을 어떤 컨트롤러가 처리할지를 결정(스프링 제공)  
-Controller : 클라이언트의 요청을 처리한 뒤, 그 결과를 DispatcherServlet에 알려 준다.(실제 로직을 담당)  
-ModelAndView : 컨트롤러가 처리한 결과 정보 및 뷰 선택에 필요한 정보를 담는다.  
-ViewResolver : 컨트롤러의 처리 결과를 생성할 뷰를 결정(스프링 제공)  
-View : 컨트롤러의 처리 결과 화면을 생성  
+- DispatcherServlet : 클라이언트의 요청을 전달 받는다. 컨트롤러에게 클라이언트의 요청을 전달하고, 컨트롤러가 리턴한 결과 값을  
+View에 전달하여 알맞은 응답을 생성하도록 함(스프링 제공)  
+- HandlerMapping : 클라이언트의 요청 URL을 어떤 컨트롤러가 처리할지를 결정(스프링 제공)  
+- Controller : 클라이언트의 요청을 처리한 뒤, 그 결과를 DispatcherServlet에 알려 준다.(실제 로직을 담당)  
+- ModelAndView : 컨트롤러가 처리한 결과 정보 및 뷰 선택에 필요한 정보를 담는다.  
+- ViewResolver : 컨트롤러의 처리 결과를 생성할 뷰를 결정(스프링 제공)  
+- View : 컨트롤러의 처리 결과 화면을 생성  
 
 1. 클라이언트의 요청이 DispatcherServlet에 전달
 2. DispatcherServlet은 HandlerMapping을 사용하여 클라이언트의 요청을 처리할 컨트롤러 객체를 구함
@@ -63,21 +114,20 @@ View : 컨트롤러의 처리 결과 화면을 생성
 6. 뷰는 클라이언트에 전송할 응답을 생성
 
 스프링 MVC에서 모든 요청의 흐름을 관리하는건 DispatcherServlet   
-DispatcherServlet은 전달받은 설정 파일을 이용해서 스프링 컨테이너를 생성한다.
+** DispatcherServlet은 전달받은 설정 파일을 이용해서 스프링 컨테이너를 생성한다.
 
 1 단계 : DispatcherServlet 설정 및 스프링 컨텍스트 설정
 
 자바 웹 어플리케이션의 설정 파일인 web.xml에 다음의 정보를 추가
-     a : 클라이언트의 요청을 전달받을 DispatcherServlet 설정
-     b : 공통으로 사용할 어플리케이션 컨텍스트 설정
-
+ - 클라이언트의 요청을 전달받을 DispatcherServlet 설정
+ - 공통으로 사용할 어플리케이션 컨텍스트 설정
 DispatcherServlet의 설정은 웹 어플리케이션의 /WEB-INF/web.xml파일에 추가하면 됨.
 
 2 단계 : 설정 파일에 HandlerMapping 설정 추가
 HandlerMapping은 클라이언트의 요청을 어떤 Controller가 처리할지에 대한 정보를 제공
 
 3 단계 : Controller 구현 및 설정
-스프링에서 제공하는 Controller 인터페이스를 구현하면 됨.(다양한 Controller 인터페이스를 제공)
+스프링에서 제공하는 Controller 인터페이스를 구현하면 됨(다양한 Controller 인터페이스를 제공)
 
 4 단계 : 설정 파일에 ViewResolver 설정 추가
 Controller가 리턴하는 ModelAndView는 뷰 정보를 담고 있음.
@@ -110,11 +160,12 @@ DispatcherServlet가 스프링 컨테이너를 생성하기 위해선 입력으�
 HandlerMapping 빈과 HandlerAdapter 빈이 등록되어있어야 한다.  
 하지만 설정 클래스에 @EnableWebMvc 애노테이션을 추가해주면 해당 빈을 자동으로 추가 해준다.
 
-밑의 두 클래스를 포함하기 때문이다!!
-₩₩₩
+밑의 두 클래스를 포함하기 때문이다!!  
+```
 o.s.w.servlet.mvc.method.annotation.RequestMappingHandlerMapping. 
 o.s.w.servlet.mvc.method.annotation.RequestMappingHandlerAdapter. 
-₩₩₩
+```
+
 Spring Java Config 설정  
 Spring MVC 설정  
 무엇을 설정하는가? => MVC와 관련된 설정들.  
