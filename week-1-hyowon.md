@@ -115,8 +115,9 @@ OCP는 재사용 가능한 코드를 만드는 기반이며, OCP를 가능케 �
 상속은 조직도나 계층도가 아닌 분류도가 되어야 한다.  
 
 - class 딸 extends 아버지 ⇒ X, 딸이 아버지의 한 종류?
-- class 펭귄 extends 조류 ⇒ O. 상속 예약어부터 extend, 즉 계층이 아닌 확장의 개념
-
+- ~~class 펭귄 extends 조류~~ ⇒ O. 상속 예약어부터 extend, 즉 계층이 아닌 확장의 개념  
+class 펭귄 implements 날수없는 조류. (조류는 분류이므로 상속은 아닌듯)  
+ 
 **ISP (인터페이스 분리의 원칙: Interface Segregation Principle)**
 
 **자신이 사용하지 않는 인터페이스는 구현하지 말아야 한다** 는 원리입니다.  
@@ -132,7 +133,7 @@ OCP는 재사용 가능한 코드를 만드는 기반이며, OCP를 가능케 �
 **자신보다 변하기 쉬운 것에 의존하지 말라** 는 원리입니다.
 
 - [DIP가 적용되지 않은 예] 자동차 → 스노우타이어 
-- [DIP가 적용된 예] (Interface) 타이어 ← 스노우타이어, 일반타이어, 광폭타이어 
+- [DIP가 적용된 예] (Interface) 타이어 ←(상속)- 스노우타이어, 일반타이어, 광폭타이어 
 
 # 3. 캡슐화에 대해 설명하시오
 
@@ -161,14 +162,14 @@ OCP는 재사용 가능한 코드를 만드는 기반이며, OCP를 가능케 �
 customer.getWallet().getMoney();
 ```
 
-- 영화관에서 판매원이 팝콘을 팔면서 고객의 지갑을 뒤져서 돈을 확인해서 꺼내가는 것!
+- 두 뎁스를 들어가게되면 내부 변경이 쉽지 않음. 1뎁스만 들어가야 함.
 - get메서드의 연속된 호출이 일어난다면 데미테르의 법칙을 위반했는지 의심해 봐야 합니다.
 
 **옳은 예**
 ```
-customer.buyPopcorn();
+customer.getMoney();
 ```
-메서드 내부적으로 고객의 돈을 차감하고 팝콘을 손에 쥐여주는 것.
+- 메서드 내부적으로 고객의 돈을 차감.
 
 
 
@@ -200,4 +201,4 @@ SOLID
 [https://jjhwqqq.tistory.com/32](https://jjhwqqq.tistory.com/32)
 
 디미터의 법칙  
-[](https://johngrib.github.io/wiki/law-of-demeter/)
+[https://johngrib.github.io/wiki/law-of-demeter/](https://johngrib.github.io/wiki/law-of-demeter/)
