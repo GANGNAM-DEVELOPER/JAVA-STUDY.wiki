@@ -12,7 +12,9 @@
 ![component](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile1.uf.tistory.com%2Fimage%2F999D30415CEA2C10112698)  
 
 @Component는 어떤 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
-scan-auto-detection과 dependency injection을 사용하기 위해서 사용되는 가장 기본 어노테이션  
+또한 Spring(IOC) Container에 Bean을 등록하도록 메타데이터를 기입하는 어노테이션이다.  
+설정 클래스에 @ComponentScan을 붙여주면 @Component가 붙은 클래스들을 탐색해 빈으로 등록을 해준다.  
+scan-auto-detection과 dependency injection을 사용하기 위해서 사용되는 가장 기본 어노테이션이다.  
 좀더 세부적인 유스 케이들을 위하여 @Component의 구체화된 형태로 @Repository, @Service, @Controller들이 있다.
 
 <context:component-scan>는 @Component 만 검색하며 일반적으로  
@@ -85,14 +87,27 @@ JSP와 같은 웹 어플리케이션 자원을 이용하여 뷰를 생성
 
 
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
+'''
+@Retention(RetentionPolicy.RUNTIME)
+@Import(DelegatingWebMvcConfiguration.class)
+@Target(ElementType.TYPE)
+public @interface EnableWebMvc {
+}
+'''
 어노테이션 기반 Spring MVC를 사용할때 편리한 웹 MVC 기본 설정 방법  
+@Enable로 시작하는 어노테이션은 자바 설정에서 편의를 제공하기 위해서 도입되었다.  
 @EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
-WebMvcConfigurationSupport 에서 구성한 스프링 MVC구성을 불러온다.
+WebMvcConfigurationSupport 에서 구성한 스프링 MVC구성을 불러온다.  
+=> WebMvcConfigurationSupport
+MVC 자바 설정에서 기본 설정을 제공하는 메인 클래스이다. 주로 @EnableWebMvc를 통해서 임포트된다.  
+(더 정확히 말하면 이 클래스를 상속한 DelegatingWebMvcConfiguration가 임포트된다.)   
+커스터마이징이 필요하다면 WebMvcConfigurationSupport 클래스를 상속해서 필요한 메소드를 오버라이딩 해도된다. 
 
 ![springContainer](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fk.kakaocdn.net%2Fdn%2FelZ1sf%2FbtqyfZIZ8Rx%2FQ1ZOi0pBMcK1cTkSvBMJ01%2Fimg.png)  
 
-DispatcherServlet가 스프링 컨테이너를 생성하기 위해선 입력으로 받는 설정 클래스에는 HandlerMapping 빈과 HandlerAdapter 빈이 등록되어있어야 한다.  
-하지만 설정 클래스에 @EnableWebMvc 애노테이션을 추가해주면 해당 빈을 자동으로 추가해준다.  
+DispatcherServlet가 스프링 컨테이너를 생성하기 위해선 입력으로 받는 설정 클래스에는  
+HandlerMapping 빈과 HandlerAdapter 빈이 등록되어있어야 한다.  
+하지만 설정 클래스에 @EnableWebMvc 애노테이션을 추가해주면 해당 빈을 자동으로 추가 해준다.  
 
 Spring Java Config 설정  
 Spring MVC 설정  
@@ -104,8 +119,15 @@ Spring MVC 설정
 많은 설정을 해야하지만 @EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
 
 나머지, 추가적인 설정을 해야한다면 spring 5 버전부터 WebMvcConfigurer 가상 객체 상속시켜 오버라이딩 하여 고쳐나가면 된다.
-if) 스프링 MVCfmf 완벽하게 제어하고 싶다면
+==> WebMvcConfigurer
+WebMvcConfigurer 인터페이스는 MVC 네임스페이스를 이용한 설정과 동일한 설정을 하는데 필요한 메소드를 정의하고 있다.  
+Spring MVC를 자바 기반으로 설정할 때 사용한다. 위에서 설명했듯이 HttpMessageConverter를 추가할 때 WebMvcConfigurer 인터페이스를 상속한  
+@Configuration 클래스를 만들고, configureMessageConverters 메소드를 구현해주면 된다.
+
+
+if) 스프링 MVC를 완벽하게 제어하고 싶다면
 -> @Configuration + @EnableWebMvc
+
 ***
 
 # Infra/운영
