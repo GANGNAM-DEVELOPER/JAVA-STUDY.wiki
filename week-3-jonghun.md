@@ -12,32 +12,35 @@
 ![component](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile1.uf.tistory.com%2Fimage%2F999D30415CEA2C10112698)  
 
 @Component는 어떤 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
-좀더 세부적인 유스 케이들을 위하여 @Component의 구체화된 형태로 @Repository, @Service,  @Controller들이 있다.
+scan-auto-detection과 dependency injection을 사용하기 위해서 사용되는 가장 기본 어노테이션  
+좀더 세부적인 유스 케이들을 위하여 @Component의 구체화된 형태로 @Repository, @Service, @Controller들이 있다.
 
-<context:component-scan>는 @Component 만 검색하며 일반적으로 @Controller, @Service 및 @Repository를 찾지 않는다.  
-하지만 @Component로 주석이 붙어 있기 때문에 스캔된다!!!
+<context:component-scan>는 @Component 만 검색하며 일반적으로  
+@Controller, @Service, @Repository를 찾지 않는다.  
+하지만 @Component로 주석이 붙어 있기 때문에 스캔된다!!!  
 ex)
-``
+```
 @Component
-public @interface Service {
-    ….
-}
-``
+public @interface Service {  
+    ….  
+}  
+```
 
- @Repository
+ @Controller :  Presentation Layer(클라이언트와의 접점이며 데이터의 입출력이 일어남)에서 Contoller를 명시하기 위해서 사용  
+=> @RequestMapping 어노테이션을 해당 어노테이션 밑에서만 사용할 수 있다. 
 
- 퍼시스턴스(persistence) 레이어, 영속성을 가지는 속성(파일, 데이터베이스 등)
+ @Repository :  Persistence Layer(DB에 직접적으로 접근하는 계층)에서 DAO를 명시하기 위해서 사용  
+=> 플랫폼 별 예외를 잡아서 Spring의 통합 검사되지 않은 예외 중 하나로 다시 던진다.
 
- @Service
+ @Service :  Business Layer(컨트롤러와 뷰를 연결)에서 Service를 명시하기 위해서 사용
+=> @Component와 별 차이가 없지만 추후에 스프링에서 추가 예외처리를 업데이트할 수 있기 때문에 비즈니스 로직에 붙여준다.
 
- 서비스 레이어
+ @Component :  그 외에 자동으로 스캔해서 등록하고 싶은 것들을 위해 사용
 
- @Controller
-
- 프레젠테이션 레이어
-
-따라서 당신의 컴포넌트 클래스들에 @Component를 붙일 수 있지만,   
-@Repository, @Service, @Controller를 붙인다면  도구들이 클래스들을 처리하는데 더 적합하도록 할 수 있고 관점(aspects)에 더 연관성을 부여할 수 있다.
+컴포넌트 클래스들에 @Component를 붙일 수도 있지만,   
+@Repository, @Service, @Controller를 붙인다면 도구들이 클래스들을 처리하는데 더 적합하도록 할 수 있고  
+구체적으로 사용하면 어떤 부분에 쓰이는지 시각적으로 판단하기 편하다.
+또한, 관점(aspects)에 더 연관성을 부여할 수 있다. - AOP를 통한 처리가 쉽게 가능하다.
 
 ## 스프링 MVC 웹 요청 처리과정을 설명하시오
 ![mvcFlow](https://media.vlpt.us/images/lacomaco/post/c256efaa-1e94-400b-a2b2-ff249da6136e/SpringMvcFlow.png)
