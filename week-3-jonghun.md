@@ -9,7 +9,8 @@
 # SPRING
 
 ## @Service, @Component의 차이는 무엇인가?
-![component](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile1.uf.tistory.com%2Fimage%2F999D30415CEA2C10112698)
+![component](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile1.uf.tistory.com%2Fimage%2F999D30415CEA2C10112698)  
+
 @Component는 어떤 스프링이 관리하는 컴포넌트를 나타내는 일반적인 스테레오 타입이다. <br>
 좀더 세부적인 유스 케이들을 위하여 @Component의 구체화된 형태로 @Repository, @Service,  @Controller들이 있다.
 
