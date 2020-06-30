@@ -108,8 +108,13 @@ MVC 자바 설정에서 기본 설정을 제공하는 메인 클래스이다. �
 
 DispatcherServlet가 스프링 컨테이너를 생성하기 위해선 입력으로 받는 설정 클래스에는  
 HandlerMapping 빈과 HandlerAdapter 빈이 등록되어있어야 한다.  
-하지만 설정 클래스에 @EnableWebMvc 애노테이션을 추가해주면 해당 빈을 자동으로 추가 해준다.  
+하지만 설정 클래스에 @EnableWebMvc 애노테이션을 추가해주면 해당 빈을 자동으로 추가 해준다.
 
+밑의 두 클래스를 포함하기 때문이다!!
+₩₩₩
+o.s.w.servlet.mvc.method.annotation.RequestMappingHandlerMapping. 
+o.s.w.servlet.mvc.method.annotation.RequestMappingHandlerAdapter. 
+₩₩₩
 Spring Java Config 설정  
 Spring MVC 설정  
 무엇을 설정하는가? => MVC와 관련된 설정들.  
