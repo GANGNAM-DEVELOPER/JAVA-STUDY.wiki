@@ -179,7 +179,8 @@ Spring MVC 설정
 나머지, 추가적인 설정을 해야한다면 spring 5 버전부터 WebMvcConfigurer 가상 객체 상속시켜 오버라이딩 하여 고쳐나가면 된다.
 ==> WebMvcConfigurer
 WebMvcConfigurer 인터페이스는 MVC 네임스페이스를 이용한 설정과 동일한 설정을 하는데 필요한 메소드를 정의하고 있다.  
-Spring MVC를 자바 기반으로 설정할 때 사용한다. 위에서 설명했듯이 HttpMessageConverter를 추가할 때 WebMvcConfigurer 인터페이스를 상속한  
+Spring MVC를 자바 기반으로 설정할 때 사용한다.  
+ex) HttpMessageConverter를 추가할 때 WebMvcConfigurer 인터페이스를 상속한    
 @Configuration 클래스를 만들고, configureMessageConverters 메소드를 구현해주면 된다.
 
 
