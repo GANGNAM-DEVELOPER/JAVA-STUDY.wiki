@@ -5,7 +5,8 @@
    - stack, method( c로 치면 data + static ), heap
    - method영역은 실행시점에 소스코드나 static변수들이 할당
    - heap영역은 런타임에 생성된 인스턴스 변수들이 할당
-   - stack영역은 함수가 호출될때 지역변수나 매개변수들이 메모리에 할당
+   - stack영역은 함수가 호출될때 지역변수나 매개변수들이 메모리에 할당  
+
 ![memory](http://tcpschool.com/lectures/img_java_memory_structure.png)
 ## 자바8에서 소개된 람다식과 메소드 레퍼런스를 설명하라.
 람다식을 사용하는 이유는 1회용 익명 메소드가 필요하기 때문 > 하지만 자바는 독립적인 메소드만을 생성하지 못하기 때문에 익명객체를 이용해서 만든다.  
