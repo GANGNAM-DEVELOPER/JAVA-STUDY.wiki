@@ -87,13 +87,14 @@ JSP와 같은 웹 어플리케이션 자원을 이용하여 뷰를 생성
 
 
 ## @EnableWebMvc 는 어디에 필요한지 설명하시오
-'''
+```
 @Retention(RetentionPolicy.RUNTIME)
 @Import(DelegatingWebMvcConfiguration.class)
 @Target(ElementType.TYPE)
 public @interface EnableWebMvc {
 }
-'''
+```
+
 어노테이션 기반 Spring MVC를 사용할때 편리한 웹 MVC 기본 설정 방법  
 @Enable로 시작하는 어노테이션은 자바 설정에서 편의를 제공하기 위해서 도입되었다.  
 @EnableWebMvc 어노테이션을 적용시키면 대부분 Spring Web에 필요한 빈들은 자동으로 설정 해준다.
