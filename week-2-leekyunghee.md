@@ -64,7 +64,52 @@ After Advice : Exception 발생 여부에 상관없이 대상 객체의 메서�
 * 공통 기능을 구현한 메서드에 @Around 애노테이션을 적용한다.  
 > 개발자는 공통 기능을 제공하는 Aspect 구현 클래스를 만들고 자바 설정을 이용해서 Aspect를 어디에 적용할지 설정하면 된다.     
 
-## [Question 2] 스프링에서 @Transactional은 어떻게 동작하는가?
+## [Question 2] 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
+
+*  스프링 시큐리티를 구성하는 영역 두가지는 인증과 권한 부여 입니다. 자격 증명을 통해 접근 제어권을 부여합니다. 
+> 인증은 사용자를 식별하는 프로세스 입니다. 
+
+> 인증은 주체가 되는 사용자가 애플리케이션 내에서 활동이 가능한지를 검증하는 절차를 말합니다. 
+
+> 이 절차를 통해 접근제어 권한을 부여하는데 이것을 인가라고 합니다. 
+
+> 스프링 시큐리티에서 제공하는 폼 로그인 인증 인가 절차를 밟기 위해서는 기본적으로 HTTP 기본 인증 절차 방식에 대한 매커니즘을 알고 있어야 합니다. 
+
+* 스프링 시큐리티도 기본적으로 세션 쿠키 방식으로 인증한다. 
+
+* 요청을 받은 사용자에 대한 데이터 베이스의 저장 결과가 일치하여 검증된 회원일 경우, JSESSIONID 부여하고 이 후 요청에서 JSESSIONID을 검증 후 유효하면 인증을 준다.
+![](https://jungeunlee95.github.io/assets/post-img/java/1563347155123.png)
+
+## 스프링 시큐리티 Architecture
+https://www.notion.so/Spring-security-5f4ffc2605b545ffa0c031d8fece6b5d
+
+## Spring Security 인증 순서
+* UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
+* AuthenticationProvider 에서 authenticate(Authentication authentication)메소드를 이용한다.
+* UserDetailsService.loadUserByUsername(String username) 메소드로 가지고온 DB 유저 정보와 authenticate(Authentication authentication)로 접속한 유저 정보(authentication)로 비밀번호를 인증을 처리한다.
+* AuthenticationProvider 인증에 성공하게되면 Authentication객체 를 돌려준게된다.
+
+> DB에서 유저정보를 불러오려면 UserDetailsService interface를 직접 구현하면 된다.
+
+> 비밀번호 비교를 직접 구현하려면 AuthenticationProvider 구현하면 된다.
+
+> AuthenticationProvider을 따로 구현안해도 UserDetailsService로 유저정보를 추가할수 있다.
+
+
+### 스프링 시큐리티로 웹 애플리케이션을 보호하려면 어떻게 할까?
+* 웹 애플리케이션에서 스프링 시큐리티를 사용했었던 내용으로 4가지 정도의 적용 단계를 말씀 드리겠습니다. 
+1. 스프링 시큐리티 의존성 추가
+2. 모든 요청에 인터셉터를 설정
+3. 스프링 시큐리티 설정
+4. 로그 아웃 기능 추가
+## 모든 요청을 인터셉트 하도록 필터를 설정합니다. 
+* 들어오는 요청을 보고 사용자를 인증하고 사용자가 작업을 수행할 수 있는 액세스 권한이 있는 경우에만 작업을 수행해도록 할 수 있습니다. 
+* 요청을 필터로 인터셉트해 밸리데이트 합니다. 
+* 이때 로그인 시도 횟수등이나 패스워드가 만료, 동시 접속시 제한이나 Notification 등등 여러가지 계정 관리 정책 또는 유효성 검증을 세밀하고 엄격하게 할 수 있습니다. 
+
+
+
+## [Question 3] 스프링에서 @Transactional은 어떻게 동작하는가?
 
 * 이메일이 유효한지 여부를 판단하기 위해 실제로 검증 목적의 메일을 발송하는 서비스를 사용한 경험이 있을 것이다. 
 * 이들 서비스는 이메일에 함께 보낸 링크를 클릭하면 최종적으로 이메일이 유효하다고 판단하고 해당 이메일을 사용할 수 있도록한다. 
@@ -102,49 +147,6 @@ public PlatformTransactionManager transactionManager() {
      return tm;
 }
 ```
-## [Question 3] 스프링에서 인증과 인가를 처리하는 방식에 대해 설명해보세요.
-
-*  스프링 시큐리티를 구성하는 영역 두가지는 인증과 권한 부여 입니다. 자격 증명을 통해 접근 제어권을 부여합니다. 
-> 인증은 사용자를 식별하는 프로세스 입니다. 
-
-> 인증은 주체가 되는 사용자가 애플리케이션 내에서 활동이 가능한지를 검증하는 절차를 말합니다. 
-
-> 이 절차를 통해 접근제어 권한을 부여하는데 이것을 인가라고 합니다. 
-
-> 스프링 시큐리티에서 제공하는 폼 로그인 인증 인가 절차를 밟기 위해서는 기본적으로 HTTP 기본 인증 절차 방식에 대한 매커니즘을 알고 있어야 합니다. 
-
-* 스프링 시큐리티도 기본적으로 세션 쿠키 방식으로 인증한다. 
-
-* 요청을 받은 사용자에 대한 데이터 베이스의 저장 결과가 일치하여 검증된 회원일 경우, JSESSIONID 부여하고 이 후 요청에서 JSESSIONID을 검증 후 유효하면 인증을 준다.
-![](https://jungeunlee95.github.io/assets/post-img/java/1563347155123.png)
-
-## 스프링 시큐리티 Architecture
-
-## Spring Security 인증 순서
-* UserDetailsService 에 loadUserByUsername(String username)로 DB에서 유저 정보를 조회 해온다.
-* AuthenticationProvider 에서 authenticate(Authentication authentication)메소드를 이용한다.
-* UserDetailsService.loadUserByUsername(String username) 메소드로 가지고온 DB 유저 정보와 authenticate(Authentication authentication)로 접속한 유저 정보(authentication)로 비밀번호를 인증을 처리한다.
-* AuthenticationProvider 인증에 성공하게되면 Authentication객체 를 돌려준게된다.
-
-> DB에서 유저정보를 불러오려면 UserDetailsService interface를 직접 구현하면 된다.
-
-> 비밀번호 비교를 직접 구현하려면 AuthenticationProvider 구현하면 된다.
-
-> AuthenticationProvider을 따로 구현안해도 UserDetailsService로 유저정보를 추가할수 있다.
-
-
-### 스프링 시큐리티로 웹 애플리케이션을 보호하려면 어떻게 할까?
-* 웹 애플리케이션에서 스프링 시큐리티를 사용했었던 내용으로 4가지 정도의 적용 단계를 말씀 드리겠습니다. 
-1. 스프링 시큐리티 의존성 추가
-2. 모든 요청에 인터셉터를 설정
-3. 스프링 시큐리티 설정
-4. 로그 아웃 기능 추가
-## 모든 요청을 인터셉트 하도록 필터를 설정합니다. 
-* 들어오는 요청을 보고 사용자를 인증하고 사용자가 작업을 수행할 수 있는 액세스 권한이 있는 경우에만 작업을 수행해도록 할 수 있습니다. 
-* 요청을 필터로 인터셉트해 밸리데이트 합니다. 
-* 이때 로그인 시도 횟수등이나 패스워드가 만료, 동시 접속시 제한이나 Notification 등등 여러가지 계정 관리 정책 또는 유효성 검증을 세밀하고 엄격하게 할 수 있습니다. 
-
-
  
 
 # JAVA 
