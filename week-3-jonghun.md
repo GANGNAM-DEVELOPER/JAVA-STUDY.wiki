@@ -54,6 +54,37 @@ int a -> a*a //에러
 //본문 문장 1개일 경우 중괄호 생략
 (String name, int i) -> System.out.println(name+"="+i)
 ## checked-exception VS unchecked-exception 차이점을 설명해보세요.
+![exception](https://t1.daumcdn.net/cfile/tistory/2775144B54D9DA7132)
+
+### Checked Exception은 
+
+Exception처리코드 여부를 compiler가 check
+
+ - 없으면 컴파일 에러!!
+
+=> 프로그램 실행 흐름상 예외 발생 가능성있는 상황을 표현.(로직상 나올 수 있는 상황)
+
+=> Code상의 문제가 아니라, 실행상황에 따라 발생가능성 있는 예외.
+
+=> 프로그램 구현 흐름상 발생할 수 있는 예외.
+
+### Unchecked Exception은
+
+먼저, RuntimeException을 살펴보자. 
+
+RuntimeException은 다시말하면, Unchecked Exception이라고 말할 수 있는데, 발생할 것 같은 예외를 체크해주지 않아서 
+
+(즉, 프로그래머의 실수로인해서) 발생하는 실수이기 때문이다.
+
+  => Code를 잘못 만들어서 생기는 문제. 
+
+=> 업무의 흐름보다는 core(기본)적인 부분의 에러. 
+
+=> 컴파일 하는데는 문제가 없다. 실행하면 문제가 발생함. 
+
+
+
+출처: https://close852.tistory.com/47 [Mirage.W]
 
 ***
 
