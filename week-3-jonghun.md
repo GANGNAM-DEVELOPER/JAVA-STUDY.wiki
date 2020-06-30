@@ -83,9 +83,6 @@ RuntimeException은 다시말하면, Unchecked Exception이라고 말할 수 있
 => 컴파일 하는데는 문제가 없다. 실행하면 문제가 발생함. 
 
 
-
-출처: https://close852.tistory.com/47 [Mirage.W]
-
 ***
 
 # SPRING
