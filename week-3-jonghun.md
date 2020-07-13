@@ -220,5 +220,22 @@ if) 스프링 MVC를 완벽하게 제어하고 싶다면
 # Infra/운영
 
 ## heap dump를 튜닝하는 방법에 대해 설명해보세요.
+HeapDump는 Memory 누수를 진단하는데 중요한 역할을 하는 TroubleShooting 방법입니다.  
+ThreadDump에서 확인한 Application의 상세 Stack을 확인할 수 있는 장애 진단에 매우 중요한 부분이라 볼수 있습니다.
+
+Heap이란 Java에서 사용하는 object들을 저장하는 공간입니다.
+
+Heap에는 java object 정보만 저장되는 것이 아니고 메타 정보 및 각 object들에 대한 참조 정보도 담겨 있습니다. Heap 메모리에 존재하는 모든 object는 Root 노드부터 시작해서 parent/child 형식의 tree 구조를 형성하고 있습니다. 이러한 tree 구조는 각 object들의 참조 정보를 통해 이루어집니다. tree 구조가 꼭 정형화된 top/down 방식의 구조로만 이루어지지 않고 간혹 역 참조에 의해 상호 참조가 발생하기도 합니다.
+
+Heap의 정보를 분석하는 것은 java에서의 메모리 문제(각종 OutOfMemoryError 문제들)를 해결하기 위한 중요한 작업입니다.
+
+Heap dump 생성 방법
+1.HPROF 옵션과 함께 JVM을 기동한 경우  
+2.HeapDumpOnOutOfMemoryError 옵션과 함께 JVM을 기동한 경우
+3.HeapDumpOnCtrlBreak 옵션과 함께 JVM을 기동한 경우  
+
+![java](https://d2.naver.com/content/images/2015/06/helloworld-184615-1.png)
+
+
 ## 레디스 캐시를 어떻게 사용해야하나?
 ## SSL 핸드쉐이킹 과정은?
