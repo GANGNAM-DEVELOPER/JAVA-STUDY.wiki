@@ -240,6 +240,75 @@ Heap dump 생성 방법
 
 
 ## 레디스 캐시를 어떻게 사용해야하나?
+# Redis  
+레디스(Redis)는 Remote Dictionary Server의 약자로서 ‘키-값’ 구조의 비관계형 데이터를 저장하고 관리하기 위한 NoSQL의 일종이다.
+
+# Redis의 기능.
+
+* 애플리케이션이 호출하는 데이터베이스 쿼리 결괏값을 데이터베이스 앞단에서 인메모리 캐시
+
+* Pub/Sub 구조의 메시지 브로커 혹은 리스트 데이터 구조를 사용한 메시지 큐, 대기열
+
+* 사용자 인증 토큰, 세션 상태 등 세션 정보를 관리하는 세션 스토어
+
+이 중에서 가장 강력한 기능은 인메모리 캐시(In-Memory Cache)입니다.  
+실제로 Redis를 사용하는 대부분의 개발팀은 이 기능을 사용합니다.  
+데이터베이스 쿼리 결괏값을 메모리에 저장하였다가 애플리케이션에 전달해주고, 결괏값이 캐싱에 없는 쿼리의 경우는 데이터베이스에서 결과를 가져와서 애플리케이션에 전달 후 캐시 합니다. 
+
+# Cache? Cache를 왜 사용하는가?
+Cache?
+한번 읽은(처리한) 데이타를 임시로 저장하고 필요에 따라 전송,갱신,삭제하는 기술로 보통은 데이타의 보관장소로 서버의 메모리를 사용하는 경우가 많다  
+그렇기 때문에 디스크에서 정보를 얻어오는 것보다 훨씬 빠른 I/O성능을 얻을 수 있으나 서버가 다운되거나 재부팅되는 경우 사라지는 성격의 휘발성을 가지고 있어  
+영속적으로 보관할 수 없는, 말 그대로 임시적으로 보관하고 빠르게 그 정보에 접근하기 위한 용도로 사용해야 한다.
+
+(물론 정보의 성격에 따라 별도의 디스크백업 및 TTL등의 설정으로 영구보관이나 오랜기간 유지가 가능하다. 단 이런 설정들이 꼭 필요하다면 Cache를 적용하는게 맞는지 한 번도 타당성을 검토해 보는게 좋겠다)
+
+# Cache를 쓰는 목적은 단순하다.  
+
+서버간 불필요한 트래픽을 줄일 수 있고,  
+그로 인해 웹어플리케이션 서버의 부하 감소시키고,  
+어플리케이션의 빠른 처리성능(조회)을 확보해서 궁극적으로 어플리케이션를 사용하는 고객에게 쾌적한 서비스경험을 제공하는 것이다.
+
+# Java에서 Redis를 사용하는 이유?
+추상화된 API와 어노테이션을 제공  
+어노테이션 사용만으로 일반 Service 메서드를 캐시 함수로 사용 가능  
+SpringBoot의 Auto Configuration 적용으로 Cache서버 설정이 간결  
+Springboot  Starter Kit을 기본으로 제공함 spring-boot-starter-data-redis
+
+
+# 사용 방법
+- 스프링부트 의존성 라이브러리 추가  
+Redis CacheServer설정  
+의존성 라이브러리 추가 (Maven기준) — pom.xml에 추가  
+<dependency>  
+<groupId>org.springframework.boot</groupId>  
+<artifactId>spring-boot-starter-data-redis</artifactId>  
+</dependency>  
+
+- Redis 커넥션 정보 설정
+Redis 서버설정 — application.yml or application.properties 파일에 추가  
+spring.cache.type=redis  
+spring.redis.host=localhost  
+spring.redis.port=6379  
+
+- SpringBoot 메인클래스에 ‘캐시사용' 알려주기
+SpringBoot에 캐시사용하겠다고 알려주기 — Springboot Main Application Class에 @EnableCaching 어노테이션 추가  
+@EnableCaching  
+@SpringBootApplication  
+public class RedisCacheApplication {  
+ public static void main(String[] args) {  
+     SpringApplication.run(RedisCacheApplication.class, args);  
+ }  
+}  
+
+- 사용할 Method ( controller 메서드 or service 메서드)에 어노테이션 달아주기 -> 캐시전략에서 정해진 ‘서비스&정보’
+사용할 서비스 메서드에 어노테이션 달아주기  
+주요 어노테이션  
+@Cacheable @CachePut -> 캐시등록  
+@Cacheble은 캐시가 있으면 캐시의 정보를 가져오고, 없으면 등록한다.  
+@CacehPut은 무조건 캐시에 저장한다.  
+@CacheEvict -> 캐시삭제  
+이렇게 해 주면 우리가 Cache가 필요한 API나 서비스 메서드에 어노테이션을 붙여서 바로 사용할 수 있다.  
 
 
 
