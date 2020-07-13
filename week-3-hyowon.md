@@ -16,88 +16,117 @@
 
 # 1. Java8의 heap 메모리 구조 설명. 힙영역과 스택영역 설명
 
+## 벤더사마다 다른 메모리 구조
+
+JVM은 기준이 되는 스펙이 존재하며, spec만 맞춘다면 JVM이란 이름으로 명명될 수 있습니다.
+
+대표적인 JVM은 두 가지가 있습니다.
+
+- **`Hotspot JVM`** : 오라클이 배포 및 유지보수하는 JVM. Sun, Oracle, HP, Windows, Linux, MacOS에서 제공.
+- **`J9(IBM JVM)` :** IBM에서 개발한 JVM. IBM에서 제공.
+
+두 벤더사는 같은 Java Class Libraries에 대한 같은 참조체를 구현하지만, JVM 런타임을 서로 다르게 구현했습니다. (세대별로 heap공간을 나눈 hotspot jvm과 달리 IBM JVM은 4가지 GC 방식에 따라 heap의 구조가 변경됩니다.)
+
+우리가 많이 사용하는 JVM은 Oracle에서 만든 HotSpot JVM으로, HotSpot JVM을 기준으로 설명하도록 하겠습니다.
+
+![https://postfiles.pstatic.net/MjAyMDA3MTRfMjIg/MDAxNTk0NjgyNzY3Mjc1.LVEJa5uSiyUsfyrcXL1NF5BMrEUZqsuJnKvLjSbqVqgg.kClJiUU0l9p8cbDRFEnIebR8qfS_kthuV_Dx2hdmD0Ag.PNG.willow_weed/Untitled.png?type=w773](https://postfiles.pstatic.net/MjAyMDA3MTRfMjIg/MDAxNTk0NjgyNzY3Mjc1.LVEJa5uSiyUsfyrcXL1NF5BMrEUZqsuJnKvLjSbqVqgg.kClJiUU0l9p8cbDRFEnIebR8qfS_kthuV_Dx2hdmD0Ag.PNG.willow_weed/Untitled.png?type=w773)
+
+
 ## Heap
 
-> 객체 인스턴스와 Array가 저장되고 모든 Thread들에 의해 공유되는 영역. 그렇기 때문에 Thread 사이에서 동일한 Instance를 공유하거나 Class Variable을 사용하는 경우, 모든 Thread들이 접근할 수 있기 때문에 동기화 문제가 수반됩니다.
+> **객체 인스턴스**와 **Array**가 저장되고 모든 Thread들에 의해 공유되는 영역
 
-모든 **`클래스 인스턴스`** 및 **`배열`** 에 대한 메모리가 할당되는 런타임 데이터 영역입니다. 힙은 모든 Thread들에 의에 공유되는 영역이기 때문에 **동기화 문제**가 발생할 수 있습니다.
+모든 `**클래스 인스턴스**` 및 `**배열**`에 대한 메모리가 할당되는 런타임 데이터 영역입니다. 힙은 모든 Thread들에 의에 공유되는 영역이기 때문에 **동기화 문제**가 발생할 수 있습니다.
 
-Heap은 JVM 시작시 생성되는데, Heap은 단순히 배열과 객체 인스턴스를 저장하는 공간일 뿐이며 이 공간의 넓이나 그 안의 객체를 할당 해제하는 작업은 가비지 콜렉터라 불리는 자동 스토리지 관리 시스템에 의해 수행됩니다.
+또한, 가비지 컬렉터가 만들수있는 최대 공간을 넘는 heap 공간이 필요하게 되면 JVM은 **`OutOfMemoryError`** 를 던집니다.
 
-힙의 크기는 고정적으로 정해두거나, 필요에 의해 유동적으로 변경되도록 정해놓을 수도 있으며 힙의 메모리는 연속적일 필요는 없습니다.
+**변경 사항**  
 
-개발자 또는 사용자가 Heap 공간을 제어할 수도 있습니다. 이런 작업을 JVM 튜닝이라고 하는데, 힙의 초기 크기를 설정하거나, 힙 공간이 동적으로 변경되는 경우엔 최대, 최소 힙 크기도 설정 가능합니다. 힙 공간이 클수록 가비지 수집 빈도는 줄지만 수행시간이 늘어납니다.
+**PermGen 삭제**
 
-다만, 가비지 컬렉터가 만들수있는 최대 공간을 넘는 heap 공간이 필요하게 되면 JVM은 **`OutOfMemoryError`** 를 던집니다.
+Heap은 JVM이 메모리를 관리하기 때문에, JVM이 설정해줄 수 있는 최대 메모리보다 많은 공간이 필요하게 되면 `OutOfMemoryError` 를 뱉습니다. 때문에 Heap 내의 PermGen이 사라지고, native 메모리 영역 내 metaspace로 옮겨갔습니다. 
 
-```
-// Oracle 사의 atomic JVM Heap 튜닝 옵션
-Setting the New generation heap size
--XX:NewSize
+native 메모리 영역은 **OS 레벨**에서 공간을 관리하기 때문에 **JVM**레벨에서 관리하는 Heap보다 더 많은 공간을 할당해줄 수 있습니다. 
 
-Setting the maximum New generation heap size
--XX:MaxNewSize
+java8에서는 선택으로, 9버전에서는 디폴트로 적용됩니다.
 
-Setting New heap size ratios
--XX:SurvivorRatio
 
-Setting initial heap size
--Xms
-
-Setting maximum heap size
--Xmx
-
-Setting Big Heaps and Intimate Shared Memory
--XX:+UseISM -XX:+AggressiveHeap
+```java
+// 참고 : (https://blog.voidmainvoid.net/184)
+$ java -XX:+PrintFlagsFinal -version -server | grep MetaspaceSize
+    uintx InitialBootClassLoaderMetaspaceSize       = 4194304                             {product}
+    uintx MaxMetaspaceSize                          = 18446744073709547520                    {product}
+    uintx MetaspaceSize                             = 21807104                            {pd product}
+		uintx MaxHeapFreeRatio                          = 100                                 {manageable}
+    uintx MaxHeapSize                              := 4206886912                          {product}
+java version "1.8.0_131"
+Java(TM) SE Runtime Environment (build 1.8.0_131-b11)
+Java HotSpot(TM) 64-Bit Server VM (build 25.131-b11, mixed mode)
 ```
 
-사용예시
-
-```
-$ java -XX:NewSize=128m -XX:MaxNewSize=128m -XX:SurvivorRatio=8 -Xms512m -Xmx512m
-```
-
-메모리 표기는 기본적으로 바이트 단위로 작성됩니다. 더 큰 단위를 작성하려면
-
-K : 킬로바이트
-
-M : 메가바이트
-
-G : 기가바이트
-
-를 사용하며, 대소문자 구분 없이 사용 가능합니다.
-
-&nbsp;
 ## Stack
 
-JVM 내에는 스택이 두 종류(JVM stack, native method stack)이 존재하는데, 우리가 익히 아는 JVM 스택에 대해 얘기해보겠습니다.
-
-![helloworld-1230-4.png](https://d2.naver.com/content/images/2015/06/helloworld-1230-4.png)
-
-> 메서드와 로컬 변수들이 저장되는 공간.   
+> **메서드**와 **로컬 변수**들이 저장되는 공간.   
 각 스레드마다 하나씩 존재하며 스레드가 시작될 때 생성됩니다.
 
-스택은 스택 프레임이라는 구조체를 저장합니다. JVM은 스택 프레임을 추가하고(push) 제거하는(pop) 동작만 수행합니다. 예외가 발생하면 printStackTrace()가 돌면서 찍는 로그 한 줄이 하나의 스택 프레임을 나타냅니다.
+![https://postfiles.pstatic.net/MjAyMDA3MTRfMTcg/MDAxNTk0NjgyODA2NjYw.80JIeI0p7qra77AdLa7wtSSNQO5SqE3Lar4eRzyfAXQg.FlQ4AEWnVO7cTX07R-PddVbSt6bOVZ2lhGHV1Yjourgg.PNG.willow_weed/Untitled_(2).png?type=w773](https://postfiles.pstatic.net/MjAyMDA3MTRfMTcg/MDAxNTk0NjgyODA2NjYw.80JIeI0p7qra77AdLa7wtSSNQO5SqE3Lar4eRzyfAXQg.FlQ4AEWnVO7cTX07R-PddVbSt6bOVZ2lhGHV1Yjourgg.PNG.willow_weed/Untitled_(2).png?type=w773)
 
-### 스택 프레임
+새 `스레드`가 실행될 때마다 JVM이 새 스택을 작성합니다. JVM은 단 두 가지 작업만 실행하는데, push와 pop입니다. 스택은 스레드 상태를 스택 프레임이라는 구조체에 저장합니다.  JVM에서 현재 수행하고 있는 프레임을 current frame라 합니다.
 
-JVM 내에서 **`메서드`**가 수행될 때마다 스택 프레임이 생성되어 JVM 스택에 추가되고, 메서드가 종료되면 스택 프레임이 제거됩니다. 스택 프레임의 크기는 내부의 세 공간의 합으로 결정됩니다.
+**스택 프레임**
 
-1. 지역 변수 배열 
-2. 피연산자 스택(operand stack)
-3. 현재 실행중인 메서드가 속한 클래스의 런타임 상수 풀의 레퍼런스
+스택 프레임은 `메서드`가 호출될 때마다 추가되고(push) 메서드가 실행 완료될때 제거(pop)됩니다. 
+
+예외가 발생하면 printStackTrace()가 돌면서 찍는 로그 한 줄이 하나의 스택 프레임을 나타냅니다.
+
+스택 프레임은 세 가지로 나뉩니다.
+
+1. Local Variable (Array)
+2. Operand Stack
+3. Constant Pool reference (Frame data)
+현재 실행중인 메서드가 속한 클래스의 런타임 상수 풀의 레퍼런스
 
 각각의 크기는 컴파일 시에 결정되기 때문에 스택 프레임의 크기도 메서드에 따라 크기가 고정됩니다.
 
-### 기타
-**Java 8에서 PermGen이 삭제된 이유**
-- JDK 8부터 Permanent Heap 영역이 제거되었다.
-    - 대신 Metaspace 영역이 추가되었다.
-    - Perm은 JVM에 의해 크기가 강제되던 영역이다.
-- Metaspace는 Native memory 영역으로, OS가 자동으로 크기를 조절한다.
-    - 옵션으로 Metaspace의 크기를 줄일 수도 있다.
-- 그 결과 기존과 비교해 큰 메모리 영역을 사용할 수 있게 되었다.
-    - Perm 영역 크기로 인한 `java.lang.OutOfMemoryError`를 더 보기 힘들어진다.
+### Local Variable Array
+
+- 0부터 시작되는 단어배열
+- 메서드의 매개변수, 로컬변수가 저장됩니다.
+- 배열의 각 슬롯은 4바이트입니다.
+- (primitive type) int, float, reference, returnAddress는 1슬롯을 차지하며, byte, short, char은 int로 변환되어 저장됩니다.
+- Integer, Long, Double 등은 참조타입으로 Heap에 저장된 데이터의 주소를 저장한다.
+- long, double은 배열에서 연속된 2슬롯을 차지합니다.
+- 각 변수들은 선언된 순서대로 저장됩니다.
+
+```java
+// Class Declaration
+class Example
+{
+  public void bike(int i, long l, float f, 
+               double d, Object o, byte b)
+  {
+    
+  } 
+}
+```
+
+![https://postfiles.pstatic.net/MjAyMDA3MTRfMzAg/MDAxNTk0NjgyODA3ODg4.NnbRt0IC6tXQ7lLWWjjyr4tng_Z4JyaniCwf_tDOMuUg.jqmmxhU2VRbE1vv7tGagtWccPSvBeJns10pDdvsDlCgg.PNG.willow_weed/Untitled_(3).png?type=w773](https://postfiles.pstatic.net/MjAyMDA3MTRfMzAg/MDAxNTk0NjgyODA3ODg4.NnbRt0IC6tXQ7lLWWjjyr4tng_Z4JyaniCwf_tDOMuUg.jqmmxhU2VRbE1vv7tGagtWccPSvBeJns10pDdvsDlCgg.PNG.willow_weed/Untitled_(3).png?type=w773)
+
+### Operand Stack
+
+- 수행할 중간 작업이 필요할 경우의 작업공간입니다.
+- stack 구조로 push, pop을 통해 연산을 수행합니다.
+
+![https://postfiles.pstatic.net/MjAyMDA3MTRfMjYy/MDAxNTk0NjgyODA5ODgw.6T7J7S_XDb9GvUUzB9-0d2_czBQ8HSPa43hOaMlASRYg.QmwAfoRjKuGECzrrRnLNuaHtcc6A3pF0gDbf8F1OhA0g.PNG.willow_weed/Untitled_(4).png?type=w773](https://postfiles.pstatic.net/MjAyMDA3MTRfMjYy/MDAxNTk0NjgyODA5ODgw.6T7J7S_XDb9GvUUzB9-0d2_czBQ8HSPa43hOaMlASRYg.QmwAfoRjKuGECzrrRnLNuaHtcc6A3pF0gDbf8F1OhA0g.PNG.willow_weed/Untitled_(4).png?type=w773)
+
+### Frame data
+
+- 메서드에 해당하는 모든 심볼이 저장됩니다.
+- exception이 있으면 catch 블록도 여기에 저장됩니다.
+- constant pool 분석, 정상 메서드 리턴, 예외 디스패치 지원을 위한 데이터
+
+
+
 
 ## 참고
 JVM specification 7, 8  
@@ -122,15 +151,75 @@ java PermGen이 삭제된 이유
 
 &nbsp;
 # 2. Java 8의 람다식과 메서드 레퍼런스 설명
-## 람다식
+## 람다 표현식
 
-함수를 변수처럼 사용할 수 있는 개념.
+함수(코드 블록)를 변수처럼 사용할 수 있게 만들어줍니다.
 
-java 8 이전에는 메서드를 실행하려면 클래스를 통해 해당 메서드에 접근해야 하며 메서드를 변수에 넣을 수 없었다.
+**익명 이너 클래스**를 대체하기 위해 나왔으며, 하나의 메서드를 지닌 인터페이스를 사용할 경우에만 람다 표현식을 사용할 수 있습니다.
 
-이제는 메서드를 변수처럼 사용할 수 있기 때문에 메서드를 다른 메서드의 파라미터로 전달하거나, 메서드의 리턴값으로 함수를 받을 수 있다.
+```java
+public class RunnableTest {
+  public static void main(String[] args) {
+    
+    // Anonymous Runnable
+    Runnable r1 = new Runnable(){
+      @Override
+      public void run(){
+        System.out.println("Hello world one!");
+      }
+    };
+    
+    // Lambda Runnable
+    Runnable r2 = () -> System.out.println("Hello world two!");
+    
+    // Run em!
+    r1.run();
+    r2.run();
+}
+```
 
-이제 Java의 메서드도 제한적으로 일급 객체라고 볼 수 있다.
+람다 표현식은 세 부분으로 나눠져 있습니다.
+
+![https://postfiles.pstatic.net/MjAyMDA3MTRfMjc3/MDAxNTk0NjgyODExNDg5.lZpgA2JspVTEfXfP5L0VgEZyYtNIVTm6yfudhqWyAj8g.nKH-Xn8mpUup1seQQiTjwx5WlV7eThJ0DE1Bpq8tzVog.PNG.willow_weed/Untitled_(5).png?type=w773](https://postfiles.pstatic.net/MjAyMDA3MTRfMjc3/MDAxNTk0NjgyODExNDg5.lZpgA2JspVTEfXfP5L0VgEZyYtNIVTm6yfudhqWyAj8g.nKH-Xn8mpUup1seQQiTjwx5WlV7eThJ0DE1Bpq8tzVog.PNG.willow_weed/Untitled_(5).png?type=w773)
+
+- 선택적 타입 선언 : 매개변수의 타입을 반드시 선언할 필요가 없습니다.
+- 매개변수를 감싸는 괄호 생략가능 : 매개변수가 하나일 경우 괄호를 생략가능
+- 메서드 구현부의 중괄호 생략가능 : 단일 명령문이라면 중괄호 생략가능
+- return 예약어 생략가능 : 본문에 단일 표현식만 작성하면 해당 값을 return
+
+람다표현식은 하나의 인터페이스에 하나의 추상 메서드만 가져야 한다고 했지만, 예외가 있습니다.
+
+```java
+@FunctionalInterface
+interface testInterface {
+    int a = 0;
+
+    void test();
+
+    @Override
+    public boolean equals(Object object);
+    
+}
+```
+
+위 인터페이스는 두 개의 메서드를 지니지만 람다표현식을 사용할 수 있습니다. 
+
+추상메서드의 개수를 셀 때 java.lang.Object 클래스의 메서드를 제외하고 카운트합니다.
+
+인터페이스 선언부의 `@FunctionalInterface`은 해당 인터페이스가 함수형 인터페이스임을 나타내는 정보성 애너테이션으로 이 애너테이션이 없어도 자바 컴파일러가 함수형인터페이스의 기준을 충족하는지 알아차립니다.
+
+람다 표현식은 다음과 같은 경우를 포함한 여러 상황에서 파라미터로 사용 가능합니다.
+
+- Variable declarations
+- Assignments
+- Return statements
+- Array initializers
+- Method or constructor arguments
+- Lambda expression bodies
+- Conditional expressions ?:
+- Cast expressions
+
+이제 Java의 메서드도 제한적으로 **일급 객체**라고 볼 수 있다.
 
 일급 객체의 조건
 
@@ -138,23 +227,9 @@ java 8 이전에는 메서드를 실행하려면 클래스를 통해 해당 메�
 - 인자(parameter)로 전달할 수 있다
 - 반환값(return value)으로 전달할 수 있다
 
-다만, 모든 메서드가 일급 객체가 될 수 없다. 람다식의 조건인 `@FunctionalInterface 를 붙인 인터페이스` 내의 메서드가 아니라면 람다 표현식을 사용할 수 없기 때문이다.
+다만, 모든 메서드가 일급 객체가 될 수 없다. 람다식의 조건인 (@FunctionalInterface 를 붙인 하나의 추상메서드만 지닌) `인터페이스` 의 메서드가 아니라면 람다 표현식을 사용할 수 없기 때문이다.
 
 또한 한계로서 함수형을 새로 정의한 것이 아닌, 기존에 존재하는 interface의 형태를 빌어 람다식을 표현했을 뿐이라는 점도 있다.
-
-### 장점
-
-1. 코드의 라인수가 줄어든다
-2. 병렬 프로그래밍이 가능하다.
-3. 메소드로 행동방식을 전달할수 있다.
-4. 의도의 명확성
-
-### 단점
-
-1. 람다식의 호출을 위해 직접 메소드를 불러야 한다.
-2. 재귀 람다식의 호출이 까다롭다.
-3. 클로저가 지원되지 않는다.
-4. 함수 외부의 값을 변경한다.
 
 ### 람다식이 적용된 인터페이스
 
@@ -162,6 +237,8 @@ java 8 이전에는 메서드를 실행하려면 클래스를 통해 해당 메�
 - java.util.Function
 - java.util.Consumer
 - java.util.Supplier
+
+
 
 
 &nbsp;
@@ -209,18 +286,33 @@ public class Java8Tester {
 | BiPredicate&lt;T, U>   | T, U   | boolean | test      | 두 가지 인자를 받고 boolean 값을 반환하는 함수다. | and, or, negate            |
 
 ## 참고
-람다 표현식
+**람다 표현식**
 [https://m.blog.naver.com/2feelus/220695347170](https://m.blog.naver.com/2feelus/220695347170)  
 [https://imcts.github.io/java-lambda/](https://imcts.github.io/java-lambda/)  
 [https://www.tutorialspoint.com/java8/java8_lambda_expressions.htm](https://www.tutorialspoint.com/java8/java8_lambda_expressions.htm)  
-메서드 레퍼런스
+람다 퀵스타트 ([링크](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html)) - oracle  
+람다 퀵스타트 part.1 ([링크](https://www.oracle.com/technical-resources/articles/java/architect-lambdas-part1.html)) - oracle  
+
+**메서드 레퍼런스**
 [https://imcts.github.io/java-method-reference/](https://imcts.github.io/java-method-reference/)  
 [https://www.tutorialspoint.com/java8/java8_method_references.htm](https://www.tutorialspoint.com/java8/java8_method_references.htm)
 
 &nbsp;
 # 3. checked exception VS unchecked exception
 
-자바에는 RuntimeException을 상속하지 않고 꼭 처리해야 하는 `Checked Exception` 과, 명시적으로 처리하지 않아도 되는 `Unchecked Exception` 이 있다.
+자바의 예외에는 `Checked Exception` 과, `Unchecked Exception` 이 있습니다.
+
+둘 사이의 구분 기준은 `**꼭 처리를 해야 하는가**`로, Checked Exception이 발생할 가능성이 있는 메소드라면 반드시 로직을 try/catch로 감싸거나 throw로 던져서 처리해야 합니다. 반면에 Unchecked Exception은 명시적인 예외처리를 하지 않아도 됩니다.
+
+즉, 클라이언트가 예외를 적절히 복구할 수있다면 검사 예외로, 그럴 수 없다면 비검사 예외로 만들어야 합니다.
+
+![https://postfiles.pstatic.net/MjAyMDA3MTRfMjEz/MDAxNTk0NjgyODEyNzk5.QvW_bdP5GTBRR0ueI8edw2SCUfAlccLl2v_DZUHCCbEg.ZH4cudwIgkgljGc5-OtooQcMVseENxykKwGacDSiSMMg.PNG.willow_weed/1_IVfiNbsnKLrQK_fBIHYSBw.png?type=w773](https://postfiles.pstatic.net/MjAyMDA3MTRfMjEz/MDAxNTk0NjgyODEyNzk5.QvW_bdP5GTBRR0ueI8edw2SCUfAlccLl2v_DZUHCCbEg.ZH4cudwIgkgljGc5-OtooQcMVseENxykKwGacDSiSMMg.PNG.willow_weed/1_IVfiNbsnKLrQK_fBIHYSBw.png?type=w773)
+
+Throwable 를 상속받은 클래스 중 Error, RuntimeException을 제외한 클래스가 checked exception입니다.
+
+`Checked Exception` 은 개발자가 제어할 수 있는 프로그램 외부의 오류로서 개발자에게 오류 처리를 강제합니다. 예시로 파일 입력을 받을때 전재하지 않는 파일을 처리하려고 하거나, 입력한 데이터의 형식이 잘못되었을때 발생합니다.
+
+반면 `Unchecked Exception`은 개발자의 실수로 발생할 수 있는 오류로 예를 들면 배열의 인덱스 범위를 벗어난 값을 호출한다거나, 클래스 간의 형변환을 잘못하거나, 정수를 0으로 나누려고 할 때 발생합니다.
 
 &nbsp;  
 
