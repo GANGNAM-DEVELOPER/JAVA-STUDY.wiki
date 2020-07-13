@@ -230,12 +230,32 @@ Heap에는 java object 정보만 저장되는 것이 아니고 메타 정보 및
 Heap의 정보를 분석하는 것은 java에서의 메모리 문제(각종 OutOfMemoryError 문제들)를 해결하기 위한 중요한 작업입니다.
 
 Heap dump 생성 방법
-1.HPROF 옵션과 함께 JVM을 기동한 경우  
-2.HeapDumpOnOutOfMemoryError 옵션과 함께 JVM을 기동한 경우
-3.HeapDumpOnCtrlBreak 옵션과 함께 JVM을 기동한 경우  
+1.HPROF 옵션과 함께 JVM을 기동한 경우   
+2.HeapDumpOnOutOfMemoryError 옵션과 함께 JVM을 기동한 경우  
+3.HeapDumpOnCtrlBreak 옵션과 함께 JVM을 기동한 경우    
 
 ![java](https://d2.naver.com/content/images/2015/06/helloworld-184615-1.png)
 
+===> heap dump 튜닝?? ==> heap dump 는 jvm 성능을 높이기 위한 방법??
+
 
 ## 레디스 캐시를 어떻게 사용해야하나?
+
+
+
 ## SSL 핸드쉐이킹 과정은?
+
+![ssl](https://hanjungv.github.io/post_img/201711/07/4.png)
+
+SSL(Secure Sockets Layer)은 Certificate Authority(CA)라 불리는 서드 파티로부터 서버와 클라이언트의 인증을 하는데 사용된다.  
+주로 전송계층과 응용계층 사이에서 보안조치를 하는데 사용하게 된다.  
+우리들이 많이 접하게 되는 HTTPS://는 SSL을 사용하는 경우를 의미한다.
+
+client Hello: client에서 SSL버전 정보와 지원하는 암호화 방식, 무작위 바이트 문자열(이후에 사용하게 되는 중요한 데이터입니다)이 포함 되어 전달 됩니다. 이미 SSL handshake를 했었다면 세션을 재사용 할 수 있습니다.  
+server Hello: 지원하는 암호화 방식 중 서버에서 어떤것을 사용할 지, 세션 ID, 서버측에서 생성한 무작위 바이트 문자열을 전송합니다. 클라이언트에서 인증서를 요구하게 되면 SSL 인증서를 전송하게 됩니다.  
+인증서를 받게 되면 위에서 언급했던 방식(인증서가 서버가 신뢰할 수 있는지 어떻게 판단할까?)로 신뢰할 수 있는 사이트 인지 판단하게 됩니다.이 과정을 통해 클라이언트는 공개키를 얻게 됩니다.  
+이후 클라이언트는 자신이 만든 무작위 바이트 문자열과 서버쪽에서 전송된 무작위 바이트 문자열을 조합하여 pre master secret키를 생성합니다. 이 키는 이후 데이터를 주고 받을 때 대칭키 방식을 사용할 때 사용하게 됩니다. 이 pre master secret키를 서버로 전송할 때 인증서에서 받았던 키를 이용하여 공개키 방식 암호화를 하게 됩니다. 그리고 서버쪽으로 전송하게 됩니다.  
+서버쪽에서는 수신한 pre master secret키를 비밀키를 이용하여 복호화 하여 얻게된다.  
+server client 둘 다 일련의 과정을 거쳐 pre master secret키를 master key로 만들게 되고 이 master key를 이용하여 session key를 만들게 된다.  
+이후 데이터를 주고 받을 떄 session key를 대칭키 방식으로 이용하여 통신하게 됩니다.  
+통신이 끝나면 세션키를 폐기합니다.
