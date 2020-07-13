@@ -423,3 +423,126 @@ public @interface EnableWebMvc {
 }
 ```
 또한, 기본적으로 등록되는 Bean 이외에 추가적으로 개발자가 Bean 등록을 손쉽게 할 수 있도록 지원합니다.
+
+
+
+
+# 7. heap dump tuning 방법
+
+(1) IBM 서버 경우
+
+확장자가 phd로 끝나는 파일이 Heapdump파일이고 javacore로 시작되는 파일이 Threaddump 파일이다.
+
+
+
+* IBM : -verbose:gc -Xverbosegclog:$LOG_HOME/파일명.log 
+
+(JEUSMain.xml 파일을 열어서 <command-option>에 추가하는 방법) 
+
+
+
+* IBM : JEUS을 부팅하는 계정의 환경파일(.profile, .cshrc등)에 아래의 내용을 추가하면 OutOfMemory 발생시점에 heapdump_해당날짜,pid.phd 로 파일이 생성됨 
+
+
+
+export IBM_HEAPDUMP_OUTOFMEMORY=true 
+
+export IBM_JAVADUMP_OUTOFMEMORY=true 
+
+export IBM_JAVACOREDIR=$JAVCORE_HOMR 
+
+export IBM_HEAPDUMPDIR=$HEAPDUMP_HOME
+
+
+
+
+
+(2) SUN 서버 경우
+
+JDK 1.4.1에서만 동작하고 1.4.2이후 버전에서는 동작하지 않는다는 치명적인 단점이 있었다.
+
+SUN & HP : JDK1.4.2_12, JDK5_07이상에서는 Heapdump을 로그로 남겨서 분석이 가능함.
+
+
+
+ -XX:+HeapDumpOnCtrlBreak 
+
+ -XX:+HeapDumpOnOutOfMemoryError 
+
+ -XX:HeapDumpPath=$LOG_HOME/파일명.hprof 
+
+ 
+
+옵션을 추가해서 실행하면 아래와 같이 나온다.
+
+
+
+$ java -XX:+HeapDumpOnOutOfMemoryError -mn256m -mx512m ConsumeHeap 
+
+java.lang.OutOfMemoryError: Java heap space 
+
+Dumping heap to java_pid2262.hprof ... 
+
+Heap dump file created [531535128 bytes in 14.691 secs] 
+
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space 
+
+        at ConsumeHeap$BigObject.(ConsumeHeap.java:22) 
+
+        at ConsumeHeap.main(ConsumeHeap.java:32)
+
+
+
+파일은 현재 폴더에 HPROF 바이너리 포멧으로 생성되고 JHAT(Java Heap Analysis Tool)와 같이 HPROF 포멧을 지원하는 툴로 분석할 수 있다.
+
+JHAT : http://java.sun.com/javase/6/docs/technotes/tools/share/jhat.html
+
+
+
+만일 폴더를 변경하려면 -XX:HeapDumpPath= 옵션을 이용할 수 있다.
+
+
+
+* 관련 링크 : http://java.sun.com/javase/6/webnotes/trouble/TSG-VM/html/gdaog.html#gbzrr
+
+                    http://java.sun.com/javase/6/webnotes/trouble/TSG-VM/html/gblfj.html
+
+
+
+
+
+(3) HP 서버 경우
+
+SUN JVM과 동일한데 1.5.0_04 나 1.4.2_11부터 지원한다. 상세한 내용은 아래 링크를 참고한다.
+
+Java Troubleshooting Guide for HP-UX Systems : http://docs.hp.com/en/5992-1918/5992-1918.pdf
+
+분석하는데 HPJtune를 사용한다.
+
+
+
+HPjtune :  http://www.hp.com/products1/unix/java/java2/hpjtune/
+
+
+# 8. 레디스 캐시를 어떻게 사용해야하나?
+
+(레디스 캐시 최적 사용법으로 이해)  
+- 오래 걸리는 명령 (예 O(n)관련 명령어)을 수행하지 않는다. 
+
+
+# 9. SSL 핸드쉐이킹 과정은?
+
+< SSL/TLS 클라이언트와 서버가 통신하는 단계 >
+
+1. 사용할 프로토콜 버전에 동의.
+
+2. 암호화 알고리즘 선택.
+
+3. 디지털 인증서 교환하고 유효성 검사하여 서로 인증.
+
+4. 비대칭 암호화 기술을 사용하여 공유 비밀키를 생성. 그런 다음 SSL 또는 TLS는 공유키를 사용하여 메세지를 대칭 암호화 방식으로 암호화.
+
+![https://t1.daumcdn.net/cfile/tistory/9973E13B5C46B5B707](https://t1.daumcdn.net/cfile/tistory/9973E13B5C46B5B707)
+
+### 출처  
+[https://wangin9.tistory.com/entry/브라우저에-URL-입력-후-일어나는-일들-5TLSSSL-Handshake](https://wangin9.tistory.com/entry/브라우저에-URL-입력-후-일어나는-일들-5TLSSSL-Handshake)
