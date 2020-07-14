@@ -1,7 +1,3 @@
-## **알고리즘**
-
-- [기능개발](https://programmers.co.kr/learn/courses/30/lessons/42586)
-
 ## **기술 문제**
 
 - JAVA (박효원)
