@@ -21,3 +21,4 @@ Welcome to the JAVA-STUDY wiki!
 * [3주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/3주차) 
 * [4주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/4주차) 
 * [5주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/5주차) 
+* [6주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/6주차) 
