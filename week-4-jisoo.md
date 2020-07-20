@@ -127,3 +127,15 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 – 클러스터 노드레벨의 HA 가 필요할때 사용하라.
 
 [https://pegasuskim.wordpress.com/2016/05/13/apache-kafka와-rabbitmq-의-차이/#:~:text=– 철학은 좀 다른데%2C 기본적,파티셔닝하는데 기반을 둔다](https://pegasuskim.wordpress.com/2016/05/13/apache-kafka%EC%99%80-rabbitmq-%EC%9D%98-%EC%B0%A8%EC%9D%B4/#:~:text=%E2%80%93%20%EC%B2%A0%ED%95%99%EC%9D%80%20%EC%A2%80%20%EB%8B%A4%EB%A5%B8%EB%8D%B0%2C%20%EA%B8%B0%EB%B3%B8%EC%A0%81,%ED%8C%8C%ED%8B%B0%EC%85%94%EB%8B%9D%ED%95%98%EB%8A%94%EB%8D%B0%20%EA%B8%B0%EB%B0%98%EC%9D%84%20%EB%91%94%EB%8B%A4).
+
+
+## Spring의 Filter와 Interceptor의 차이점을 아는가?
+
+![https://supawer0728.github.io/images/spring-filter-interceptor/spring-request-lifecycle.jpg](https://supawer0728.github.io/images/spring-filter-interceptor/spring-request-lifecycle.jpg)
+
+- Filter와 Interceptor는 실행되는 시점이 다르다.
+- Filter는 Web Application에 등록을 하고, Interceptor는 Spring의 Context에 등록을 한다.
+- Filter는 Servlet에서 처리하기 전후를 다룰 수 있다. (서블릿 앞단에 위치)
+- Interceptor는 Handler를 실행하기전(preHandle), Handler를 실행한 후(postHandle), view를 렌더링한 후(afterCompletion) 등, Servlet내에서도 메서드에 따라 실행 시점을 다르게 가져간다. (서블릿 뒤에 위치)
+
+[(Spring)Filter와 Interceptor의 차이](https://supawer0728.github.io/2018/04/04/spring-filter-interceptor/)
