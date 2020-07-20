@@ -149,7 +149,7 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 - 작업 T2는 자원 R2에 대한 잠금을 가지며 (R2에서 T2 로의 화살표로 표시됨) 자원 R1에 대한 잠금을 요청했다 (T2에서 R1 로의 화살표로 표시됨).
 - 두 작업은 자원이 사용 가능할 때까지 계속 수행 할 수 없으며 Task가 계속 될 때까지 자원을 해제 할 수 없기 때에 교착 상태가 존재한다.
 
-[https://t1.daumcdn.net/cfile/tistory/9912DF3359EE99C930](https://t1.daumcdn.net/cfile/tistory/9912DF3359EE99C930)
+![https://t1.daumcdn.net/cfile/tistory/9912DF3359EE99C930](https://t1.daumcdn.net/cfile/tistory/9912DF3359EE99C930)
 
 ### **교착 상태의 조건**
 
