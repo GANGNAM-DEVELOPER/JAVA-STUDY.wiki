@@ -22,3 +22,28 @@ Executors 클래스의 다양한 정적 메소드를 통해 ExecutorService 구�
 - **newScheduledThreadPool** : 특정 시간 이후, 또는 주기적 작업 스레드 사용시 활용
 
 [https://limkydev.tistory.com/55](https://limkydev.tistory.com/55)
+
+## Hashtable과 HashMap의 차이점은 무엇인가요?
+
+### 공통점
+
+- 둘다 맵의 순서를 보장하지 않음
+- 둘다 key / value의 구조
+- 객체들이 버켓에 전체적으로 고르게 분포되어 있다고 가정했을때 put 과 get 메소드들에 대해서 둘다 일정한 시간성능을 제공한다.
+- 둘다 해실 원리에 기반하여 동작한다.
+
+### HashMap
+
+- 멀티쓰레드 환경에서의 동기화 지원하지 않음 → ConcurrentHashMap 사용 권장
+- 저장된 요소들의 순회를 위해 Fail-Fast-Iterator 사용 (ConcurrentHashMap은 Fail-Safe-Iterator 사용)
+Fail-Fast Iterator : 다른 스레드(에서 해당 자료에 요소를 수정(삽입, 삭제, 수정 등)이 발생하면 ConcurrentModificationException을 발생시켜 일관성을 보장한다.
+
+    Fail-Safe-Iterator: ConcurrentHashMap의 경우 Map의 복사본을 참조하는 Iterator를 반환하며 다시 반환받은 시점에 Map에 수정이 있을 경우 해당 Iterator는 반영되지 않는다. 고로 ConcurrentModificationException또한 발생하지 않는다. 이는 약한 일관성(Weakly Consistent)를 제공하지만 다중 스레드상황에서 해당 Map의 무결성을 보장한다.
+
+- 1개의 null키와 다수의 null값 사용 가능
+
+### HashTable
+
+- 멀티쓰레드 환경에서 동기화 처리 가능 → 동기화 처리 비용 발생. 더 느림(모든 데이터 변경 메소드에 syncronized 키워드 사용되어 있음 → 매우 느린 동작)
+- 저장된 요소들의 순회를 위해 Enumeration 사용 (컬렉션 프레임워크 이전에 사용되었던 인터페이스로 Iterator 사용을 권장한다.)
+- key / value에 null값 사용 불가
