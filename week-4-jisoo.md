@@ -139,3 +139,21 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 - Interceptor는 Handler를 실행하기전(preHandle), Handler를 실행한 후(postHandle), view를 렌더링한 후(afterCompletion) 등, Servlet내에서도 메서드에 따라 실행 시점을 다르게 가져간다. (서블릿 뒤에 위치)
 
 [(Spring)Filter와 Interceptor의 차이](https://supawer0728.github.io/2018/04/04/spring-filter-interceptor/)
+
+
+### 교착상태(Dead Lock)란?
+
+어떤 집합 내에 있는 모든 프로세스가 대기 상태이며 이 집합 내에 있는 각 프로세스가 이 집합 내에 다른 프로세스가 가지고 있는 자원을 기다리고 있으면 '교착상태' 라고 한다.
+
+- 작업 T1은 리소스 R1 (R1에서 T1까지의 화살표로 표시)에 대한 잠금을 가지며 리소스 R2에 대한 잠금을 요청했다 (T1에서 R2 로의 화살표로 표시됨).
+- 작업 T2는 자원 R2에 대한 잠금을 가지며 (R2에서 T2 로의 화살표로 표시됨) 자원 R1에 대한 잠금을 요청했다 (T2에서 R1 로의 화살표로 표시됨).
+- 두 작업은 자원이 사용 가능할 때까지 계속 수행 할 수 없으며 Task가 계속 될 때까지 자원을 해제 할 수 없기 때에 교착 상태가 존재한다.
+
+[https://t1.daumcdn.net/cfile/tistory/9912DF3359EE99C930](https://t1.daumcdn.net/cfile/tistory/9912DF3359EE99C930)
+
+### **교착 상태의 조건**
+
+1. 상호배제(Mutual exclusion) : 프로세스들이 필요로 하는 자원에 대해 배타적인 통제권을 요구한다.
+2. 점유대기(Hold and wait) : 프로세스가 할당된 자원을 가진 상태에서 다른 자원을 기다린다.
+3. 비선점(No preemption) : 프로세스가 어떤 자원의 사용을 끝낼 때까지 그 자원을 뺏을 수 없다.
+4. 순환대기(Circular wait) : 각 프로세스는 순환적으로 다음 프로세스가 요구하는 자원을 가지고 있다.
