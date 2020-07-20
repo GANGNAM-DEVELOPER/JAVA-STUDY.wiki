@@ -223,9 +223,6 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 15. 테이블 전체를 액세스하면서 조건절에 주어진 조건을 만족하는 행만을 결과로 출력합니다.
 
 
-
-
-
 ### 비용기반 옵티마이저
 
 - SQL 문을 처리하는데 필요한 비용이 가장 적은 실행계획을 선택하는 방식입니다.
@@ -233,11 +230,7 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 - 통계정보가 없는 경우 비효율적인 실행계획을 생성할 수 있으므로, 정확한 통계정보를 유지하는 것이 중요합니다.
 
 
-
-
-
-
-
+![https://t1.daumcdn.net/cfile/tistory/991602465BDBBC673B](https://t1.daumcdn.net/cfile/tistory/991602465BDBBC673B)
 ### 대안 계획 생성기
 
 - 동일한 결과를 생성하는 다양한 대안 계획을 생성하는 모듈입니다.
@@ -253,3 +246,5 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 - 조인 기법은 두 개의 테이블을 조인할 때 사용할 수 있는 방법으로 NL, Hash, Sort Merge 등이 있습니다.
 - 액세스 기법은 하나의 테이블에 액세스 할때 사용할 수 있는 방법으로, Table Access, Index Access 가 있습니다.
 - 최적화 정보는 옵티마이저가 실행계획의 각 단계마다 예상되는 비용 사항을 표시한 것입니다.
+
+[https://mozi.tistory.com/220](https://mozi.tistory.com/220)
