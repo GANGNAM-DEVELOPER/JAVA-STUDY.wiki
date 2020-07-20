@@ -140,7 +140,7 @@ RabbitMQ 와 Kafka 의 메인 목적은 분산 pub-sub 메세징 시스템이다
 
 [(Spring)Filter와 Interceptor의 차이](https://supawer0728.github.io/2018/04/04/spring-filter-interceptor/)
 
-
+## RDB의 데드락이 일어나는 상황과 교착상태에 대해서 설명하시오
 ### 교착상태(Dead Lock)란?
 
 어떤 집합 내에 있는 모든 프로세스가 대기 상태이며 이 집합 내에 있는 각 프로세스가 이 집합 내에 다른 프로세스가 가지고 있는 자원을 기다리고 있으면 '교착상태' 라고 한다.
