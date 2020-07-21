@@ -174,7 +174,7 @@ public class UnsafeSample {
 
 
 #### Hashtable과 HashMap의 차이점은 무엇인가요?
-
+https://www.notion.so/Data-Structure-508312c0e9424829b847bf8c298d1679?p=55a872b8df3d4fb58a281f09aadf7068&showMoveTo=true
 
 #### 객체의 직렬화와 역직렬화에 대해 설명하세요.
 
