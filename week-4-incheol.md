@@ -7,8 +7,7 @@
 - JAVA (이경희)
     - 멀티스레드 & 스레드세이프티 & 스레드풀 각각의 특징을 설명하시오
         - 멀티 스레드 :
-
-        일반적으로 프로그램을 실행하게 되면, main() 함수가 실행되면서, 하나의 프로세스가 진행된다. 이런 하나의 프로세스를 메인 스레드라고 보면 되는데, 메인 스레드 하나만 있는 것을 싱글 스레드(single-thread) 라고 하며, 스레드가 여러개인 것을 멀티 스레드(Multi-thread) 혹은 다중 스레드라 한다.
+          일반적으로 프로그램을 실행하게 되면, main() 함수가 실행되면서, 하나의 프로세스가 진행된다. 이런 하나의 프로세스를 메인 스레드라고 보면 되는데, 메인 스레드 하나만 있는 것을 싱글 스레드(single-thread) 라고 하며, 스레드가 여러개인 것을 멀티 스레드(Multi-thread) 혹은 다중 스레드라 한다.
 
         - 스레드 세이프티 :
             - synchronized : 해당 영역에 락을 걸어서 쓰레드 세이프하도록 유지한다. 장점은 멀티 쓰레드 간에 공유된 데이터에 대해서 동기화를 보장한다는 장점이 있지만, 락을 걸기 때문에 멀티 다소 지연이 발생할 수 있고 최악의 경우 다수의 병목현상이 발생할 수 있다.
@@ -63,7 +62,7 @@
 
         1. 사용자가 로그인 정보와 함께 인증 요청(Http Request)
         2. AuthenticationFilter가 이 요청을 가로챕니다. 이 때 가로챈 정보를 통해 UsernamePasswordAuthenticationToken이라는 인증용 객체를 생성합니다.
-        3. AuthenticationManager의 구현체인 ProviderManager에게 UsernamePasswordAuthenticationToken 객체를 전달합니다.
+        3. AuthenticationManager의 구현체인 ProviderManager에게 UsernamePasswordAuthenticationToken 객체를 전달합니다.
         4. 다시 AuthenticationProvider에 UsernamePasswordAuthenticationToken 객체를 전달합니다.
         5. 실제 데이터베이스에서 사용자 인증정보를 가져오는 UserDetailsService에 사용자 정보(아이디)를 넘겨줍니다.
         6. 넘겨받은 사용자 정보를 통해 DB에서 찾은 사용자 정보인 UserDetails 객체를 만듭니다. 이 때 UserDetails 는 인증용 객체와 도메인용 객체를 분리하지 않고 인증용 객체에 상속해서 사용하기도 합니다.
