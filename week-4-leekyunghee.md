@@ -37,7 +37,7 @@
 
 * 전혀 다른 일을 처리할 때는 발생 상황이 없겠으나 공유 자원을 참조할 때라면 개발자는 반드시 처리해야한다.
 
- 
+```java
 import java.util.Date;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -81,7 +81,7 @@ public class UnsafeSample {
         thread2.start();
     }
 }
- 
+``` 
 
 
 단순히 결과를 예측해보면 Thread1은 1989/03/10 만 100번 나오고 Thread2는 2020/06/20 만 100번 나와야 한다.
@@ -106,15 +106,3 @@ https://gmlwjd9405.github.io/2018/09/14/process-vs-thread.html
 #### Hashtable과 HashMap의 차이점은 무엇인가요?
 https://www.notion.so/Data-Structure-508312c0e9424829b847bf8c298d1679?p=55a872b8df3d4fb58a281f09aadf7068&showMoveTo=true
 
-
-## SPRING (정인철)
-
-Spring Security 과정을 간략히 설명하시오
-Spring 메시지 큐 Rabiit MQ vs KAFKA
-Spring의 Filter와 Interceptor의 차이점을 아는가?
-DATABASE/SQL (장지수)
-
-## DB/ Infra 
-#### RDB의 데드락이 일어나는 상황과 교착상태에 대해서 설명하시오
-#### DB 옵티마이저에 대해 아는가?
-#### 복합인덱스, 단일인덱스의 차이와 복합인덱스 사용시 주의점은?
