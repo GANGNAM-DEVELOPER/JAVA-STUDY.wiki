@@ -113,3 +113,6 @@ ViewResolver를 통해서 예외 처리 페이지로 리다이렉트 시키려�
 @ResponseBody의 필요 여부에 따라 @ControllerAdvice나 @RestControllerAdvice를 구분하여 적용하면 된다. 
 
 한편 아래처럼 패키지 단위로 ControllerAdvice를 적용할 수도있다.
+```java
+@RestControllerAdvice("com.example.demo.login.controller")
+```
