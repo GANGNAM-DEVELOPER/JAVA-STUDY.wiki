@@ -14,9 +14,9 @@ Welcome to the JAVA-STUDY wiki!
 * [2주차 문제 @장지수 @이경희 @정인철](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/2주차_문제)
 * [3주차 문제 @박효원 @주종훈 @유정현](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/3주차_문제)
 * [4주차 문제 @이경희 @정인철 @장지수](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/4주차_문제)
-* [5주차 문제 @박효원 @유정현 @이경희](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/5주차_문제)
-* [6주차 문제 @정인철 @장지수 @박효원](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/6주차_문제)
-* [7주차 문제 @유정현 @이경희 @정인철](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/7주차_문제)
+* [5주차 문제 @박효원 @유정현 @김지훈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/5주차_문제)
+* [6주차 문제 @정인철 @장지수 @이경희](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/6주차_문제)
+* [7주차 문제 @유정현 @김지훈 @박효원](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/7주차_문제)
 
 ## 주차별 내용 정리
 * [1주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/1주차) 
