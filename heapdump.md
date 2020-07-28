@@ -7,7 +7,7 @@
 ```
 [출처](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/memleaks002.html)에 따르면, 자바 프로세스가 약 98%의 시간을 가비지 컬렉터를 실행하는데 소모하고
 
-실행 이후에도 2% 이상의 힙 공간을 다섯 번 이상 확보하지 못할 때 이 예외가 발생한다.
+실행 이후에도 2% 이상의 힙 공간을 다섯 번 이상 확보하지 못할 때 GC Overhead limit exceed 예외가 발생한다.
 
 ## OOM에 대처하는 방법
 프로그램이 OOM으로 인해 종료될 때 자동으로 당시의 메모리 정보를 파일(Heap Dump)로 남겨야 한다. 
