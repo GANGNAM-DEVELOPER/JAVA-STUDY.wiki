@@ -1,0 +1,2 @@
+- [n+1 쿼리 문제란?](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week-5-junghyunlyoo-n+1)
+- [@ControllerAdvice, @ExceptionHandler에 대해 설명하시오](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week-5-junghyunlyoo-controlleradvice)
