@@ -1,2 +1,3 @@
 - [n+1 쿼리 문제란?](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week-5-junghyunlyoo-n+1)
 - [@ControllerAdvice, @ExceptionHandler에 대해 설명하시오](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week-5-junghyunlyoo-controlleradvice)
+- [대칭키 암호화 방식과 공개키 암호화 방식의 차이](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week-5-junghyunlyoo-Symmetric-public-key)
