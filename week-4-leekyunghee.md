@@ -129,5 +129,8 @@ https://gmlwjd9405.github.io/2018/09/14/process-vs-thread.html
 #### Hashtable과 HashMap의 차이점은 무엇인가요?
 ![collection-map-interface](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/c77403c1-a3dc-4dae-8952-afbc5e16ccf4/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20200728%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20200728T032159Z&X-Amz-Expires=86400&X-Amz-Signature=1f7d8206a2f9c34658d9fec169c58f14f7ddf893f2fc7faeb449f9c935f10613&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22)
 
+
+![hashmap-hashtable](https://www.notion.so/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F9da02f32-88e2-41a2-b80f-560cc23517c1%2FUntitled.png?table=block&id=ccd123af-b08a-42c0-b30f-8c777a3f9000&width=2880&cache=v2)
+
 https://www.notion.so/Data-Structure-508312c0e9424829b847bf8c298d1679?p=55a872b8df3d4fb58a281f09aadf7068&showMoveTo=true
 
