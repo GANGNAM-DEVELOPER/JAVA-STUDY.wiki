@@ -90,8 +90,11 @@ public class UnsafeSample {
     }
 }
 ``` 
+> 동기화 문제
+[x] 스레드 간의 자원 공유는 전역 변수(데이터 세그먼트)를 이용하므로 함께 상용할 때 충돌이 발생할 수 있다.
+[x] static field에 객체를 넣을때는 thread safe 한지를 꼭 판단하자. 
 
-
+```
 단순히 결과를 예측해보면 Thread1은 1989/03/10 만 100번 나오고 Thread2는 2020/06/20 만 100번 나와야 한다.
 
 그러나 자세히보면 2020/06/10, 1989/03/20 이런 내용이 섞여나온다. 왜일까?
@@ -103,6 +106,7 @@ public class UnsafeSample {
 date2도 SimpleDateFormat클래스를 이용해서 20을 찍어버리는 결과가 나올 수 있기 때문이다.
 
 이렇게되면 개발자가 기대하는 대로 프로그램이 수행되지 않게 되는 것이다.
+```
 
 ![static-field에 객체를 넣을때는 thread-safe를 꼭 확인](https://kimsup10.files.wordpress.com/2019/03/screen-shot-2019-03-27-at-9.32.24-pm.png)
 
