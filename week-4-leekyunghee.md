@@ -97,6 +97,7 @@ date2도 SimpleDateFormat클래스를 이용해서 20을 찍어버리는 결과�
 
 이렇게되면 개발자가 기대하는 대로 프로그램이 수행되지 않게 되는 것이다.
 
+![static-field에 객체를 넣을때는 thread-safe를 꼭 확인](https://kimsup10.files.wordpress.com/2019/03/screen-shot-2019-03-27-at-9.32.24-pm.png)
 
 * 프로세스에서 사용하는 메모리 공간은 Code, data(static), heap, stack 영역으로 나누어진다. 
 
