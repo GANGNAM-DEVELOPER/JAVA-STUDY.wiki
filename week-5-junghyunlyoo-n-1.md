@@ -230,6 +230,7 @@ Join Fetch와 @EntityGraph는 모두 카테시안 곱(Cartesian Product)이 발�
 중복을 해결하는 방법 2가지가 있다.
 
 1. 애초에 중복해서 조회하지 않도록 Query select에 distinct를 사용한다.
+
 Join Fetch
 ```java
 @Query("select DISTINCT a from Academy a join fetch a.subjects s join fetch s.teacher")
