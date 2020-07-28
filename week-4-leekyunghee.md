@@ -35,6 +35,7 @@
 #### 여러 프로세스(멀티 프로세스)로 할 수 있는 작업들을 하나의 프로세스에서 여러 스레드로 나눠가면서 하는 이유?
 > 자원의 효율성 증대
 > 멀티 프로세스로 실행되는 작업을 멀티 스레드로 실행할 경우, 프로세스를 생성하여 자원을 할당하는 시스템 콜이 줄어들어 자원을 효율적으로 관리할 수 있다.
+
 ![multi-proccess-thread](https://gmlwjd9405.github.io/images/os-process-and-thread/multi-thread.png)
 
 
