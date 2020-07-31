@@ -189,7 +189,7 @@ synchronized(객체의 참조변수) {
 
 ### volatile을 이용한 동기화
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1cab492a-1310-4b87-b49c-955129bd4f23/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1cab492a-1310-4b87-b49c-955129bd4f23/Untitled.png)
+![](https://t1.daumcdn.net/cfile/tistory/21166D4E588D52070F)
 
 - **변수의 가시성 문제**는 다음과 같다.  변수의 값은 CPU 메모리와 메인 메모리에 저장된다.
 이 값을 `CPU 메모리`인지 `메인 메모리`에서 가져오는 지 알 수가 없다는 문제가 변수의 가시성 문제이다. 이렇게 CPU 메모리에서 값을 읽어들인다면 매우 안전하지 못한다.
