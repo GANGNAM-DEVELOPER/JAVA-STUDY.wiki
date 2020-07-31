@@ -31,7 +31,7 @@ int index = X.hashCode() % M;
 
 `Java HashMap`에서 사용하는 방식은 `Separate Channing`이다. Open Addressing은 데이터를 삭제할 때 처리가 효율적이기 어려운데, HashMap에서 remove() 메서드는 매우 빈번하게 호출될 수 있기 때문이다. 게다가 HashMap에 저장된 키-값 쌍 개수가 일정 개수 이상으로 많아지면, 일반적으로 Open Addressing은 Separate Chaining보다 느리다. Open Addressing의 경우 해시 버킷을 채운 밀도가 높아질수록 Worst Case 발생 빈도가 더 높아지기 때문이다. 반면 Separate Chaining 방식의 경우 해시 충돌이 잘 발생하지 않도록 '조정'할 수 있다면 Worst Case 또는 Worst Case에 가까운 일이 발생하는 것을 줄일 수 있다(여기에 대해서는 "보조 해시 함수"에서 설명하겠다).
 
-# Java 8 HashMap에서의 Separate Chaining
+## Java 8 HashMap에서의 Separate Chaining
 
 Java 2부터 Java 7까지의 HashMap에서 Separate Chaining 구현 코드는 조금씩 다르지만, 구현 알고리즘 자체는 같았다. 만약 객체의 해시 함수 값이 균등 분포(uniform distribution) 상태라고 할 때, get() 메서드 호출에 대한 기댓값은
 
@@ -57,7 +57,7 @@ Java 8 HashMap에서는 Entry 클래스 대신 `Node` 클래스를 사용한다.
 
 이때 사용하는 트리는 `Red-Black Tree`인데, Java Collections Framework의 TreeMap과 구현이 거의 같다. 트리 순회 시 사용하는 `대소 판단 기준`은 `해시 함수 값`이다. 해시 값을 대소 판단 기준으로 사용하면 Total Ordering에 문제가 생기는데, Java 8 HashMap에서는 이를 tieBreakOrder() 메서드로 해결한다.
 
-# 해시 버킷 동적 확장
+## 해시 버킷 동적 확장
 
 해시 버킷의 개수가 적다면 메모리 사용을 아낄 수 있지만 해시 충돌로 인해 성능상 손실이 발생한다. 그래서 HashMap은 키-값 쌍 데이터 개수가 일정 개수 이상이 되면, 해시 버킷의 개수를 두 배로 늘린다. 이렇게 해시 버킷 개수를 늘리면
 
@@ -71,7 +71,7 @@ Java 8 HashMap에서는 Entry 클래스 대신 `Node` 클래스를 사용한다.
 
 이 때문에 보조 해시 함수가 필요하다.
 
-# 보조 해시 함수
+## 보조 해시 함수
 
 `index = X.hashCode() % M`을 계산할 때 사용하는 `M 값은 소수일 때` index 값 분포가 가장 균등할 수 있다. 그러나 M 값이 소수가 아니기 때문에 별도의 보조 해시 함수를 이용하여 index 값 분포가 가급적 균등할 수 있도록 해야 한다.
 
@@ -109,7 +109,7 @@ static final int hash(Object key) {
 
 Java 8 HashMap 보조 해시 함수는 상위 16비트 값을 `XOR 연산`하는 매우 단순한 형태의 보조 해시 함수를 사용한다. 이유로는 두 가지가 있는데, 첫 번째는 Java 8에서는 해시 충돌이 많이 발생하면 링크드 리스트 대신 `트리를 사용`하므로 해시 충돌 시 발생할 수 있는 성능 문제가 완화되었기 때문이다. 두 번째로는 최근의 해시 함수는 균등 분포가 잘 되게 만들어지는 경향이 많아, Java 7까지 사용했던 보조 해시 함수의 효과가 크지 않기 때문이다. 두 번째 이유가 좀 더 결정적인 원인이 되어 Java 8에서는 보조 해시 함수의 구현을 바꾸었다.
 
-# String 객체에 대한 해시 함수
+## String 객체에 대한 해시 함수
 
 String 객체에 대한 해시 함수 수행 시간은 문자열 길이에 비례한다.
 
@@ -147,8 +147,8 @@ public int hashCode() {
 
 String 객체 해시 함수에서 `31`을 사용하는 이유는, 31이 `소수`이며 또한 어떤 수에 31을 곱하는 것은 `빠르게 계산`할 수 있기 때문이다. 31N=32N-N인데, 32는 25이니 어떤 수에 대한 32를 곱한 값은 shift 연산으로 쉽게 구현할 수 있다. 따라서 N에 31을 곱한 값은, (N << 5) – N과 같다. 31을 곱하는 연산은 이렇게 최적화된 머신 코드로 생성할 수 있기 때문에, String 클래스에서 해시 값을 계산할 때에는 31을 승수로 사용한다.
 
-# thread safe란? 스레드 동기화 회피 방법
-### 쓰레드의 동기화 과정
+# thread safe란? 해결 및 회피 방법
+### 쓰레드의 동기화 과정(thread-safe)
 
 멀티쓰레드 프로세스의 경우 여러 쓰레드가 같은 프로세스 내의 자원을 공유해서 작업하기 때문에 서로의 작업에 영향을 주게 된다. **(Heap, Method 영역, Runtime Constant Pool 영역은 스레드간 공유 가능한 영역)**
 
