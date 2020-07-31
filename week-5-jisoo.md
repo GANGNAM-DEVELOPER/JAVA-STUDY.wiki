@@ -21,7 +21,7 @@ int index = X.hashCode() % M;
 
 이 코드와 같은 방식을 사용하면, 서로 다른 해시 코드를 가지는 서로 다른 객체가 1/M의 확률로 같은 해시 버킷을 사용하게 된다. 이는 해시 함수가 얼마나 해시 충돌을 회피하도록 잘 구현되었느냐에 상관없이 발생할 수 있는 또 다른 종류의 해시 충돌이다. 이렇게 해시 충돌이 발생하더라도 키-값 쌍 데이터를 잘 저장하고 조회할 수 있게 하는 방식에는 대표적으로 두 가지가 있는데, 하나는 `Open Addressing`이고, 다른 하나는 `Separate Chaining`이다. 이 둘 외에도 해시 충돌을 해결하기 위한 다양한 자료 구조가 있지만, 거의 모두 이 둘을 응용한 것이라고 할 수 있다.
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fa19fde4-1d29-4b42-b76d-32626ec59eb5/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fa19fde4-1d29-4b42-b76d-32626ec59eb5/Untitled.png)
+![](https://d2.naver.com/content/images/2015/06/helloworld-831311-4.png)
 
 `Open Addressing`은 데이터를 삽입하려는 해시 버킷이 이미 사용 중인 경우 `다른 해시 버킷`에 해당 데이터를 삽입하는 방식이다. 데이터를 저장/조회할 해시 버킷을 찾을 때에는 `Linear Probing, Quadratic Probing` 등의 방법을 사용한다.
 
