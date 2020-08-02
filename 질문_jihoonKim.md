@@ -1,4 +1,3 @@
-
 # 자바
 - java와 C, C++의 차이
 - OOP
@@ -18,6 +17,8 @@
 - Java8에서 추가된 기능
 - Call by Value vs Call by Reference
 - volatile이란
+- String과 StringBuffer의 차이
+- Deep copy vs Shallow Copy
 
 
 # 스프링/JPA
@@ -30,7 +31,7 @@
     - Transaction의 checked, uncheck exception
 - dispatcherServlet
 - Thread-Safe란
-- JPA의 persistance의 동작 원리
+- JPA persistence의 동작 원리
 
 
 # DATABASE/SQL
@@ -39,41 +40,42 @@
   - s lock, x lock
 - index의 장단점
 - index의 종류
-- composite index를 사용했을 때의 주의해야 할 점
+- composite index를 사용할 때의 주의점
+- PL/SQL Cursor란?
+- Inner join(natural), outer join 차이
+- 트리거와 프로시저의 차이
 
- 
+
 # Infra/운영
+- CI/CD
+- DevOps
+- Docker와 Kubernetes
 
 
 # Architecture/Design pattern
-
 - MVC 패턴
 - 싱글턴 패턴
-- CI/CD
-- Docker와 Kubernetes
+- TDD
+
 
 # Web
 - HTTP란
   - Get vs Post
+  - Cookie vs Session
 - TCP와 UDP의 차이점
-- RESTFul API
-- TDD
-- 
-
-- HTTP1.1과 HTTP2의 차이점
-- DNS round robin 방식
-- 함수형 프로그래밍이란?
-- GET, POST 방식의 차이점
-- 
-- 협업할 때 중요한 것이 무엇인가?
+- REST, RESTFul API
+- DHCP
 
 
 # CS
-- Stack and Queue
+- Stack vs Queue
+- stack vs heap
+- deadlock
 - b-tree
 - 멀티스레드의 장점과 단점
 - 가상 메모리
 - paging
 - 프로세스와 스레드의 차이
 - 멀티 프로세스와 멀티 스레드의 차이
-- 
+- context switching
+- 뮤텍스와 세마포어의 차이
