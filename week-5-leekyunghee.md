@@ -1,15 +1,16 @@
-JAVA (박효원)
+### JAVA (박효원)
 
-해시맵 충돌 해결방법(확인필요)
-thread safe란? 해결/회피 방법?
-SPRING (유정현)
+* 해시맵 충돌 해결방법(확인필요)
+* thread safe란? 해결/회피 방법?
 
-n+1 쿼리 문제란?
-@ControllerAdvice, @ExceptionHandler에 대해 설명하시오
-Infra/운영 (김지훈)
+### SPRING (유정현)
+* n+1 쿼리 문제란?
+* @ControllerAdvice, @ExceptionHandler에 대해 설명하시오
 
-rest api method 에 대해서 설명하시오
-http status code
+### Infra/운영 (김지훈)
+
+* rest api method 에 대해서 설명하시오
+* http status code
 
 ***
 ## 해시맵 충돌 해결 방법
@@ -39,7 +40,9 @@ http status code
 
 * 따라서 HashMap을 비롯한 많은 해시 함수를 이용하는 associative array(Dictionay, Map, Symbol Table 등) 구현체에서는 메모리 절약을 위해 실제 해시 함수의 표현 정수 범위 N보다 작은 M개의 원소가 있는 배열만을 사용한다. 
 
-> int index = X.hashCode() % M;  
+```java
+int index = X.hashCode() % M;  
+```
 
 * 다음과 같이 객체에 대한 해시 코드의 나머지 값을 해시 버킷 인덱스 값으로 사용한다.
 
@@ -69,7 +72,7 @@ http status code
 ## 향상된 충돌 회피 방법 - 자바 8
 판단 기준으로 해시 함수 값을 사용하고 Total Ordering?을 해결하기 위해 tieBreakOrder()메소드로 해결한다.
 
-
+```java
 static int tieBreakOrder(Object a, Object b) {
 
     // TreeNode에서 어떤 두 키의comparator 값이 같다면 서로 동등하게 취급된다.
@@ -77,3 +80,4 @@ static int tieBreakOrder(Object a, Object b) {
     // 따라서 어떤 두 개의 키에 대한 해시 함수 값이 같을 경우, 
     // 임의로 대소 관계를 지정할 필요가 있는 경우가 있다. 
 }
+```
