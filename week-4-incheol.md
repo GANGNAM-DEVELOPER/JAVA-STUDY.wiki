@@ -61,6 +61,7 @@
 
   위 그림의 동작 플로우를 간단히 설명하면 다음과 같습니다.
 
+  0. WebSecurityConfigurerAdapter 는 스프링 시큐리티에서 기본적으로 제공하는 보안 설정으로 구성된 클래스 구현체이다. 이를 상속받아 필요한 부분만 수정하면 된다. 그래서 접근 권한이나 로그인 처리방식 등등에 대해 어떻게 처리할건지 결정하여 configure 기능에 구현하면 된다.
   1. 사용자가 로그인 정보와 함께 인증 요청(Http Request)
   2. AuthenticationFilter가 이 요청을 가로챕니다. 이 때 가로챈 정보를 통해 UsernamePasswordAuthenticationToken이라는 인증용 객체를 생성합니다.
   3. AuthenticationManager의 구현체인 ProviderManager에게 UsernamePasswordAuthenticationToken 객체를 전달합니다.
