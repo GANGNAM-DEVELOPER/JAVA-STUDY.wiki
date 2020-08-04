@@ -296,8 +296,8 @@ static int tieBreakOrder(Object a, Object b) {
 ***
 #### REST API Method 
 
-* 요청메소드 (GET/POST/PUT/DELETE)
-* 메소드별 용도
+### 요청메소드 (GET/POST/PUT/DELETE)
+> 메소드별 용도
 * GET : 리소스 상태의 표현을 얻을 때 사용
 * POST : 컬렉션에 새로운 리소스를 만들거나 컨트롤러를 실행할 때 사용
 * PUT : 새로운 리소스를 스토어에 추가하거나 기존 리소스를 갱신할 때 사용
@@ -305,20 +305,20 @@ static int tieBreakOrder(Object a, Object b) {
 * HEAD
 * OPTIONS
 
-* REST의 문제점
+### REST의 문제점
 > 사용할 수 있는 메소드가 4가지 밖에 없다!
 > Send mail 이라던가, Log Writer와 같은 기능(Function or method)은 어떻게 표현해야할까?
 - [x] 이 문제를 해결할 것인가?
 * ‘메일을 보낸다 send mail’라는 행위의 의미를 바꾼다.
 * ‘POST /employees/1/send-mail’ : 직원 1에게 메일을 보낸다!
 
-* 문맥상으로 의미 변환이 불가능한 경우
+### 문맥상으로 의미 변환이 불가능한 경우
 * ‘PUT’과 URI를 사용하여 제어 control의 의미를 부여
 * ‘PUT /employees/1/grade’ : 직원 1의 등급을 변경한다.
 * REST 기반의 아키텍처를 설계하려면 가장 어려운 것이 이 URI를 어떻게 정의하는 것이다. 
 * REST의 장점 중 하나는 이 URI와 HTTP Method만으로도 쉽게 의미를 파악할 수 있다는 것이기 때문에, URI 정의에 많은 노력을 기울이는 것이 좋다.
 
-* 응답상태코드
+### 응답상태코드
 * 1xx : 전송 프로토콜 수준의 정보 교환
 * 2xx : 클라어인트 요청이 성공적으로 수행됨
 * 3xx : 클라이언트는 요청을 완료하기 위해 추가적인 행동을 취해야 함
@@ -331,3 +331,14 @@ static int tieBreakOrder(Object a, Object b) {
 * https://bcho.tistory.com/321
 * https://www.slipp.net/wiki/pages/viewpage.action?pageId=12878219
 * https://github.com/ihoneymon/rest-api-study
+
+
+
+***
+
+#### n+1 쿼리 문제란?
+
+
+
+
+#### @ControllerAdvice, @ExceptionHandler에 대해 설명하시오
