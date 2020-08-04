@@ -1,2 +1,2 @@
- - [rest api method]()
+ - [rest api method](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/rest)
  - [http status code](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/http-status-code)
