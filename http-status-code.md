@@ -1,6 +1,6 @@
 ## REST API에서의 HTTP 상태 코드
 ### 1XX Information
-
+- 요청을 받았으며 프로세스를 계속 진행한다.
 ### 2XX Success
 서버가 클라이언트의 요청을 성공적으로 처리했다는 의미
 
@@ -177,5 +177,5 @@
 
 - References
   - https://developer.mozilla.org/ko/docs/Web/HTTP/Status
-	- https://sanghaklee.tistory.com/61
-	- https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml
+  - https://sanghaklee.tistory.com/61
+  - https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml
