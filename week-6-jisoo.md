@@ -151,5 +151,27 @@ main()에서 선언 된 CallByReference 타입의 변수 a와 b는 각각 객체
 # AspectJ에 대해 설명해보세요
 # 스프링 빈은 기본적으로 싱글톤 방식으로 생성되는데 굳이 내부에 상태를 두고 싶다면 어떻게 할까?
 
+## Spring Bean이란
+![](https://gmlwjd9405.github.io/images/spring-framework/spring-bean.png)
+- Spring에서 POJO(plain, old java object)를 ‘Beans’라고 부른다.
+- Beans는 애플리케이션의 핵심을 이루는 객체이며, Spring IoC(Inversion of Control) 컨테이너에 의해 인스턴스화, 관리, 생성된다.
+- Beans는 우리가 컨테이너에 공급하는 설정 메타 데이터(XML, class 설정 파일)에 의해 생성된다.
+- 컨테이너는 이 메타 데이터를 통해 Bean의 생성, Bean Life Cycle, Bean Dependency(종속성) 등을 알 수 있다.
+- 애플리케이션의 객체가 지정되면, 해당 객체는 getBean() 메서드를 통해 가져올 수 있다.
+
+## Spring Bean 정의
+- 일반적으로 XML, class 파일에 정의한다.
+**주요 속성**
+- class(필수): 정규화된 자바 클래스 이름
+- id: bean의 고유 식별자
+- scope: 객체의 범위 (sigleton, prototype)
+- constructor-arg: 생성 시 생성자에 전달할 인수
+- property: 생성 시 bean setter에 전달할 인수
+- init method와 destroy method
+
+
+
+https://gmlwjd9405.github.io/2018/11/10/spring-beans.html
+
 # 대칭키 암호화 방식과 공개키 암호화 방식의 차이
 # Nginx와 Apache중 어떤걸 선택할것인가?
