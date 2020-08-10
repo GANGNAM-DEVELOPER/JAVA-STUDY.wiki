@@ -1,5 +1,15 @@
 ### 대칭키 암호화 방식과 공개키 암호화 방식의 차이
 
+Survey
+https://seonghui.github.io/TIL/docs/http/tls.html
+
+[IT 기술면접 준비자료] 대칭키, 공개키 방식과 SSL(TLS)
+https://preamtree.tistory.com/38
+
+https://mkil.tistory.com/461
+
+https://namu.wiki/w/%EC%95%94%ED%98%B8%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98
+
 ### Nginx와 Apache중 어떤걸 선택할것인가?
 
 
