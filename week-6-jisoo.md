@@ -169,7 +169,25 @@ main()에서 선언 된 CallByReference 타입의 변수 a와 b는 각각 객체
 - property: 생성 시 bean setter에 전달할 인수
 - init method와 destroy method
 
+## Spring Bean Scope
+- 스프링은 기본적으로 모든 bean을 singleton으로 생성하여 관리한다.
+- 구체적으로는 애플리케이션 구동 시 JVM 안에서 스프링이 bean마다 하나의 객체를 생성하는 것을 의미한다.
+- 그래서 우리는 스프링을 통해서 bean을 제공받으면 언제나 주입받은 bean은 동일한 객체라는 가정하에서 개발을 한다.
+- request, session, global session의 Scope는 일반 Spring 어플리케이션이 아닌, Spring MVC Web Application에서만 사용된다.
+**참고**
+![](https://gmlwjd9405.github.io/images/spring-framework/spring-bean-scope.png)
 
+### 1. Singleton
+- ‘singleton’ bean은 Spring 컨테이너에서 한 번 생성된다.
+- 컨테이너가 사라질 때 bean도 제거된다.
+- 생성된 하나의 인스턴스는 `single beans cache`에 저장되고, 해당 bean에 대한 요청과 참조가 있으면 캐시된 객체를 반환한다.
+- 즉, 하나만 생성되기 때문에 동일한 것을 참조한다.
+- 기본적으로 모든 bean은 scope이 명시적으로 지정되지 않으면 `singleton`이다.
+
+### 2. Prototype
+- ‘prototype’ bean은 모든 요청에서 새로운 객체를 생성하는 것을 의미한다.
+- 즉, prototype bean은 의존성 관계의 bean에 주입 될 때 새로운 객체가 생성되어 주입된다.
+- 정상적인 방식으로 gc에 의해 bean이 제거된다.
 
 https://gmlwjd9405.github.io/2018/11/10/spring-beans.html
 
