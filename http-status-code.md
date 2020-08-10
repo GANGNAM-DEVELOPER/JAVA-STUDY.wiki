@@ -1,4 +1,4 @@
-## REST API에서의 HTTP 상태 코드
+## HTTP 상태 코드
 ### 1XX Information
 요청을 받았으며 프로세스를 계속 진행
 - 100 Continue
