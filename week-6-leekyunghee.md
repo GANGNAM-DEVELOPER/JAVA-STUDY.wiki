@@ -4,6 +4,14 @@
 
 ### Collection의 종류와 특징을 설명하시오
 
+**1. collection**
+
+**2. map**
+
+크게 이 두 가지를 만들기 위한 인터페이스들, 인터페이스를 구현한 클래스들, 그리고 관련 알고리즘.
+
+( A *framework*, by definition, is a set of interfaces that force you to adopt some design practices.)
+
 ### Call By Value / Call By Reference 차이 설명 및 예시
 
 ### AspectJ에 대해 설명해보세요
