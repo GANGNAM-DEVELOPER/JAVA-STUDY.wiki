@@ -149,6 +149,39 @@ main()에서 선언 된 CallByReference 타입의 변수 a와 b는 각각 객체
 **Call by reference는 메서드 호출 시 사용되는 인자 값의 메모리에 저장되어있는 주소(Address)를 복사하여 보낸다.**
 
 # AspectJ에 대해 설명해보세요
+
+## AspectJ란?
+- AspectJ는 PARC에서 개발한 자바 프로그래밍 언어용 관점 지향 프로그래밍 (AOP) 확장 기능이다. 
+- 이클립스 재단 오픈 소스 프로젝트에서 독립형 또는 이클립스로 통합하여 이용 가능하다. 
+- AspectJ는 최종 사용자를 위한 단순함과 이용성을 강조함으로써 폭넓게 사용되는 AOP에 대한 디 팩터 표준(사실 상 표준)이 되었다.
+
+- AspectJ란 순수 `Spring AOP API`에서 제공하지 않는 필드에 대한 `Advisor`를 지원하고, `CTW, LTW`과 같은 다양한 위빙 방법을이용할 수 있는 기능을 제공하여 프로그램의 퍼포먼스를 향상 시킬 수 있도록 해준다. 
+- 또한 `@Aspect` 어노테이션을 바탕으로 Aspect 로직을 작성 할 수 있어 기존의 xml방식보다는 더 편리하다. 
+- 현재는 `Spring AOP + AspectJ`는 거의 표준이라고 할 정도로 많이 사용이 되고 있는 추세다. 
+- AspectJ는 스프링 뿐만 아니라 AOP를 지원하지 않는 프레임 워크에서도 AOP를 지원할 수 있도록 도움을 주는 API이다.
+- Aspect란 객체지향 언어의 클래스와 비슷한 개념이라고 생각하면 이해하기 쉽다. 
+- 그 자체로 애플리케이션의 도메인 로직을 담은 핵심기능은 아니지만, 많은 오브젝트에 걸쳐서 필요한 부가기능을 추상화 해놓은 것이다. 
+- 구조적으로 보자면 Aspect = PointCut + Advisor이다.
+
+## 위빙 Weaving
+- 위빙(Weaving) 이란? Aspect 클래스에 정의 한 Advice 로직을 타깃(Target)에 적용하는 것을 의미한다. 
+- 위빙 방법으로는 RTW, CTW, LTW 3가지가 있다.
+
+
+### 런타임 시, 위빙 (RTW: Runtime Weaving)
+- Spring AOP에서 사용하는 위빙 방식이다. `Proxy`를 생성하여 **실제 타깃(Target) 오브젝트의 변형없이 위빙을 수행**한다. 
+- 실제 런타임 상, Method 호출 시에 위빙이 이루어 지는 방식이다.
+- 소스파일, 클래스 파일에 대한 변형이 없다는 장점이 있지만, 포인트 컷에 대한 어드바이스 적용 갯수가 늘어 날수록 성능이 떨어진다는 단점이 있다.
+- 또한 메소드 호출에 대해서만 어드바이스를 적용 할 수 있다.
+![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRArzBX0BqyZ3iAK8yaBbFHkewLoHMLGLEy_BEUkOzZ6g5IBXTcNw)
+
+
+### 컴파일 시, 위빙 (CTW: Compile time Weaving)
+- AspectJ에는 AJC (AspectJ Compiler)라는 컴파일러가 있는데 Java Compiler를 확장한 형태의 컴파일러이다. 
+- AJC를 통해 java 파일을 컴파일 하며, `컴파일 과정`에서 **바이트 코드 조작**을 통해 Advisor 코드를 직접 삽입하여 위빙을 수행한다. 
+- 장점으로는 3가지 위빙 중에서는 가장 빠른 퍼포먼스를 보여준다. (JVM 상에 올라갈 때 메소드 내에 이미 advise 코드가 삽입 되어있기 때문) 
+- 하지만 컴파일 과정에서 lombok과 같이 컴파일 과정에서 코드를 조작하는 플러그인과 충돌이 발생할 가능성이 아주 높다. (거의 같이 사용 불가)
+
 # 스프링 빈은 기본적으로 싱글톤 방식으로 생성되는데 굳이 내부에 상태를 두고 싶다면 어떻게 할까?
 
 ## Spring Bean이란
