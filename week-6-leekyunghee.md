@@ -36,6 +36,9 @@ Collection framework
 
 ### AspectJ에 대해 설명해보세요
 
+2주차 내용에 일부 포함
+https://lkh6561.tistory.com/1
+
 ### 스프링 빈은 기본적으로 싱글톤 방식으로 생성되는데 굳이 내부에 상태를 두고 싶다면 어떻게 할까?
 
 
