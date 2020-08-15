@@ -25,6 +25,11 @@ https://okky.kr/article/730788?note=2007538
 
 ### 박싱과 언박싱에 대해 설명
 
+Primitive Type의 값을 Wrapper class로 바꾸는 것을 말한다. 
+```java
+int data = 512;
+Integer value = new Integer(data);
+```
 
 ***
 
