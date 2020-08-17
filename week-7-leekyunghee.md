@@ -80,8 +80,18 @@ JPA, Hibernate 등이 해당한다.
 * 복잡한 쿼리 작성이 어렵다고 한다.
 
 
-### Spring MVC vs Webflux 비교
+### Spring MVC vs WebFlux 비교
 
+* MVC는 서블릿 컨테이너와 서블릿을 기반으로 웹 추상화 계층을 제공 
+* Webflux는 서블릿 컨테이너 뿐만 아니라, Netty, Undertow와 같은 네트워크 어플리케이션 프레임워크도 지원하므로,  HTTP와 Reactive Stream 기반으로 웹 추상화 계층을 제공합니다. 
+
+### WebFlux
+> WebFlux 모듈에는 HTTP abstractions, Reactive Stream apdater, Reactive codes 그리고 non-blocking servlet api를 지원하는 core web api가 포함되어 있음
+
+> server-side WebFlux 상에서 아래와 같이 두 가지 프로그램 모델로 구성이 가능합니다. 
+
+* Annotated Controller : Spring MVC 모델 기반의 기존 spring-web 모듈과 같은 방식으로 구성하는 방법으로, Spring MVC에서 제공하는 어노테이션들을 그대로 사용가능합니다. 
+* Functional Endpoints : Java 8 lambda style routing과 handling 방식입니다. 가벼운 routing기능과 request 처리 라이브러리라고 생각하면 쉽고, callback형태로써 요청이 있을 때만 호출된다는 점이 annotated controller방식과의 차이점입니다. 
 
 
 ***
