@@ -45,9 +45,9 @@ PATCH  /members/1
 ```
 
 ## 참고
-https://tools.ietf.org/html/rfc7231#section-4.3 (method)
-https://tools.ietf.org/html/rfc7231#section-8.1.3 (멱등)
-https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html (method)
-https://multifrontgarden.tistory.com/245 (POST vs PUT)
-https://stackoverflow.com/questions/29092787/http-post-response-location-header-when-creating-multiple-resources (POST respose location)
-https://papababo.tistory.com/269 (PUT vs PATCH)
+- https://tools.ietf.org/html/rfc7231#section-4.3 (method)
+- https://tools.ietf.org/html/rfc7231#section-8.1.3 (멱등)
+- https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html (method)
+- https://multifrontgarden.tistory.com/245 (POST vs PUT)
+- https://stackoverflow.com/questions/29092787/http-post-response-location-header-when-creating-multiple-resources (POST respose location)
+- https://papababo.tistory.com/269 (PUT vs PATCH)
