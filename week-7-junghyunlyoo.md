@@ -1,2 +1,2 @@
 * [박싱과 언박싱에 대해 설명](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/junghyunlyoo-boxingUnboxing)
-
+* [java의 non-static 멤버와 static 멤버의 차이](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/junghyunlyoo-staticVsNonstatic)
