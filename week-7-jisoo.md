@@ -43,6 +43,23 @@
 
 # 박싱과 언박싱에 대해 설명
 
+## 박싱과 언박싱의 개념
+
+자바에는 `int, double, float`와 같은 **기본형(primitive type)**의 자료형과 **포장 클래스(wrapper)**가 있다.
+
+박싱과 언박싱에 대해서 아려면 일단 **Wrapper**에 대해서 알아야 한다.
+
+기본형 객체를 Wrapper 로 바꿔주는 것을 `박싱`이라고 하고 반대로 Wrapper 클래스 타입의 값을 Primitive로 바꾸는 것을 `언박싱`이라고 한다.
+
+## **사용 이유**
+
+기본 자료형의 값을 굳이 래퍼(wrapper) 클래스로 포장하는 이유는 **제네릭, 자료구조, 매개변수 등 기본 자료형이 아닌 레퍼런스 타입을 필요로 하는 경우**가 많고 **메서드를 갖고 있어 다양하게 활용이 가능**하기 때문이다. 그리고 **인스턴스를 생성(heap 메모리에 저장) 하여 상속 및 재사용이 가능**하다. 또한 **문자열(String)과 기본 자료형 간 형 변환하여 사용이 가능**하다.
+
+![](http://postfiles12.naver.net/MjAxNzA0MDRfMTIy/MDAxNDkxMzA1MzQ1NTQ3.pKAL0ecx5r8d7IVXTU0l1HipVWazjjPUqPS8ZtAP9l4g.suNp1PNSNt_HXz-6gHMeqmJY_ajV7pNm7xP-hZbkXCgg.PNG.heartflow89/image.png?type=w773)
+## 박싱과 언박싱의 값 비교
+
+래퍼(wrapper) 클래스에 대입된 값은 **==, != 과 같은 연산자를 이용하여 값의 비교가 불가능**하다. 그 이유는 **인스턴스를 생성하면서 heap 메모리에 값이 저장되고 객체 변수는 참조 값을 갖기 때문**이다.따라서 **equals() 메소드를 이용하거나 데이터를 언박싱하여 값을 비교**해야 한다.
+
 # JPA vs Mybatis
 # SPRING MVC vs Webflux 비교
 
