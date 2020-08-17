@@ -1,4 +1,4 @@
-* JAVA
+## JAVA
 
 ### java의 non-static 멤버와 static 멤버의 차이
 * 우선 혼동을 피하기 위해 "스태틱 멤버"보다는 "스태틱"으로 부르는 것을 추천 드립니다.
@@ -32,7 +32,7 @@ Integer value = new Integer(data);
 ***
 
 
-* SPRING
+## SPRING
 
 ### JPA vs Mybatis
 * SQL Mapper와 ORM에 대해 먼저 알아두면 좋다.
@@ -86,11 +86,19 @@ JPA, Hibernate 등이 해당한다.
 ***
 
 
-* Infra/운영
+## Infra/운영
 
 ### Join의 종류에 대해 아는대로 다 설명
 
 ### 정규화, 역정규화는 무엇인지?
+
+[알아야 할 개념]
+* 삽입이상 (Insertion Anomaly), 갱신이상 (Update Anomaly), 삭제이상 (Deletion Anomaly) 설명
+* 함수적 종속성 (Functional Dependency) 
+
+### 데이터베이스 정규화가 필요한 이유
+* 데이터베이스를 잘못 설계하면 불필요한 데이터 중복으로 인한 공간낭비를 넘어 부작용을 초래할 수 있다. 
+* 이러한 부작용을 이상(Anomaly) 이라고 하는데 이상 현상의 종류로 삽입이상, 갱신이상, 삭제이상이 있다.
 
 #### 정규화 
 
