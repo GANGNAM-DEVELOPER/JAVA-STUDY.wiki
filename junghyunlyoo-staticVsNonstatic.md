@@ -15,13 +15,13 @@ class StaticSample {
 | 생성되는 시간   | 클래스가 로딩될 때 생성된다. | 객체가 생성될 때 생성된다. |
 | 객체간 공유 | o | x |
 
-## static 멤버가 저장되는 공간
+## static 멤버가 생성되는 공간
 
 java 7까지는 java heap 내의 permanent 영역에 저장되었다.
 
 하지만 java 8부터 os가 직접 관리하는 metaspace에 저장된다.
 
-## non-static 멤버가 저장되는 공간
+## non-static 멤버가 생성되는 공간
 
 객체가 생성될 때, 그 객체가 소유하고 있는 non-static 멤버도 생성된다.
 
