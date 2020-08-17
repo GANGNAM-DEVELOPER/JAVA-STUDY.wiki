@@ -125,4 +125,3 @@ public static void main(String[] args) {
 - 매개변수화 타입(List 등)
 - 매개변수화 메서드의 타입 매개변수(T, E 등)
 - 리플렉션
-```
