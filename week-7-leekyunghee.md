@@ -80,7 +80,7 @@ JPA, Hibernate 등이 해당한다.
 * 복잡한 쿼리 작성이 어렵다고 한다.
 
 
-### SPRING MVC vs Webflux 비교
+### Spring MVC vs Webflux 비교
 
 
 
