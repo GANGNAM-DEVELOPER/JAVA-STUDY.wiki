@@ -1,0 +1,1 @@
+- [JPA vs Mybatis](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/Mybatis-vs-JPA)
