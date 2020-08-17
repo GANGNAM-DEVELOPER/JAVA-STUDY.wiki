@@ -14,7 +14,7 @@ Integer integer = new Integer(num); //@Deprecated(since="9")
 
 int newNum = integer.intValue();
 ```
-그리고 오토 박싱과 오토 언박싱 덕분에 기본 타입과 박싱된 기본 타입을 편하게 구분 없이 사용할 수 있다.
+그리고 jdk 1.5부터 지원되는 오토 박싱과 오토 언박싱 덕분에 기본 타입과 박싱된 기본 타입을 편하게 구분 없이 사용할 수 있다.
 ### 오토 박싱 & 오토 언박싱
 ```java
 ArrayList<Integer> list = new ArrayList<Integer>();
