@@ -31,9 +31,10 @@
 Servlet 3.1에서 non-blocking I/O에 대한 API를 제공했으나, non-blocking API를 사용하게 되면 Filter, Servlet 등의 동기화나 getParameter, getPart 등의 blocking을 API을 사용하지 못하게 된다. 이는 곧 non-blocking이 기반이 되는 새로운 공통 API가 필요한 이유가 되었다.
 
 ## 참고
-- https://spring.io/reactive (이미지)
-- https://docs.spring.io/spring-framework/docs/5.0.0.BUILD-SNAPSHOT/spring-framework-reference/html/web-reactive.html (이미지)
-- https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html (이미지)
+- https://spring.io/reactive
+- https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html
+- https://docs.spring.io/spring-framework/docs/5.0.0.BUILD-SNAPSHOT/spring-framework-reference/html/web-reactive.html
 - https://docs.spring.io/spring-boot/docs/1.1.3.RELEASE/reference/html/howto-embedded-servlet-containers.html#howto-use-jetty-instead-of-tomcat 
+- https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html#webflux-new-framework
 - https://dreamchaser3.tistory.com/6 
 - https://kimyhcj.tistory.com/343
