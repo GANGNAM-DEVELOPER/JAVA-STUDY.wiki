@@ -23,3 +23,8 @@
 - JPA는 통계 분석 등의 복잡한 query를 메서드 호출로 처리하는 것이 힘들다.
   - 이것을 보완하기 위해 JPA에서는 SQL과 유사한 기술인 JPQL을 지원한다.
 - Mybatis는 객체를 단순히 데이터 전달 목적으로 사용할 뿐, 객체 지향적이지 못하다(페러다임 불일치).
+
+
+## 참고
+- https://victorydntmd.tistory.com/195
+- https://velog.io/@leeinae/Spring-Mybatis-JPA-Hibernate-%EB%B9%84%EA%B5%90
