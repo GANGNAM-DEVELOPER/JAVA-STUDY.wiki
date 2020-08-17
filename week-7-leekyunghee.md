@@ -35,6 +35,49 @@ Integer value = new Integer(data);
 * SPRING
 
 ### JPA vs Mybatis
+* SQL Mapper와 ORM에 대해 먼저 알아두면 좋다.
+#### SQL Mapper
+SQL Mapper는 직접 SQL문을 작성해 DB를 접근하는 것이다.
+Mybatis가 SQL Mapper에 해당한다.
+
+#### ORM (Object Relational Mapping)
+DB의 데이터를 객체로 매핑시켜 데이터를 접근할 수 있는 것이다.
+ORM을 사용하면 SQL을 작성하지 않고도 메소드를 사용해 데이터를 조작할 수 있다.
+JPA, Hibernate 등이 해당한다.
+
+#### Mybatis
+* Java에서는 DB에 접근할 수 있도록 JDBC라는 라이브러리를 제공한다.
+* JDBC는 학습이 쉬워서 처음 DB 접근을 배울 때 자주 사용된다.
+* 그렇지만 사용할 때마다 Connection을 생성해줘야 하고, 중복되는 코드가 많아 실제 개발에는 잘 안쓰이는 느낌이다.
+
+* 이 JDBC를 사용하기 쉽게 만들어주는 것이 Mybatis이다.
+* SQL Mapper에 해당한다. JDBC로 처리하는 부분의 일부를 코드와 파라미터 설정으로 매핑을 대신 해준다.
+
+> 장점
+* 학습이 쉽다.
+* 소스코드와 sql을 분리할 수 있다.
+
+> 단점
+* 반복적인 작업이 반복된다.
+
+### JPA (Java Persistent API)
+* Java ORM 기술에 대한 API 표준 명세로, 이것 또한 Java에서 제공하는 API이다.
+* 사용할 때 JPA, Spring Data JPA, Hibernate를 혼동하기 쉽다.
+
+* JPA는 자바 어플리케이션에서 RDBMS를 사용하는 방식을 정의한 인터페이스이다.
+* 라이브러리가 아님! -> 구현이 없다.
+* Spring Data JPA는 JPA를 쓰기 좋게 만들어놓은 모듈이다.
+* JPA interface를 구현해 Repository라는 인터페이스를 제공한다.
+* Hibernate는 JPA의 구현체이다.
+
+> 장점
+* CRUD 쿼리를 자동으로 생성해준다.
+* Entity에 속성만 추가해준다면 쿼리를 건들 필요가 없다.
+
+> 단점
+* 상대적으로 학습이 어렵다.
+* 복잡한 쿼리 작성이 어렵다고 한다.
+
 
 ### SPRING MVC vs Webflux 비교
 
@@ -46,4 +89,5 @@ Integer value = new Integer(data);
 * Infra/운영
 
 ### Join의 종류에 대해 아는대로 다 설명
+
 ### 정규화, 역정규화는 무엇인지?
