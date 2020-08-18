@@ -22,3 +22,4 @@
 * nosql, rdbms 차이
 * db partitioning 이란?
 * db indexing 이란?
+* nosql eventual consistency 란
