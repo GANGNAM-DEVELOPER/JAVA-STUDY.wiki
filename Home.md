@@ -20,6 +20,7 @@ Welcome to the JAVA-STUDY wiki!
 * [8주차 문제 @최주빈 @정인철 @이경희](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/8주차_문제)
 * [9주차 문제 @김지훈 @장지수 @유정현](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/9주차_문제)
 * [10주차 문제 @정인철 @이경희 @최주빈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/10주차_문제)
+* [11주차 문제 @장지수 @유정현 @김지훈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/11주차_문제)
 
 ## 주차별 내용 정리
 * [1주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/1주차) 
