@@ -17,10 +17,10 @@ Welcome to the JAVA-STUDY wiki!
 * [5주차 (8/18) @박효원 @유정현 @김지훈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/5주차_문제)
 * [6주차 (8/18) @정인철 @장지수 @이경희](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/6주차_문제)
 * [7주차 (8/18) @유정현 @김지훈 @박효원](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/7주차_문제)
-* [8주차 () @최주빈 @정인철 @이경희](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/8주차_문제)
-* [9주차 () @김지훈 @장지수 @유정현](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/9주차_문제)
-* [10주차 () @정인철 @이경희 @최주빈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/10주차_문제)
-* [11주차 () @장지수 @유정현 @김지훈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/11주차_문제)
+* [8주차 ( ) @최주빈 @정인철 @이경희](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/8주차_문제)
+* [9주차 ( ) @김지훈 @장지수 @유정현](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/9주차_문제)
+* [10주차 ( ) @정인철 @이경희 @최주빈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/10주차_문제)
+* [11주차 ( ) @장지수 @유정현 @김지훈](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/11주차_문제)
 
 ## 주차별 내용 정리
 * [1주차](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/1주차) 
