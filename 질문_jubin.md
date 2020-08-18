@@ -17,3 +17,8 @@
 * @controller @restcontroller 차이
 * DAO DTO 차이
 * MVC 패턴의 layer
+
+* sql injection 이 무엇인지, 어떻게 예방할 수 있는지
+* nosql, rdbms 차이
+* db partitioning 이란?
+* db indexing 이란?
