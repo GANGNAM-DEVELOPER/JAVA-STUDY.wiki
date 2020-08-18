@@ -22,9 +22,7 @@
                 - 레퍼런스 타입을 필요로 하는 경우가 많고 메서드가 많이 활용이 가능
                 - 인스턴스 생성(힙 메모리에 저장)해 상속 및 재사용 가능
                 - 문자열 등 자료간 형 변환 가능
-            - 종류
-
-            ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/54da3f6f-4c04-4932-8d9b-ee0817ed4e39/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/54da3f6f-4c04-4932-8d9b-ee0817ed4e39/Untitled.png)
+           
 
         !! ?? char test = 'a' ; 이렇게 하면서 List<Character>로 해야되는지??
 
@@ -57,9 +55,7 @@
             - Annotated Controller : Spring MVC 모델 기반의 기존 spring-web 모듈과 같은 방식으로 구성하는 방법으로, Spring MVC에서 제공하는 어노테이션들을 그대로 사용가능합니다.
             - Functional Endpoints : Java 8 lambda style routing과 handling 방식입니다. 가벼운 routing기능과 request 처리 라이브러리라고 생각하면 쉽고, callback형태로써 요청이 있을 때만 호출된다는 점이 annotated controller방식과의 차이점입니다.
 
-        ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/be88a1ef-9e34-4683-adac-55bcd8e64b6a/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/be88a1ef-9e34-4683-adac-55bcd8e64b6a/Untitled.png)
-
-        ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5e28e221-1213-4168-b7d6-b589b59e457f/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5e28e221-1213-4168-b7d6-b589b59e457f/Untitled.png)
+       
 
 - Infra/운영
     - Join의 종류에 대해 아는대로 다 설명
