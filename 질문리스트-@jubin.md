@@ -1,7 +1,7 @@
-1. JAVA optional 객체
-2. JAVA casting ( upcasting, downcasting )
-3. JAVA 람다 동작
-3. JAVA closer 
+* JAVA optional 객체
+* JAVA casting ( upcasting, downcasting )
+* JAVA 람다 동작
+* JAVA closer 
 
 * JAVA가 Thread safe할 수 있는 방식
 * JAVA에서 multi threading programming 이란?
