@@ -14,21 +14,6 @@
 - [쇠막대기](https://programmers.co.kr/learn/courses/30/lessons/42585)
 - [단어변환](https://programmers.co.kr/learn/courses/30/lessons/43163)
 
-## Programmers - kakao
-level 1
-- [키패드 누르기] (https://programmers.co.kr/learn/courses/30/lessons/67256)
-- [크레인 인형뽑기] (https://programmers.co.kr/learn/courses/30/lessons/64061)
-level 2
-- [튜플] (https://programmers.co.kr/learn/courses/30/lessons/64065)
-- [캐시] (https://programmers.co.kr/learn/courses/30/lessons/17680)
-- [오픈 채팅방] (https://programmers.co.kr/learn/courses/30/lessons/42888)
-- [수식 최대화] (https://programmers.co.kr/learn/courses/30/lessons/67257)
-- [후보키] (https://programmers.co.kr/learn/courses/30/lessons/42890)
-- [파일명 정렬] (https://programmers.co.kr/learn/courses/30/lessons/17686)
-level 3
-- [자물쇠와 열쇠] (https://programmers.co.kr/learn/courses/30/lessons/60059)
-- [기둥과 보 설치] (https://programmers.co.kr/learn/courses/30/lessons/60061)
-
 ## Leetcode
 
 - [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
