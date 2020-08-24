@@ -23,8 +23,6 @@
 - 불특정 다수의 사용자가 대상이므로 보안(Http Authentication) 및 SSL 사용이 가능해야 함
 - 클라우드 환경에서 서비스 되므로 System Resource를 최대한 적게 사용해야 함
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/15f39f2e-5f10-4339-922c-494f5776851a/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/15f39f2e-5f10-4339-922c-494f5776851a/Untitled.png)
-
 **웹 서버를 신중하게 선택하는 것이 중요한 이유**
 
 - Apache와 Nginx는 함께 인터넷 트래픽의 50 % 이상 을 제공합니다. 이를 통해 세계에서 가장 일반적인 두 가지 오픈 소스 웹 서버가 됩니다.
