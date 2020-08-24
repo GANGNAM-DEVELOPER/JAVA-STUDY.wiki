@@ -115,9 +115,28 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * https://meetup.toast.com/posts/239
 * https://bcho.tistory.com/999
 
+
+***
+
+# Oauth 란 무엇이며 Protocol flow은?
+#### OAuth는 인터넷 사용자들이 비밀번호를 제공하지 않고 다른 웹사이트 상의 자신들의 정보에 대해 웹사이트나 애플리케이션의 접근 권한을 부여할 수 있는 공통적인 수단으로서 사용되는 
+접근 위임을 위한 개방형 표준이다
+
+#### Open Authorization이 나오게 된 배경 
+
+* OAuth가 사용되기 전에는 인증방식의 표준이 없었기 때문에 기존의 기본인증인 아이디와 비밀번호를 사용하였는데, 이는 보안상 취약한 구조이다.
+* 기본 인증이 아닐 경우는 각 애플리케이션들이 각자의 개발한 회사의 방법대로 사용자를 확인하였다. 
+* OAuth는 이렇게 제각각인 인증방식을 표준화한 인증방식이다. 
+* OAuth를 이용하면 이 인증을 공유하는 애플리케이션끼리는 별도의 인증이 필요없다. 따라서 여러 애플리케이션을 통합하여 사용하는 것이 가능하게 된다.
+
+
+
+![image1](https://backstage.forgerock.com/docs/am/6/oauth2-guide/images/oauth2-flow.svg)
+
 ![image2](https://backstage.forgerock.com/docs/am/6.5/oauth2-guide/images/oauth2-proof-of-possession.svg)
 
-
+[참고]
+> http://tools.ietf.org/html/rfc6749
 ***
 
 
