@@ -7,47 +7,101 @@
 
 ***
 
-### jwt란 무엇이며, 구성은 어떻게 되어 있고, oauth와 차이는?
+# jwt란 무엇이며, 구성은 어떻게 되어 있고, oauth와 차이는?
 ## **일반 토큰 기반의 인증과 클레임(Claim) 토큰 기반 인증**
 
-일반 토큰 기반은 과거에 많이 사용하던 방식이다.주로 의미가 없는 문자열(Random string) 기반으로 구성되어 있으며 아래와 같이 표현이 된다
-
-그런데 이런 일반 토큰은 단순한 문자열이기 때문에 정보를 담거나 할 수 없다.크게 보자면 아래와 같은 문제점을 가지고 있다.
+* 일반 토큰 기반은 과거에 많이 사용하던 방식이다. 주로 의미가 없는 문자열(Random string) 기반으로 구성되어 있으며 아래와 같이 표현이 된다.
+```java
+{
+    "code": 0,
+    "msg": null,
+    "response":{
+        "token": "a9ace025c90c0da2161075da6ddd3492a2fca776",
+        "now": 1512446940,
+        "expired_at": 1512448740
+    }
+}
+```
+* 이런 일반 토큰은 단순한 문자열이기 때문에 정보를 담거나 할 수 없다. 크게 보자면 아래와 같은 문제점을 가지고 있다.
 
 - 발급된 토큰에 대해서 만료를 시킬 수단이 없다.
 - 발급된 토큰을 검사하거나 처리할 때마다 DB에 접근하여 검사할 경우 부담이 생긴다.
 - 사용자 로그아웃 등으로 인한 토큰을 관리할 수 있는 방법이 없다.
 
-이와 같은 문제를 어느정도 해결할 수 있는 것이 클레임(Claim) 기반 토큰 방식이다.
+* 이와 같은 문제를 어느정도 해결할 수 있는 것이 클레임(Claim) 기반 토큰 방식이다.
 
-클레임(Claim)이란 사용자 정보나 데이터 속성 등을 의미한다.
+> 클레임(Claim)이란 사용자 정보나 데이터 속성 등을 의미한다.
 
 그래서 클레임 토큰이라 하면 토큰 안에 저런 정보를 담고 있는 토큰이라 생각하면 된다.
 
 예를 들면 아래와 같이 정보를 담고 있는 것을 클레임 기반이라 할 수 있다.
 
+```java
+{
+  "id":"mhlab",
+  "role":["admin","hr"],
+  "company":"hexlant"
+}
+```
+
 이런 클레임을 기반한 토큰 중 가장 대표적인 것이 바로 JWT다.
 
 ## **What is JWT?**
 
-JWT(Json Web Token)은 위에서 이야기 한 클레임 기반 토큰이며, 이름에서 알 수 있는 것처럼 JSON을 이용한 토큰이고 웹 표준(RFC 7519)를 구현한 것이다.자세한 것은 [JWT 공식페이지](https://jwt.io/)에서 확인 가능하다.
+* JWT(Json Web Token)은 위에서 이야기 한 클레임 기반 토큰이며, 이름에서 알 수 있는 것처럼 JSON을 이용한 토큰이고 웹 표준(RFC 7519)를 구현한 것이다.
+* 자세한 내용은 [JWT 공식페이지](https://jwt.io/#debugger)에서 확인 가능하다.
 
-JWT는 **헤더(header)**, **페이로드(payload)**, **서명(signature)** 세 가지로 나눠져 있으며, 아래와 같은 형태로 구성되어 있다.
 
-각 구분은 **.** 구분자로 나눠 표현되며, 각 값은 **BASE64**로 인코딩 되어 있다.
+### 구조와 생성
+> HEADER.PAYLOAD.SIGNATURE
+* 헤더(Header), 페이로드(Payload), 서명(Signature) 세 부분을 점(.)으로 구분하는 구조다.
 
-JOSE 헤더(JSON Object Signing and Encryption), JWT Claim Set, Signature라고 부른다.
+#### Header
+JWT를 검증하는데 필요한 정보를 가진 JSON 객체는 Base64 URL-Safe 인코딩된 문자열이다. 헤더(Header)는 JWT를 어떻게 검증(Verify)하는가에 대한 내용을 담고 있다. 참고로 alg는 서명 시 사용하는 알고리즘이고, kid는 서명 시 사용하는 키(Public/Private Key)를 식별하는 값이다.
 
-### **Header**
+{
+    "alg": "ES256",
+    "kid": "Key ID"
+}
+* 위와 같은 JSON 객체를 문자열로 직렬화하고 UTF-8과 Base64 URL-Safe로 인코딩하면 다음과 같이 헤더를 생성할 수 있다.
+```java
+Base64URLSafe(UTF-8('{"alg": "ES256","kid": "Key ID"}')) -> eyJhbGciOiJFUzI1NiIsImtpZCI6IktleSBJRCJ9
+```
+#### Payload
+* JWT의 내용이다. 페이로드(Payload)에 있는 속성들을 클레임 셋(Claim Set)이라 부른다. 
+* 클레임 셋은 JWT에 대한 내용(토큰 생성자(클라이언트)의 정보, 생성 일시 등)이나 클라이언트와 서버 간 주고 받기로 한 값들로 구성된다.
+```java
+{
+    "iss": "jinho.shin",
+    "iat": "1586364327"
+}
+```
+* 위와 같은 JSON 객체를 문자열로 직렬화하고 Base64 URL-Safe로 인코딩하면 다음과 같이 페이로드를 생성할 수 있다.
+```java
+Base64URLSafe('{"iss": "jinho.shin","iat": "1586364327"}') -> eyJpYXQiOjE1ODYzNjQzMjcsImlzcyI6ImppbmhvLnNoaW4ifQ
+```
 
-헤더에는 **typ**와 **alg** 두 가지 정보로 구성되어 있다.
+#### Signature
+* 점(.)을 구분자로 해서 헤더와 페이로드를 합친 문자열을 서명한 값이다. 서명은 헤더의 alg에 정의된 알고리즘과 비밀 키를 이용해 성성하고 Base64 URL-Safe로 인코딩한다.
+```java
+Base64URLSafe(Sign('ES256', '${PRIVATE_KEY}',
+'eyJhbGciOiJFUzI1NiIsImtpZCI6IktleSBJRCJ9.eyJpYXQiOjE1ODYzNjQzMjcsImlzcyI6ImppbmhvLnNoaW4ifQ'))) ->
+MEQCIBSOVBBsCeZ_8vHulOvspJVFU3GADhyCHyzMiBFVyS3qAiB7Tm_MEXi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
+```
 
-- typ
-    - 토큰의 타입을 지정 (jwt)
-- alg
-    - 해싱 알고리즘을 지정
-    - 주로 HMAC SHA256 또는 RSA를 사용하며 이 알고리즘은 **서명(signature)**에서 사용한다.
+#### JWT
+* 점을 구분자로 해서 헤더, 페이로드, 서명을 합치면 JWT가 완성된다.
+```java
+eyJhbGciOiJFUzI1NiIsImtpZCI6IktleSBJRCJ9.eyJpYXQiOjE1ODYzNjQzMjcsImlzcyI6ImppbmhvLn
+NoaW4ifQ.eyJhbGciOiJFUzI1NiIsImtpZCI6IktleSBJRC9.eyJpYXQiOjE1ODYzNjQzMjcsImlzcyI6Imp
+pbmhvLnNoaW4ifQ.MEQCIBSOVBBsCeZ_8vHulOvspJVFU3GADhyCHyzMiBFVyS3qAiB7Tm_ME
+Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
+```
+* 이렇게 완성된 JWT는 헤더의 alg, kid 속성과 공개 키를 이용해 검증할 수 있다. 
+* 서명 검증이 성공하면 JWT의 모든 내용을 신뢰할 수 있게되고, 페이로드의 값으로 접근 제어나 원하는 처리를 할 수 있게된다.
 
+
+***
 
 * https://jwt.io/#debugger
 * https://meetup.toast.com/posts/239
