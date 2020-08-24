@@ -22,7 +22,6 @@ String의 특징을 알아봤으니 memory에 값을 append하는 StringBuilder�
 `StringBuffer`는 동기화 관련 처리로 인해 StringBuilder에 비해 성능이 좋지 않습니다.
 
 사실 JDK 1.5버전 이전에서는 문자열연산(+, concat)을 할때에는 조합된 문자열을 새로운 메모리에 할당하여 참조함으로 인해서 성능상의 이슈가 있었습니다. 그러나 JDK1.5 버전 이후에는 컴파일 단계에서 String 객체를 사용하더라도 StringBuilder로 컴파일 되도록 변경되었습니다. 그리하여 JDK 1.5 이후 버전에서는 String 클래스를 활용해도 StringBuilder와 성능상으로 차이가 없어졌습니다. 하지만 반복 루프를 사용해서 문자열을 더할 때에는 객체를 계속 추가한다는 사실에는 변함이 없습니다. 그러므로 String 클래스를 쓰는 대신, 스레드와 관련이 있으면 StringBuffer를, 스레드 안전 여부와 상관이 없으면 StringBuilder를 사용하는 것을 권장합니다.
-# SPRING(정인철)
 
 # dispatcherServlet이란?
 ## DispatcherServlet 이란? **FrontController** 역할
@@ -46,7 +45,7 @@ Spring MVC는 DispatcherServlet이 등장함에 따라 web.xml의 역할을 상�
 ![](https://www.notion.so/Spring-Security-Filter-Interceptor-feat-DispatcherServlet-235cab4c22f94f1d9b25a8d890f1e891#cfa7922138054bc4a6cb85194e2ac634)
 
 # JPA Persistence란?
-# Infra/운영(이경희)
+
 
 # jwt란 무엇이며, 구성은 어떻게 되어 있고, oauth와 차이는?
 # 온프로미스 환경과 클라우드 환경의 차이 및 장단점
