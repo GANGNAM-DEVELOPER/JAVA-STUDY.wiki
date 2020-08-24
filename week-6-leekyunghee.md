@@ -138,7 +138,6 @@ Apache는 과거 Java Servlet이 대중적이지 않을 당시에 웹 기반 어
 
 > 대칭키 암호화
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/eefc4376-cccc-4846-b3ac-9f4af0a34f2b/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/eefc4376-cccc-4846-b3ac-9f4af0a34f2b/Untitled.png)
 
 전송자는 정보를 암호화하는 데 사용하고 수신자는 **동일한 방식과 키**를 사용해 복호화 한다
 
