@@ -115,6 +115,8 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * https://meetup.toast.com/posts/239
 * https://bcho.tistory.com/999
 
+![image2](https://backstage.forgerock.com/docs/am/6.5/oauth2-guide/images/oauth2-proof-of-possession.svg)
+
 
 ***
 
