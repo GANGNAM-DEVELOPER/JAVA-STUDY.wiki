@@ -108,7 +108,14 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * 이렇게 완성된 JWT는 헤더의 alg, kid 속성과 공개 키를 이용해 검증할 수 있다. 
 * 서명 검증이 성공하면 JWT의 모든 내용을 신뢰할 수 있게되고, 페이로드의 값으로 접근 제어나 원하는 처리를 할 수 있게된다.
 
+#### JWT를 통한 Client-Server간 인증 과정
+* Client에서 로그인을 하면 Server에서 로그인 확인 후 secret key를 통해 Access token을 발급하여 클라이언트에 JWT를 반환해준다.
+* 그 후 JWT를 클라이언트에서 보관하다 서버에 요청을 할 때 마다 JWT를 같이 Request Header에 전달해주면
+* 서버에서 클라이언트가 준 JWT의 서명을 체크하고 JWT에서 사용자 정보를 확인한 뒤
+* 올바를 경우 클라이언트의 Request에 맞는 Response를 반환하고, 맞지 않을 경우 그에 따른 처리를 한다.
 
+#### JWT 장점
+* 사용자 인증에 필요한 모든 정보는 토큰 자체에 포함하기 때문에 별도의 인증 저장소가 필요없다.
 
 
 
@@ -133,6 +140,30 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 
 
 ![image1](https://backstage.forgerock.com/docs/am/6/oauth2-guide/images/oauth2-flow.svg)
+
+![image2](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile2.uf.tistory.com%2Fimage%2F9945F13F5B6EECC02ADC39)
+
+1. Resource Owner(사용자)가 Client(우리 서버)에게 인증 요청을 합니다.
+
+2. Client는 Authorization Request를 통해 Resource Owner에게 인증할 수단(ex Facebook, Google 로그인 url)을 보냅니다.
+
+3. Resource Owner는 해당 Request를 통해 인증을 진행하고 인증을 완료했다는 신호로 Authorization Grant를 url에 실어 Client에게 보냅니다.
+
+4. Client는 해당 권한증서(Authorization Grant)를 Authorization Server에 보냅니다.
+
+5. Authorization Server는 권한증서를 확인 후, 유저가 맞다면 Client에게 Access Token, Refresh Token, 그리고 유저의 프로필 정보(id 포함) 등을 발급해줍니다. 
+
+6. Client는 해당 Access Token을 DB에 저장하거나 Resource Owner에게 넘깁니다.
+
+7. Resource Owner(사용자)가 Resource Server에 자원이 필요하면, Client는 Access Token을 담아 Resource Server에 요청합니다.
+
+8. Resource Server는 Access Token이 유효한지 확인 후, Client에게 자원을 보냅니다.
+
+9. 만일 Access Token이 만료됐거나 위조되었다면, Client는 Authorization Server에 Refresh Token을 보내 Access Token을 재발급 받습니다. 
+
+10. 그 후 다시 Resource Server에 자원을 요청합니다.
+
+11. 만일 Refresh token도 만료되었을 경우, Resource Owner는 새로운 Authorization Grant를 Client에게 넘겨야합니다. (이는 다시 사용자가 다시 로그인 하라는 말입니다.)
 
 
 [참고]
