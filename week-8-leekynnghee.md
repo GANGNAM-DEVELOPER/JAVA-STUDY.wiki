@@ -128,6 +128,8 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 # OAuth 란 무엇이며 Protocol flow은?
 #### OAuth는 인터넷 사용자들이 비밀번호를 제공하지 않고 다른 웹사이트 상의 자신들의 정보에 대해 웹사이트나 애플리케이션의 접근 권한을 부여할 수 있는 공통적인 수단으로서 사용되는 접근 위임을 위한 개방형 표준이다
 
+> OAuth is an open standard for access delegation commonly used as a way for Internet users to grant websites or applications access to their information on other websites but without giving them the passwords.
+
 #### Open Authorization이 나오게 된 배경 
 
 * OAuth가 사용되기 전에는 인증방식의 표준이 없었기 때문에 기존의 기본인증인 아이디와 비밀번호를 사용하였는데, 이는 보안상 취약한 구조이다.
