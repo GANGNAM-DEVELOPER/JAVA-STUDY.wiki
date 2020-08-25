@@ -184,8 +184,9 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 > http://tools.ietf.org/html/rfc6749
 
 [읽어보기] 
--[x] OAuth2 4가지 방식 상세 내용 
+- [x] OAuth2 4가지 방식 상세 내용 
 > https://okky.kr/article/420615
+
 [실습]
 > https://okky.kr/article/365347
 ***
