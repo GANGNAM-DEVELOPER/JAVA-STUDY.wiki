@@ -17,9 +17,11 @@ class StaticSample {
 
 ## static 멤버가 생성되는 공간
 
-java 7까지는 java heap 내의 permanent 영역에 저장되었다.
+java 7까지는 java heap 내의 permanent 영역에 저장되었다. 하지만 GC의 대상이 되진 않았다.
 
-하지만 java 8부터 os가 직접 관리하는 metaspace에 저장된다.
+하지만 java 8부터 heap의 permanent가 metaspace로 분리 되었고, permanent영역에 저장되었던 static object들은 그대로 heap에 남게 되었다.
+
+그리고 GC의 대상이 되도록 수정되었다.
 
 ## non-static 멤버가 생성되는 공간
 
