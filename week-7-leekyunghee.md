@@ -24,12 +24,23 @@
 
 ### 박싱과 언박싱에 대해 설명
 
-Primitive Type의 값을 Wrapper class로 바꾸는 것을 말한다. 
+* Primitive Type의 값을 Wrapper class로 바꾸는 것을 말한다. 
+* 기본 타입 - 인스턴스를 생성하지 않아도 됨
+> 스레드 별로 접근 가능하다. 
+* 참조 타입 - String, List
+> 인스턴스를 생성해야 함.
+
+* 인스턴스 이므로 힙에 저장되므로 스레드를 동시에 접근이 가능하므로 동기화 이슈가 많은 참조 타입. 
+
 ```java
 int data = 512;
-Integer value = new Integer(data);
+Integer value = new Integer(data);    // @deprecated(since="9")
 ```
+* 오토 박싱과 오토 언박싱 덕분에 기본 타입과 박싱된 기본 타입을 편하게 구분없이 사용할 수 있다.
 
+* 박싱 타입 보다는 기본 타입을 사용하라 
+
+> 3가지 차이점이 있음 
 ***
 
 
