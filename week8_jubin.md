@@ -27,7 +27,6 @@
     x, y -> return x+y; // 안됨
     x, y -> x+y; // 됨
 
-    int max = (x, y) -> (x>=y)? x : y;
 
     ```
 
