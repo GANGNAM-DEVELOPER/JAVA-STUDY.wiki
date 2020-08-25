@@ -1,7 +1,10 @@
 
 ***
 
-# jwt란 무엇이며, 구성은 어떻게 되어 있고, oauth와 차이는?
+# jwt란 무엇이며, 구성은 어떻게 되어 있고, oAuth(open Authorization)와 차이는?
+
+> 모바일 앱으로 변화하면서 브라우저가 없기 때문에 세션, 쿠키 관리를 하지못함 
+
 ## JWT란?
 * JSON 웹 토큰은 페이로드에 몇 가지 클레임을 제기하는 JSON이 포함 된 선택적 서명 및 / 또는 선택적 암호화를 사용하여 데이터를 작성하기위한 인터넷 표준입니다. 
 * 토큰은 개인 비밀 또는 공개 / 개인 키를 사용하여 서명됩니다. 
@@ -118,7 +121,7 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * https://jwt.io/#debugger
 * https://meetup.toast.com/posts/239
 * https://bcho.tistory.com/999
-
+* https://d2.naver.com/helloworld/24942
 
 ***
 
