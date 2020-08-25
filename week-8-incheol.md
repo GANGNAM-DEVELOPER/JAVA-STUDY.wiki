@@ -90,7 +90,8 @@
 
             ### Q4. filter와 interceptor, aop의 수행 시점을 dispatcherServlet를 기준으로 설명하시오
 
-            ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6e8deca9-6386-448a-be58-2ac2039c19fb/img1.daumcdn.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6e8deca9-6386-448a-be58-2ac2039c19fb/img1.daumcdn.png)
+            ![11](https://user-images.githubusercontent.com/2491418/91152427-e74c3d80-e6f9-11ea-9a0b-6718ef862aa0.png)
+
 
             - filter : dispatcherServlet 이전과 이후에 동작
             - interceptor : dispatcherServlet과 컨트롤러 사이에 동작
