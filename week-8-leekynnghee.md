@@ -109,6 +109,9 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * 서명 검증이 성공하면 JWT의 모든 내용을 신뢰할 수 있게되고, 페이로드의 값으로 접근 제어나 원하는 처리를 할 수 있게된다.
 
 
+
+
+
 ***
 
 * https://jwt.io/#debugger
@@ -129,10 +132,8 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * OAuth를 이용하면 이 인증을 공유하는 애플리케이션끼리는 별도의 인증이 필요없다. 따라서 여러 애플리케이션을 통합하여 사용하는 것이 가능하게 된다.
 
 
-
 ![image1](https://backstage.forgerock.com/docs/am/6/oauth2-guide/images/oauth2-flow.svg)
 
-![image2](https://backstage.forgerock.com/docs/am/6.5/oauth2-guide/images/oauth2-proof-of-possession.svg)
 
 [참고]
 > http://tools.ietf.org/html/rfc6749
