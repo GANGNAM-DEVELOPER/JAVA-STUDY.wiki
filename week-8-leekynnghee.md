@@ -165,9 +165,26 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 
 11. 만일 Refresh token도 만료되었을 경우, Resource Owner는 새로운 Authorization Grant를 Client에게 넘겨야합니다. (이는 다시 사용자가 다시 로그인 하라는 말입니다.)
 
+#### OAuth2 승인 방식의 종류
+1. Authorization Code Grant Type : 권한 부여 코드 승인 타입
+* 클라이언트가 다른 사용자 대신 특정 리소스에 접근을 요청할 때 사용됩니다. 
+* 리스소 접근을 위한 사용자 명과 비밀번호, 권한 서버에 요청해서 받은 권한 코드를 함께 활용하여 리소스에 대한 엑세스 토큰을 받는 방식입니다.
+
+2. Implicit Grant Type : 암시적 승인
+* 권한 부여 코드 승인 타입과 다르게 권한 코드 교환 단계 없이 엑세스 토큰을 즉시 반환받아 이를 인증에 이용하는 방식입니다.
+* Resource Owner Password Credentials Grant Type : 리소스 소유자 암호 자격 증명 타입
+* 클라이언트가 암호를 사용하여 엑세스 토큰에 대한 사용자의 자격 증명을 교환하는 때입니다.
+* Client Credentials Grant Type : 클라이언트 자격 증명 타입
+* 클라이언트가 컨텍스트 외부에서 액세스 토큰을 얻어 특정 리소스에 접근을 요청할 때 사용하는 방식입니다.
+
 
 [참고]
 > http://tools.ietf.org/html/rfc6749
+
+ OAuth2 4가지 방식 [읽어보기] 
+> https://okky.kr/article/420615
+[실습]
+> https://okky.kr/article/365347
 ***
 
 
