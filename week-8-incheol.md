@@ -44,6 +44,7 @@
         Front Controller는 주로 서블릿 컨테이너의 제일 앞에서 서버로 들어오는 클라이언트의 모든 요청을 받아서 처리해주는 컨트롤러인데, MVC 구조에서 함께 사용되는 패턴이다. 이전에는 서블릿을 컨트롤러 당 하나씩 두고 있어서 컨트롤러가 추가될 때마다 서블릿 설정도 추가해주어야 했다. 그러나 dispatcher servlet을 두면서 컨트롤러 추가시 별도의 servlet 설정을 할 필요가 없었다. 그리고 dispatcher servlet을 통해서 Tracking이나 Security를 적용할 때 편하게 구현이 가능하고, URL 구성이 간편해졌다. 
 
         ## Dispatcher Servlet 동작 순서
+        ![22](https://user-images.githubusercontent.com/2491418/91345365-3c7f7080-e81a-11ea-9dec-2fb8c52b9f95.png)
 
         1. 클라이언트가 해당 어플리케이션에 접근하면 DispatcherServlet이 가로챈다.
 
@@ -90,7 +91,8 @@
 
             ### Q4. filter와 interceptor, aop의 수행 시점을 dispatcherServlet를 기준으로 설명하시오
 
-            ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6e8deca9-6386-448a-be58-2ac2039c19fb/img1.daumcdn.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6e8deca9-6386-448a-be58-2ac2039c19fb/img1.daumcdn.png)
+            ![11](https://user-images.githubusercontent.com/2491418/91345263-0c37d200-e81a-11ea-9175-45386dbdae26.png)
+
 
             - filter : dispatcherServlet 이전과 이후에 동작
             - interceptor : dispatcherServlet과 컨트롤러 사이에 동작
