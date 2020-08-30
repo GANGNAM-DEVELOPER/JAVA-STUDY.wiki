@@ -50,3 +50,29 @@ HTTP 프로토콜 기반의 로드밸런서나, SSL은 물론이고 HTTP가 가�
 ```
 동사(Method) + 명사(URI) 로 이루어져있어 어떤 메서드에 무슨 행위를 하는지, 문서를 보지 않고도 파악할 수 있다.
 ```
+
+## REST API의 설계1 - 기본설계
+
+- URI는 자원을 표현해야 한다.(리소스명은 동사보다는 명사를 사용)
+
+- 그리고 슬래시 구분자(/)는 계층 관계를 나타내는데 사용한다.
+```
+ex1) http://restapi.example.com/houses/apartments 
+
+ex2) http://restapi.example.com/animals/mammals/whales
+```
+- 분명한 URI를 만들어 통신을 해야 하기 때문에 혼동을 주지 않도록 URI 경로의 마지막에는 슬래시(/)를 사용하지 않는다.
+
+- URI에 포함되는 모든 글자는 리소스의 유일한 식별자로 사용되어야 한다.
+
+- URI 경로에 대문자 사용은 피하도록 해야 한다. (대소문자에 따라 다른 리소스로 인식하게 되기 때문)
+
+- URI를 쉽게 읽고 해석하기 위해 불가피하게 긴 URI경로를 사용하게 된다면, 하이픈을 사용해 가독성을 높일 수 있다. 
+
+(_은 URI에 사용하지 않는다.)
+
+- 메시지 바디 내용의 포맷을 나타내기 위한 파일 확장자를 URI 안에 포함시키지 않는다. 대신 Accept header를 사용한다.
+```
+ex) GET /members/soccer/345/photo HTTP/1.1 Host: restapi.example.com Accept: image/jpg
+```
+- 자원에 대한 행위는 HTTP Method(GET, POST, PUT, DELETE 등)으로 표현
