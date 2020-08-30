@@ -61,13 +61,13 @@ ex1) http://restapi.example.com/houses/apartments
 
 ex2) http://restapi.example.com/animals/mammals/whales
 ```
-- 분명한 URI를 만들어 통신을 해야 하기 때문에 혼동을 주지 않도록 URI 경로의 마지막에는 슬래시(/)를 사용하지 않는다.
+- 분명한 URI를 만들어 통신을 해야 하기 때문에 혼동을 주지 않도록 URI의 마지막에는 슬래시(/)를 사용하지 않는다.
 
 - URI에 포함되는 모든 글자는 리소스의 유일한 식별자로 사용되어야 한다.
 
-- URI 경로에 대문자 사용은 피하도록 해야 한다. (대소문자에 따라 다른 리소스로 인식하게 되기 때문)
+- URI에 대문자 사용은 피하도록 해야 한다. (대소문자에 따라 다른 리소스로 인식하게 되기 때문)
 
-- URI를 쉽게 읽고 해석하기 위해 불가피하게 긴 URI경로를 사용하게 된다면, 하이픈을 사용해 가독성을 높일 수 있다. 
+- URI를 쉽게 읽고 해석하기 위해 불가피하게 긴 URI를 사용하게 된다면, 하이픈을 사용해 가독성을 높일 수 있다. 
 
 (_은 URI에 사용하지 않는다.)
 
@@ -76,3 +76,48 @@ ex2) http://restapi.example.com/animals/mammals/whales
 ex) GET /members/soccer/345/photo HTTP/1.1 Host: restapi.example.com Accept: image/jpg
 ```
 - 자원에 대한 행위는 HTTP Method(GET, POST, PUT, DELETE 등)으로 표현
+
+## REST API의 설계2 - 리소스 간의 관계 표현
+- REST 리소스 간에는 연관 관계가 있을 수 있고, 이런 경우 다음과 같이 표현한다.
+```
+/리소스명/리소스ID/관계가 있는 다른 리소스명
+
+ex) GET : /users/{userid}/devices (일반적으로 소유 ‘has’의 관계를 표현할 때)
+```
+- 관계명이 복잡하다면 이를 서브 리소스에 명시적으로 표현한다.
+```
+ex) GET : /users/{userid}/likes/devices (사용자가 좋아하는 디바이스 목록)
+```
+
+## REST API의 설계3 - 자원을 표현하는 Colllection과 Document
+Collection과 Document에 대해 이해하면 URI 설계가 수월해진다.
+
+Collection과 Document는 URI에 표현되는 리소스를 의미한다.
+
+- Collection -> 문서들의 집합, 객체들의 집합
+
+- Document -> Collection 중 하나의 특정 객체
+```
+http:// restapi.example.com/sports/soccer
+
+    Collection : sports
+
+    Document : soccer
+```
+```
+http:// restapi.example.com/sports/soccer/players/13
+    
+    Collection : sports, players
+
+    Document : soccer, 13번 player
+```
+이 두개의 예로 보면 알 수 있듯, Collection은 복수로 사용하고 있다.
+
+좀 더 직관적인 REST API를 위해서, 리소스가 단수인지, 복수인지 정확히 표현하는 것이 좋다.
+
+## REST API의 설계의 잘못된 예
+|x|o|
+|------|---|
+|GET /members/delete/1|DELETE /members/1|
+|GET /members/show/1|GET /members/1|
+|GET /members/insert/2|POST /members/2|
