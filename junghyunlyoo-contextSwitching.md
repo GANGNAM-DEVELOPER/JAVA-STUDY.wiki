@@ -47,3 +47,21 @@ cpu는 프로세스를 실행시킬 때 레지스터라고 하는 cpu 내부 공
 그리고 새로운 프로세스의 데이터를 PCB로부터 읽고 cpu 레지스터로 옮긴다. (PCB엔 프로세스마다 사용할 수 있는 공간이 나뉘어져 있다.)
 
 그런데 PCB에서 데이터를 읽고 저장할 땐 CPU가 아무런 일도 하지 못한다. 이 때문에 Context Switching이 잦으면 오버헤드가 많이 발생할 수 있다.
+
+
+
+
+
+https://philip1994.tistory.com/45
+
+https://hoony-gunputer.tistory.com/entry/Thread-Context-Switching-vs-Process-Context-Switching
+
+https://hoony-gunputer.tistory.com/entry/Thread-process
+
+https://www.crocus.co.kr/1364
+
+https://agh2o.tistory.com/12
+
+https://jhnyang.tistory.com/7
+
+https://velog.io/@adam2/2020-01-08-2301-%EC%9E%91%EC%84%B1%EB%90%A8-huk55f3cic
