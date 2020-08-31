@@ -344,6 +344,161 @@ void anonymousClassClosure() throws InterruptedException {
 
 
 # 스프링5의 특징에 대해 설명해보시오
+
+- Spring Framework 5.0은 2013 년 12 월 버전 4가 출시 된 이후 Spring Framework의 첫 번째 주요 릴리스입니다. Spring Framework 프로젝트 책임자 인  Juergen Hoeller 는 2016 년 7 월 28 일에 첫 번째 Spring Framework 5.0 마일스톤 (5.0 M1)을 발표했습니다 .
+
+- 이제 거의 1 년 후, 릴리스 후보 3 (RC3)이 2017 년 7 월 18 일에 릴리스 될 예정입니다. 이것은 Spring Framework의 첫 번째 GA (일반 가용성) 릴리스 에 대한 로드맵 의 최종 릴리스가 될 것으로 예상됩니다. 
+
+- 높은 수준에서 Spring Framework 5.0의 기능은 다음과 같이 분류 할 수 있습니다.
+
+
+***
+
+- JDK 기준 업데이트.
+- 핵심 프레임 워크 개정.
+- 핵심 컨테이너 업데이트.
+- Kotlin을 사용한 함수형 프로그래밍.
+- 반응형 프로그래밍 모델.
+- 테스트 개선.
+- 라이브러리 지원.
+- 지원 중단.
+
+
+### Spring Framework 5.0 용 JDK 기준 업데이트
+- 전체 Spring Framework 5.0 코드베이스는 Java 8에서 실행됩니다. 따라서 Java 8은 Spring Framework 5.0에서 작동하기위한 최소 요구 사항입니다.
+- 이것은 실제로 프레임 워크에서 매우 중요합니다. 개발자로서 우리는 최신 Java 릴리스에있는 모든 새로운 기능을 즐길 수 있었습니다. 프레임 워크 자체는 더 이상 사용되지 않는 Java 릴리스를 지원하는 데 많은 짐을 싣고있었습니다.
+
+- 원래 Spring Framework 5.0은 Java 9에서 릴리스 될 예정이었습니다. 그러나 Java 9 릴리스가 18 개월 늦게 실행되면서 Spring 팀 은 Spring Framework 5.0 릴리스를 Java 9에서 분리하기로 결정했습니다. 그러나 Java 9가 출시되면 ( 2017 년 9 월 예정 ) Spring Framework 5.0이 준비됩니다.
+
+### 핵심 프레임 워크 개정
+- 핵심 Spring Framework 5.0은 Java 8에 도입 된 새로운 기능을 활용하도록 수정되었습니다. 핵심 기능은 다음과 같습니다.
+
+- Java 8 리플렉션 향상을 기반으로 Spring Framework 5.0의 메서드 매개 변수에 효율적으로 액세스 할 수 있습니다.
+- Core Spring 인터페이스는 이제 Java 8 기본 메소드에 빌드 된 선택적 선언을 제공합니다.
+- @Nullable 및 @NotNull 주석 명시 적으로 널 (NULL) 인수와 반환 값을 표시합니다. 이렇게하면 런타임에 NullPointerException을 발생시키는 대신 컴파일 타임에 null 값을 처리 할 수 ​​있습니다.
+- 로깅 측면에서 Spring Framework 5.0은 표준 Commons Logging 대신 spring-jcl이라는 Commons Logging 브리지 모듈과 함께 기본 제공됩니다. 또한이 새 버전은 추- 가 브리지없이 Log4j 2.x, SLF4J, JUL (java.util.logging)을 자동으로 감지합니다.
+
+- 방어 프로그래밍은 또한 getFile 메소드에 대한 isFile 표시기를 제공하는 Resource 추상화로 추진력을 얻습니다.
+
+### 핵심 컨테이너 업데이트
+- Spring Framework 5.0은 이제 클래스 경로 스캔의 대안으로 **후보 컴포넌트 인덱스**를 지원합니다. 
+이 지원은 클래스 경로 스캐너에서 `후보 구성 요소 식별 단계`를 바로 가기 위해 추가되었습니다.
+- 애플리케이션 빌드 태스크는 현재 프로젝트에 대한 자체 `META-INF / spring.components` 파일을 정의 할 수 있습니다. 컴파일 시간에 소스 모델이 검사되고 JPA 엔티티와 Spring 컴포넌트가 플래그됩니다.
+
+- 클래스 경로를 스캔하지 않고 **색인에서 항목을 읽는 것**은 클래스가 200 개 미만인 소규모 프로젝트의 경우 큰 차이가 없습니다. 그러나 대규모 프로젝트에는 상당한 영향을 미칩니다. 구성 요소 인덱스를로드하는 것은 저렴합니다. 따라서 인덱스를 사용한 시작 시간은 클래스 수가 증가함에 따라 일정하게 유지됩니다. 
+
+- 이것이 우리 개발자에게 의미하는 바는 **대규모 Spring 프로젝트에서 애플리케이션의 시작 시간이 크게 단축**된다는 것입니다. 20 초 또는 30 초는 그리 많지 않은 것 같지만 하루에 수십 또는 수백 번 그 시간을 기다리면 더해집니다. **구성 요소 인덱스**를 사용하면 일일 생산성에 도움이됩니다.
+
+- Spring의 Jira 에서 컴포넌트 인덱스 기능에 대한 자세한 정보를 찾을 수 있습니다  .
+
+- 이제 `@Nullable` 주석을 선택적 주입 지점에 대한 표시기로 사용할 수도 있습니다. `@Nullable`을 사용하면 소비자에게 값이 null이되도록 준비해야하는 의무가 부과됩니다. 이렇게하면 런타임에 `NullPointerException`을 발생시키는 대신 **컴파일 타임**에 null 값을 처리 할 수 ​​있습니다.
+
+
+### 릴리스 노트의 다른 새롭고 향상된 기능은 다음과 같습니다.
+
+- 기능적인 프로그래밍 스타일의 구현 GenericApplicationContext 및  AnnotationConfigApplicationContext.
+- 인터페이스 메서드에서 트랜잭션, 캐싱 및 비동기 주석을 일관되게 감지합니다.
+- XML 구성 네임 스페이스는 버전없는 스키마로 간소화되었습니다.
+
+
+### Kotlin을 사용한 함수형 프로그래밍
+- Spring Framework 5.0은 JetBrains Kotlin 언어를 지원 합니다. Kotlin은 함수형 프로그래밍 스타일을 지원하는 객체 지향 언어입니다. Kotlin은 JVM 위에서 실행되지만 이에 국한되지는 않습니다.
+
+- Kotlin 지원을 통해 개발자는 기능적인 Spring 프로그래밍, 특히 기능적인 웹 엔드 포인트 및 빈 등록에 뛰어들 수 있습니다.
+
+- Spring Framework 5.0에서는 다음과 같이 웹 기능 API를위한 깔끔하고 관용적 인 Kotlin 코드를 작성할 수 있습니다.
+
+```
+{
+( "/ movie"  및  수락 ( TEXT_HTML )). nest {
+GET ( "/" , movieHandler :: findAllView )
+GET ( "/ {card}" , movieHandler :: findOneView )
+}
+( "/ api / movie"  및  수락 ( APPLICATION_JSON )). nest {
+GET ( "/" , movieApiHandler :: findAll )
+GET ( "/ {id}" , movieApiHandler :: findOne )
+}
+}
+```
+빈 등록의 경우 XML 또는 `@Configuration` 및 대신 `@BeanKotlin`을 사용하여 다음과 같이 Spring Bean을 등록 할 수 있습니다.
+
+```
+val  context  =  GenericApplicationContext {
+registerBean ()
+registerBean { Cinema ( it . getBean ())}
+}
+```
+
+## 반응 형 프로그래밍 모델
+- 이번 Spring 릴리스의 흥미로운 기능은 새로운 반응 스택 웹 프레임 워크입니다. 완전 반응적이고 비 차단적인이 스택은 적은 수의 스레드로 확장 할 수있는 이벤트 루프 스타일 처리에 적합합니다.
+
+- Reactive Streams 는 Netflix, Pivotal, Typesafe, Red Hat, Oracle, Twitter 및 Spray.io의 엔지니어가 개발 한 API 사양입니다. 이것은 JPA가 API이고 Hibernate가 구현 인 Hibernate 용 JPA처럼 구현할 반응 형 프로그래밍 구현을위한 공통 API를 제공합니다.
+
+- Reactive Streams API는 공식적으로 Java 9의 일부입니다. Java 8에서는 Reactive Streams API 사양에 대한 종속성을 포함해야합니다.
+
+- Spring Framework 5.0의 스트리밍 지원 은 Reactive Streams API 사양을 구현하는 Project Reactor를 기반으로 합니다.
+
+- Spring Framework 5.0에는 반응 형 HTTP 및 WebSocket 클라이언트를 지원하는 새로운 spring-webflux 모듈이 있습니다. Spring Framework 5.0은 REST, HTML 및 WebSocket 스타일 상호 작용을 포함하는 서버에서 실행되는 반응 형 웹 애플리케이션에 대한 지원도 제공합니다.
+
+- spring-webflux의 서버 측에는 두 가지 프로그래밍 모델이 있습니다.
+  - @Controller Spring MVC의 주석 기반 및 기타 주석.
+  - Java 8 람다를 사용한 기능적 스타일 라우팅 및 처리.
+
+Spring 5.0에서 REST 엔드 포인트의 WebClient 구현은 다음과 같습니다.
+
+```
+WebClient  webClient  =  WebClient . 생성 ();
+모노  사람  =  webClient . get ()
+. uri ( "http : // localhost : 8080 / movie / 42" )
+. 수락 ( MediaType . APPLICATION_JSON )
+. 교환 ()
+. 그런 다음 ( 응답  ->  응답 . bodyToMono ( Movie . class ));
+```
+새로운 WebFlux 모듈은 우리에게 몇 가지 흥미로운 새로운 기능을 제공하지만, 전통적인 Spring MVC는 여전히 Spring Framework 5.0에서 완벽하게 지원됩니다.
+
+### 테스트 개선
+- Spring Framework 5.0은 JUnit 5 에서 테스트 및 확장을 작성하기 위해 JUnit 5 Jupiter 를 완벽하게 지원합니다 . 프로그래밍 및 확장 모델을 제공하는 것 외에도 Jupiter 하위 프로젝트는 Spring에서 Jupiter 기반 테스트를 실행하기위한 테스트 엔진을 제공합니다.
+
+- 또한 Spring Framework 5는 Spring TestContext Framework에서 병렬 테스트 실행을 지원합니다.
+
+- 반응 형 프로그래밍 모델의 경우 spring-test는 이제 Spring WebFlux에 대한 테스트 지원을 통합하기위한 WebTestClient를 포함합니다. MockMvc와 유사한 새로운 WebTestClient에는 실행중인 서버가 필요하지 않습니다. 모의 요청 및 응답을 사용하여 WebTestClient는 WebFlux 서버 인프라에 직접 바인딩 할 수 있습니다.
+
+- 물론 Spring Framework 5.0은 여전히 ​​우리의 오랜 친구 인 JUnit 4도 지원합니다! 글을 쓰는 시점에서 JUnit 5는 곧 출시 될 예정입니다. JUnit 4에 대한 지원은 향후 한동안 Spring Framework에서 지원 될 것입니다.
+
+### 라이브러리 지원
+Spring Framework 5.0은 이제 다음과 같은 업그레이드 된 라이브러리 버전을 지원합니다.
+
+- Jackson 2.6 이상
+- EhCache 2.10+ / 3.0 GA
+- 최대 절전 모드 5.0 이상
+- JDBC 4.0 이상
+- XmlUnit 2.x 이상
+- OkHttp 3.x 이상
+- Netty 4.1 이상
+
+
+### 중단 된 지원
+API 수준에서 Spring Framework 5.0은 다음 패키지에 대한 지원을 중단했습니다.
+
+- beans.factory.access 
+- jdbc.support.nativejdbc 
+- mock.staticmock spring-aspects 모듈의.
+- web.view.tiles2M. 이제 Tiles 3이 최소 요구 사항입니다.
+- orm.hibernate3 및   orm.hibernate4. 이제 Hibernate 5가 지원되는 프레임 워크입니다.
+- Spring Framework 5.0은 다음 라이브러리에 대한 지원도 중단했습니다.
+
+- 포틀릿.
+- 속도.
+- JasperReports.
+- XMLBeans.
+- JDO.
+- 구아바.
+이전 패키지를 사용하는 경우 Spring Framework 4.3.x를 유지하는 것이 좋습니다.
+
+### 요약
+Spring Framework 5.0의 하이라이트는 분명 리 액티브 프로그래밍이며 이는 중요한 패러다임 전환입니다. Spring Framework 5.0을 리 액티브 프로그램의 초석 릴리스로 볼 수 있습니다. 나머지 2017 년과 그 이후에는 하위 프로젝트가 반응 기능을 구현하는 것을 볼 수 있습니다. SpringData, Spring Security, Spring Integration 등의 향후 릴리스에 추가 된 반응 형 프로그래밍 기능을 볼 수 있습니다.
+
+
 # db lock 종류에 대해 설명하시오
 
 # rest, restful api에 대해서 설명해보시오.
