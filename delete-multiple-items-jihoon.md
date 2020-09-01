@@ -40,6 +40,9 @@
   HTTP PATCH /board/drop?id=1,2,3,4,5,10
   ```
 
+<br>
+
+
 - TRACE 보안 이슈
 TRACE 메서드가 문제가 되는 이유 "XST(Cross-Site Tracing)" 때문이다.
 공격자가 클라이언트가 TRACE 요청을 하도록 하여, 그 response를 통해 Basic 인증의 패스워드를 획득하는데 사용되는 공격이다.
