@@ -430,6 +430,9 @@ registerBean { Cinema ( it . getBean ())}
 ```
 
 ## 반응 형 프로그래밍 모델
+
+![](https://blog.kakaocdn.net/dn/bizkcj/btqwFAP9IfT/PrvFnmR7XJf2oKKkc56mlK/img.png)
+![](https://dpzbhybb2pdcj.cloudfront.net/walls7/Figures/11fig01_alt.jpg)
 - 이번 Spring 릴리스의 흥미로운 기능은 새로운 반응 스택 웹 프레임 워크입니다. 완전 반응적이고 비 차단적인이 스택은 적은 수의 스레드로 확장 할 수있는 이벤트 루프 스타일 처리에 적합합니다.
 
 - Reactive Streams 는 Netflix, Pivotal, Typesafe, Red Hat, Oracle, Twitter 및 Spray.io의 엔지니어가 개발 한 API 사양입니다. 이것은 JPA가 API이고 Hibernate가 구현 인 Hibernate 용 JPA처럼 구현할 반응 형 프로그래밍 구현을위한 공통 API를 제공합니다.
