@@ -476,7 +476,14 @@ WebClient  webClient  =  WebClient . 생성 ();
 ### 테스트 개선
 - Spring Framework 5.0은 JUnit 5 에서 테스트 및 확장을 작성하기 위해 JUnit 5 Jupiter 를 완벽하게 지원합니다 . 프로그래밍 및 확장 모델을 제공하는 것 외에도 Jupiter 하위 프로젝트는 Spring에서 Jupiter 기반 테스트를 실행하기위한 테스트 엔진을 제공합니다.
 
+![](https://t1.daumcdn.net/cfile/tistory/9945A13359DC5D7528)
+
 JUnit 5 개선사항 참고 : https://javacan.tistory.com/entry/JUnit-5-Intro
+
+- JUnit 4가 단일 jar였던 것에 비해, JUnit 5는 크게 JUnit Platform, JUnit Jupiter, JUnit Vintage 모듈로 구성되어 있다.
+- 테스트 작성자를 위한 API 모듈과 테스트 실행을 위한 API가 분리되어 있다.
+  - 예를 들어, JUnit Jupiter는 테스트 코드 작성에 필요한 junit-jupiter-api 모듈과 테스트 실행을 위한 junit-jupiter-engine 모듈로 분리되어 있다.
+- 자바 8 또는 그 이상 버전을 요구한다.
 
 - 또한 Spring Framework 5는 Spring TestContext Framework에서 병렬 테스트 실행을 지원합니다.
 
