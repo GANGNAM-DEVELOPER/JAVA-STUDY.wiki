@@ -459,6 +459,8 @@ WebClient  webClient  =  WebClient . 생성 ();
 ### 테스트 개선
 - Spring Framework 5.0은 JUnit 5 에서 테스트 및 확장을 작성하기 위해 JUnit 5 Jupiter 를 완벽하게 지원합니다 . 프로그래밍 및 확장 모델을 제공하는 것 외에도 Jupiter 하위 프로젝트는 Spring에서 Jupiter 기반 테스트를 실행하기위한 테스트 엔진을 제공합니다.
 
+JUnit 5 개선사항 참고 : https://javacan.tistory.com/entry/JUnit-5-Intro
+
 - 또한 Spring Framework 5는 Spring TestContext Framework에서 병렬 테스트 실행을 지원합니다.
 
 - 반응 형 프로그래밍 모델의 경우 spring-test는 이제 Spring WebFlux에 대한 테스트 지원을 통합하기위한 WebTestClient를 포함합니다. MockMvc와 유사한 새로운 WebTestClient에는 실행중인 서버가 필요하지 않습니다. 모의 요청 및 응답을 사용하여 WebTestClient는 WebFlux 서버 인프라에 직접 바인딩 할 수 있습니다.
