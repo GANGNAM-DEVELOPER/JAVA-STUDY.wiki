@@ -391,6 +391,20 @@ void anonymousClassClosure() throws InterruptedException {
 
 - Spring의 Jira 에서 컴포넌트 인덱스 기능에 대한 자세한 정보를 찾을 수 있습니다  .
 
+
+```
+@GetMapping("/")
+public String hello(@RequestParam @Nullable String name) {
+  return "hello " + name + "!";
+}
+```
+```
+@Bean
+ApplicationRunner applicationRunner(@Nullable PersonService personService) {
+  return args -> {
+  };
+}
+```
 - 이제 `@Nullable` 주석을 선택적 주입 지점에 대한 표시기로 사용할 수도 있습니다. `@Nullable`을 사용하면 소비자에게 값이 null이되도록 준비해야하는 의무가 부과됩니다. 이렇게하면 런타임에 `NullPointerException`을 발생시키는 대신 **컴파일 타임**에 null 값을 처리 할 수 ​​있습니다.
 
 
