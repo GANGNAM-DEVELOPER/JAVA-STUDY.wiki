@@ -137,6 +137,12 @@ Xi2kLusOBpanIrcs2NVq24uuVDgH71M_fIQGg
 * https://bcho.tistory.com/999
 * https://d2.naver.com/helloworld/24942
 
+*** 
+OAuth2 를 왜 사용하나?
+1. 구글이나 페이스북 국내에서는 네이버나 카카오 등 로그인하기 기능을 이용하면 구현의 난이도를 낮추 수 있고 사용자 인증을 간소화할 수 있다. 
+2. 또한 대형 보안 사고의 위험을 전문 인력을 갖추고 있는 거대 기업들에게 넘길 수 있다. 
+3. 무엇보다 이들 기업의 API를 다루기 위해서는 인증이 필요한데 오늘날 대부분의 기업들이 OAuth를 인증으로 채택하고 있다.          
+
 ***
 
 # OAuth 란 무엇이며 Protocol flow은?
