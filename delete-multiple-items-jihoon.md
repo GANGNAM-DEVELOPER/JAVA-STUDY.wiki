@@ -39,3 +39,9 @@
   ```
   HTTP PATCH /board/drop?id=1,2,3,4,5,10
   ```
+
+- TRACE 보안 이슈
+TRACE 메서드가 문제가 되는 이유 "XST(Cross-Site Tracing)" 때문이다.
+공격자가 클라이언트가 TRACE 요청을 하도록 하여, 그 response를 통해 Basic 인증의 패스워드를 획득하는데 사용되는 공격이다.
+이런 이유로 Trace 메소드를 무효로 할 것을 권장하고 있다(위험이 존재하기 때문에 무조건 설정한다).
+tomcat 등의 container나 nginx 등의 web server는 기본적으로 TRACE 메서드는 not allowed 되어 있다. 405(허용되지 않는 방법)를 내려준다
