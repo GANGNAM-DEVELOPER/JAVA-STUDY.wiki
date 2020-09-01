@@ -6,9 +6,9 @@
 - 기존의 익명 클래스방식
 ```java
 new Thread(new Runnable() { 
-	public void run() {
-		System.out.println("Annoymous Thread");
-	}
+    public void run() {
+        System.out.println("Annoymous Thread");
+    }
 }).start();
 ```
 
@@ -38,7 +38,7 @@ package java.lang;
 // 인터페이스 위에 @FunctionalInterface 어노테이션을 통해 함수형 인터페이스임을 선언
 @FunctionalInterface
 public interface Runnable {
-	public abstract void run();
+    public abstract void run();
 }
 ```
 
@@ -46,14 +46,14 @@ public interface Runnable {
 // Test.java
 
 public class Test {
-	private static Runnable lambdaTest(Runnable runnable) {
-		runnable.run();
-		return ()->System.out.println("return lambda");
-	}
+    private static Runnable lambdaTest(Runnable runnable) {
+        runnable.run();
+        return ()->System.out.println("return lambda");
+    }
 
-	public static void main(String argsp[]) {
-		lambdaTest(()->System.out.println("input lambda")).run();
-	}
+    public static void main(String argsp[]) {
+        lambdaTest(()->System.out.println("input lambda")).run();
+    }
 }
 /* 
 결과)
