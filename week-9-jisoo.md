@@ -601,7 +601,7 @@ Tabel level: 테이블과 인덱스에 모두 잠금을 설정합니다. Select 
 
 
 # rest, restful api에 대해서 설명해보시오.
-[.css-k31kfd-skeletonStyles-Skeleton{background-color:#eee;background-image:linear-gradient( 90deg,#eee,#f5f5f5,#eee );background-size:200px 100%;background-repeat:no-repeat;border-radius:4px;display:inline-block;line-height:1;width:100%;-webkit-animation:animation-16jpnkj 1.2s ease-in-out infinite;animation:animation-16jpnkj 1.2s ease-in-out infinite;}@-webkit-keyframes animation-16jpnkj{0%{background-position:-200px 0;}100%{background-position:calc(200px + 100%) 0;}}@keyframes animation-16jpnkj{0%{background-position:-200px 0;}100%{background-position:calc(200px + 100%) 0;}}‌.css-k31kfd-skeletonStyles-Skeleton{background-color:#eee;background-image:linear-gradient( 90deg,#eee,#f5f5f5,#eee );background-size:200px 100%;background-repeat:no-repeat;border-radius:4px;display:inline-block;line-height:1;width:100%;-webkit-animation:animation-16jpnkj 1.2s ease-in-out infinite;animation:animation-16jpnkj 1.2s ease-in-out infinite;}@-webkit-keyframes animation-16jpnkj{0%{background-position:-200px 0;}100%{background-position:calc(200px + 100%) 0;}}@keyframes animation-16jpnkj{0%{background-position:-200px 0;}100%{background-position:calc(200px + 100%) 0;}}‌](https://hackernoon.com/restful-api-designing-guidelines-the-best-practices-60e1d954e7c9)
+[출처](https://hackernoon.com/restful-api-designing-guidelines-the-best-practices-60e1d954e7c9)
 
 ## REST의 개념
 
