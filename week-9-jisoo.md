@@ -483,12 +483,22 @@ Spring 5.0에서 REST 엔드 포인트의 `WebClient` 구현은 다음과 같습
 
 
 ```
-WebClient  webClient  =  WebClient . 생성 ();
-모노  사람  =  webClient . get ()
-. uri ( "http : // localhost : 8080 / movie / 42" )
-. 수락 ( MediaType . APPLICATION_JSON )
-. 교환 ()
-. 그런 다음 ( 응답  ->  응답 . bodyToMono ( Movie . class ));
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class SomeService implements SomeInterface {
+
+    private final WebClient webClient;
+    public Mono<SomeData> getSomething() {
+  
+    return webClient.mutate()
+                    .build()
+                    .get()
+                    .uri("/resource")
+                    .retrieve()
+                    .bodyToMono(SomeData.class);
+    }
+}
 ```
 새로운 WebFlux 모듈은 우리에게 몇 가지 흥미로운 새로운 기능을 제공하지만, 전통적인 Spring MVC는 여전히 Spring Framework 5.0에서 완벽하게 지원됩니다.
 
