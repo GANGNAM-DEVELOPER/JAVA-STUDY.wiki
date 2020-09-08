@@ -224,6 +224,54 @@ Optional을 끝낸다는 것이기 때문에, 뭔가 리턴하는 작업이 있�
 ## etc
 - ofNullable이 있는데, of가 존재하는 이유
   - of를 쓴다는 것은 값이 null이 아니라는 것을 확신한다는 것이다. 이러한 상황에서 ofNullable를 사용하여 null임에도 에러 없이 조용히 잘못된 상태로 돌아가게 되는 것이다.
+- map과 flatmap 차이
+```java
+public class Person {
+
+    private Optional<Car> optionalCar;
+
+    public Optional<Car> getOptionalCar() {
+        return optionalCar;
+    }
+}
+
+public class Car {
+
+    private Optional<Insurance> optionalInsurance;
+
+    public Optional<Insurance> getOptionalInsurance() {
+        return optionalInsurance;
+    }
+}
+
+public class Insurance {
+
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+}
+
+public class Test {
+
+    // map cannot deal with nested Optionals
+    public Optional<String> getCarInsuranceName(Person person) {
+        return person.getOptionalCar()
+                .map(Car::getOptionalInsurance) // ① leads to a Optional<Optional<Insurance>
+                .map(Insurance::getName);       // ②
+    }
+
+}
+```
+```java
+public Optional<String> getCarInsuranceName(Person person) {
+    return person.getOptionalCar()
+                 .flatMap(Car::getOptionalInsurance)
+                 .map(Insurance::getName);
+}
+```
  
 
 ## 참고
