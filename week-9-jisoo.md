@@ -476,10 +476,17 @@ registerBean { Cinema ( it . getBean ())}
   - @Controller Spring MVC의 주석 기반 및 기타 주석.
   - Java 8 람다를 사용한 기능적 스타일 라우팅 및 처리.
 
-Spring 5.0에서 REST 엔드 포인트의 `WebClient` 구현은 다음과 같습니다.
-- (Non-Blocking I/O 기반의 Asynchronous API)
-- (WebClient는 Blocking I/O 기반의 Synchronous API 방식의 restTemplate 대안으로 사용 가능.)
-출처: https://ict-nroo.tistory.com/119 [개발자의 기록습관]
+- RestTemplate 의 대안으로 Spring 에서는 **WebClient** 사용을 강력히 권고하고 있으며 다음과 같은 특징을 가지고 있습니다.
+  - Non-blocking I/O
+  - Reactive Streams back pressure
+  - High concurrency with fewer hardware resources
+  - Functional-style, fluent API that takes advantage of Java 8 lambdas
+  - Synchronous and asynchronous interactions
+  - Streaming up to or streaming down from a server
+  - Spring 5.0에서 REST 엔드 포인트의 `WebClient` 구현은 다음과 같습니다.
+  - (Non-Blocking I/O 기반의 Asynchronous API)
+  - (WebClient는 Blocking I/O 기반의 Synchronous API 방식의 restTemplate 대안으로 사용 가능.)
+  - 출처: https://ict-nroo.tistory.com/119 [개발자의 기록습관]
 
 
 ```
