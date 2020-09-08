@@ -383,11 +383,26 @@ void anonymousClassClosure() throws InterruptedException {
 ### 핵심 컨테이너 업데이트
 - Spring Framework 5.0은 이제 클래스 경로 스캔의 대안으로 **후보 컴포넌트 인덱스**를 지원합니다. 
 이 지원은 클래스 경로 스캐너에서 `후보 구성 요소 식별 단계`를 바로 가기 위해 추가되었습니다.
+- 색인을 생성하려면 각 모듈에 아래의 의존성을 추가하기만 하면됩니다.
+이 프로세스는 인덱스 스캔에 포함될 META-INF / spring.components 파일을 생성합니다.
+```
+<dependencies>
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-context-indexer</artifactId>
+        <version>5.0.3.RELEASE</version>
+        <optional>true</optional>
+    </dependency>
+</dependencies>
+```
 - 애플리케이션 빌드 태스크는 현재 프로젝트에 대한 자체 `META-INF / spring.components` 파일을 정의 할 수 있습니다. 컴파일 시간에 소스 모델이 검사되고 JPA 엔티티와 Spring 컴포넌트가 플래그됩니다.
 
 - 클래스 경로를 스캔하지 않고 **색인에서 항목을 읽는 것**은 클래스가 200 개 미만인 소규모 프로젝트의 경우 큰 차이가 없습니다. 그러나 대규모 프로젝트에는 상당한 영향을 미칩니다. 구성 요소 인덱스를로드하는 것은 저렴합니다. 따라서 인덱스를 사용한 시작 시간은 클래스 수가 증가함에 따라 일정하게 유지됩니다. 
 
 - 이것이 우리 개발자에게 의미하는 바는 **대규모 Spring 프로젝트에서 애플리케이션의 시작 시간이 크게 단축**된다는 것입니다. 20 초 또는 30 초는 그리 많지 않은 것 같지만 하루에 수십 또는 수백 번 그 시간을 기다리면 더해집니다. **구성 요소 인덱스**를 사용하면 일일 생산성에 도움이됩니다.
+
+
+
 
 - Spring의 Jira 에서 컴포넌트 인덱스 기능에 대한 자세한 정보를 찾을 수 있습니다  .
 
