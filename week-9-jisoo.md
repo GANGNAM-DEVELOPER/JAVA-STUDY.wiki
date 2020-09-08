@@ -475,6 +475,17 @@ registerBean { Cinema ( it . getBean ())}
 - spring-webflux의 서버 측에는 두 가지 프로그래밍 모델이 있습니다.
   - @Controller Spring MVC의 주석 기반 및 기타 주석.
   - Java 8 람다를 사용한 기능적 스타일 라우팅 및 처리.
+```
+@GetMapping("/{id}")
+private Mono<Employee> getEmployeeById(@PathVariable String id) {
+    return employeeRepository.findEmployeeById(id);
+}
+
+@GetMapping
+private Flux<Employee> getAllEmployees() {
+    return employeeRepository.findAllEmployees();
+}
+```
 
 - RestTemplate 의 대안으로 Spring 에서는 **WebClient** 사용을 강력히 권고하고 있으며 다음과 같은 특징을 가지고 있습니다.
   - Non-blocking I/O
