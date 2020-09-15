@@ -1,7 +1,5 @@
 ![111](https://user-images.githubusercontent.com/2491418/93173426-72ec4380-f767-11ea-99fe-e6b0dac92572.png)
 
-[https://lsjsj92.tistory.com/395](https://lsjsj92.tistory.com/395)
-
 # 컨테이너란 무엇인가
 
 모듈화 되고 격리된 컴퓨팅 공간, 컴퓨팅 환경을 의미하며, 낮은 시스템 환경 의존성을 가진다.
