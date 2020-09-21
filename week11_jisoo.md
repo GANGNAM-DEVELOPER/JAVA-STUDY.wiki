@@ -1,3 +1,5 @@
+![](http://i.imgur.com/iSafBIF.png)
+
 ### 1.1 Blocking I/O와 Non-Blocking I/O
 
 프로그램이 외부와 데이터를 주고받을 때, **`입출력을 기다리는 방식의 분류`**
@@ -31,6 +33,8 @@
 호출되는 함수에게 `callback`을 전달해서, 호출되는 함수의 작업이 완료되면 호출되는 함수가 전달받은 callback을 실행하고, **호출하는 함수는 작업 완료 여부를 신경쓰지 않으면** `Asynchronous`다.
 
 반면, 호출하는 함수가 호출되는 함수의 작업 완료 후 리턴을 기다리거나, 또는 호출되는 함수로부터 바로 리턴 받더라도 작업 완료 여부를 호출하는 함수 스스로 계속 확인하며 신경쓰면 `Synchronous`다.
+
+![](http://i.imgur.com/gKDoKbs.png)
 
 ### 1.2 여러가지 일을 다루는 두 가지 방식, 병렬성(Parallelism)과 동시성(Concurrency)
 
