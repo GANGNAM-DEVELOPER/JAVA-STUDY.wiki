@@ -1,3 +1,5 @@
+# 1. 동기 / 비동기 / 블로킹 / 논블로킹 비교
+
 ![](http://i.imgur.com/iSafBIF.png)
 
 ### 1.1 Blocking I/O와 Non-Blocking I/O
@@ -50,3 +52,23 @@
 사이에 의존성은 전혀 없다는 것이다. 
 
 **동시성은 `자원을 효율적으로 사용`하는 것이 목적이고, 병렬성은 `많은 자원을 투자`해서 일의 처리량을 늘리는 것이 목적이다.**
+
+
+# 2. 자바에서 추상클래스보다 인터페이스를 사용하는 이유는?
+
+추상클래스 & 추상메소드
+추상클래스는 abstract 라는 키워드와 함께 선언된 클래스이다 (추상 메소드를 포함할 수도 있고 하지 않을 수도 있다). 추상클래스는 인스턴스화 될 수 없지만 상속될 수 있다.
+
+추상메소드는 아래와 같이 메소드 구현부가 없는 메소드이다.
+
+abstract void moveTo(double deltaX, double deltaY);
+어떤 클래스가 추상메소드를 포함한다면 추상클래스로 선언되어야 한다.
+```java
+public abstract class GraphicObject {
+   // declare fields
+   // declare nonabstract methods
+   abstract void draw();
+}
+```
+추상클래스를 상속받는 클래스에서는 일반적으로 부모클래스에 있는 모든 추상메소드들을 구현한다. 그렇지 않은경우 해당 서브클래스 또한 abstract 로 선언되어야 한다.
+
