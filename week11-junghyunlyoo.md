@@ -1,4 +1,2 @@
-
-
-프로세스의 생성과정에 대해 설명
-DNS 동작 방식
+- [프로세스의 생성과정에 대해 설명](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week11-junghyunlyoo-process)
+- [DNS 동작 방식](https://github.com/GANGNAM-JAVA/JAVA-STUDY/wiki/week11-junghyunlyoo-dns)
