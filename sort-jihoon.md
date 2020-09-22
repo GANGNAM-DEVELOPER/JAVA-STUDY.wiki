@@ -4,8 +4,9 @@
 - 시간 복잡도
   - 평균 : O(N^2)
   - 최선 : O(N)
-  - 최악 : O(N^2)
+  - 최악 : O(N^2)  
 
+![image3](https://gmlwjd9405.github.io/images/algorithm-insertion-sort/insertion-sort.png)
 ```cpp
 // 오름차순 정렬
 void insertionSort(int arr[], int N)
@@ -139,7 +140,8 @@ void quickSort(int arr[], int start, int end)
 - 시간 복잡도
   - 평균 : O(NlogN)
   - 최선 : O(NlogN)
-  - 최악 : O(NlogN)
+  - 최악 : O(NlogN)  
+
 ![image](https://gmlwjd9405.github.io/images/algorithm-merge-sort/merge-sort-concepts.png)
 
 ```cpp
@@ -204,12 +206,14 @@ void mergeSort(int arr[], int left, int right) {
 - 삽입
   - 힙에 새로운 요소가 들어오면, 일단 새로운 노드를 힙의 마지막 노드에 삽입한다.
   - 새로운 노드를 부모 노드들과 교환해서 힙의 성질을 만족시킨다.  
+
 ![image1](https://gmlwjd9405.github.io/images/data-structure-heap/maxheap-insertion.png)
 - 삭제
   - 최대 힙에서 최댓값은 루트 노드이므로 루트 노드가 삭제된다.
     - 최대 힙(max heap)에서 삭제 연산은 최댓값을 가진 요소를 삭제하는 것이다.
   - 삭제된 루트 노드에는 힙의 마지막 노드를 가져온다.
   - 힙을 재구성한다.  
+
 ![image2](https://gmlwjd9405.github.io/images/data-structure-heap/maxheap-delete.png)
 
 - 시간 복잡도
