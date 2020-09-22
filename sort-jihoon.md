@@ -218,7 +218,6 @@ void mergeSort(int arr[], int left, int right) {
   - 평균 : O(NlogN)
   - 최악 : O(NlogN)
 
-
 <br>
 
 ## 시간복잡도 비교
